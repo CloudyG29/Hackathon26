@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
 import { supabase } from '../db';
@@ -6,6 +7,7 @@ import { describeDataLayerError } from '../errors';
 const router = Router();
 
 const routeCreateSchema = z.object({
+    id: z.string().min(1).optional(),
     from_rank_id: z.string(),
     to_rank_id: z.string(),
     fare: z.number(),
@@ -24,14 +26,21 @@ router.put('/', async (req, res) => {
         return res.status(400).json({ error: 'Invalid body', issues: parsed.error.issues });
     }
 
-    const { error } = await supabase.from('routes').upsert(parsed.data);
+    // An upsert merges on the primary key, so the row needs one: without it the
+    // live schema either rejects the write or generates an id the caller never
+    // learns, and the block toggle below can never address the row again.
+    const id = parsed.data.id ?? randomUUID();
+    const { data, error } = await supabase
+        .from('routes')
+        .upsert({ ...parsed.data, id })
+        .select('id');
 
     if (error) {
         const failure = describeDataLayerError(`${error.code ?? ''}: ${error.message}`);
         return res.status(failure.status).json({ error: failure.error, message: error.message });
     }
 
-    res.json({ message: 'Route saved successfully' });
+    res.json({ message: 'Route saved successfully', id: data?.[0]?.id ?? id });
 });
 
 // Toggle block status (road block / strike)
