@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { supabase } from '../db';
+import { describeDataLayerError } from '../errors';
 
 const router = Router();
 
@@ -38,7 +39,8 @@ router.post('/', async (req, res) => {
     });
 
     if (error) {
-        return res.status(500).json({ error: 'Failed to record demand', details: error.message });
+        const failure = describeDataLayerError(`${error.code ?? ''}: ${error.message}`);
+        return res.status(failure.status).json({ error: failure.error, message: error.message });
     }
 
     res.status(201).json({ message: 'Demand signal recorded' });
@@ -60,7 +62,8 @@ router.get('/', async (req, res) => {
         .gte('timestamp', cutoffTime);
 
     if (error) {
-        return res.status(500).json({ error: 'Failed to fetch demand', details: error.message });
+        const failure = describeDataLayerError(`${error.code ?? ''}: ${error.message}`);
+        return res.status(failure.status).json({ error: failure.error, message: error.message });
     }
 
     const counts: Record<string, number> = {};

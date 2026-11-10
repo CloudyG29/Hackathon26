@@ -4,6 +4,8 @@ import express, { type Response } from 'express';
 import { z } from 'zod';
 import type { HealthResponse, PlanPriority, PlanResult } from '@hackathon26/shared';
 import { config, hasSupabaseCredentials } from './config';
+import { probeDatabase } from './db';
+import { describeDataLayerError, errorMessage } from './errors';
 import { PlanError, planRoute } from './planner';
 import { fetchRanks } from './ranks';
 import demandRoutes from './routes/demand';
@@ -32,13 +34,20 @@ app.use(express.json());
 app.use('/demand', demandRoutes);
 app.use('/marshal', marshalRoutes);
 
-app.get('/health', (_req, res) => {
+/**
+ * Liveness plus a real data-layer probe: credentials being configured is not
+ * the same as the database answering, so 'ok' is only reported after a
+ * round-trip succeeds. 'degraded' carries the reason and the source class.
+ */
+app.get('/health', async (_req, res) => {
+  const probe = await probeDatabase();
   const body: HealthResponse = {
-    status: 'ok',
+    status: probe.dataSource === 'supabase' ? 'ok' : 'degraded',
     uptimeSeconds: Math.round((Date.now() - startedAt) / 1000),
-    dataSource: hasSupabaseCredentials ? 'supabase' : 'fixtures',
+    dataSource: probe.dataSource,
+    ...(probe.message === undefined ? {} : { message: probe.message }),
   };
-  res.json(body);
+  res.status(body.status === 'ok' ? 200 : 503).json(body);
 });
 
 /**
@@ -85,10 +94,13 @@ app.post('/routes/plan', async (req, res) => {
     res.json(result);
   } catch (error) {
     if (error instanceof PlanError) {
-      res.status(error.status).json({
-        error: error.status === 404 ? 'No route found' : 'Planning unavailable',
-        message: error.message,
-      });
+      const label =
+        error.status === 404
+          ? 'No route found'
+          : error.status === 400
+            ? 'Invalid request'
+            : 'Database not configured';
+      res.status(error.status).json({ error: label, message: error.message });
       return;
     }
     sendDataLayerError(res, error);
@@ -96,17 +108,13 @@ app.post('/routes/plan', async (req, res) => {
 });
 
 /**
- * Data-layer and engine failures, answered as a service problem with the
- * underlying message. PGRST205 / "does not exist" mean the Supabase schema is
- * not provisioned yet (migrations 0001+0002 + import:csir --push).
+ * Data-layer and engine failures, answered with the status the underlying
+ * failure deserves: an unapplied migration, an unreachable project and a
+ * genuine bug are three different problems and must not share one label.
  */
 function sendDataLayerError(res: Response, error: unknown): void {
-  const message = error instanceof Error ? error.message : String(error);
-  const notProvisioned = /PGRST205|does not exist|Could not find the table/i.test(message);
-  res.status(503).json({
-    error: notProvisioned ? 'Data not provisioned' : 'Planning unavailable',
-    message,
-  });
+  const failure = describeDataLayerError(error);
+  res.status(failure.status).json({ error: failure.error, message: errorMessage(error) });
 }
 
 app.use((_req, res) => {
@@ -118,6 +126,6 @@ app.listen(config.port, () => {
   console.log(
     hasSupabaseCredentials
       ? 'Data source: Supabase'
-      : 'Data source: none (set SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY to use Supabase)',
+      : 'Data source: none (set SUPABASE_URL + SUPABASE_SECRET_KEY to use Supabase)',
   );
 });

@@ -272,7 +272,15 @@ export interface DemandSummaryResponse {
 
 /** Shape returned by GET /health on the API. */
 export interface HealthResponse {
+  /** 'ok' only when a live database round-trip succeeded. */
   status: 'ok' | 'degraded';
   uptimeSeconds: number;
-  dataSource: 'supabase' | 'fixtures';
+  /**
+   * Where data actually comes from: 'fixtures' = no credentials configured,
+   * 'not-provisioned' = reachable but the tables are missing,
+   * 'unreachable' = credentials set but the project cannot be reached.
+   */
+  dataSource: 'supabase' | 'fixtures' | 'not-provisioned' | 'unreachable';
+  /** Why the source is not 'supabase'; absent when the probe succeeded. */
+  message?: string;
 }

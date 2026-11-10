@@ -63,7 +63,7 @@ export async function fetchRanks(query?: string): Promise<RankSearchResult[]> {
     .from('ranks')
     .select('id, name, lat, lng')
     .order('name', { ascending: true });
-  if (error) throw new Error(`${error.code ?? 'error'}: ${error.message}`);
+  if (error) throw new Error(`${error.code || 'error'}: ${error.message}`);
 
   const rows = (data ?? []) as RankRow[];
   const areas = await rankAreaById();
