@@ -24,6 +24,14 @@ function cashNeeded(totalFareZar: number): number {
   return Math.ceil(totalFareZar / 20) * 20;
 }
 
+/** "14 min" for short hops, "2 h 55" once an hour is passed. */
+function formatDuration(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest === 0 ? `${hours} h` : `${hours} h ${rest}`;
+}
+
 function LegRow({
   leg,
   index,
@@ -38,6 +46,7 @@ function LegRow({
   onPress: () => void;
 }) {
   const color = LEG_COLORS[index % LEG_COLORS.length]!;
+  const isWalk = leg.mode === 'walk';
   return (
     <Pressable
       style={({ pressed }) => [
@@ -58,6 +67,11 @@ function LegRow({
           <View style={[styles.stepBadge, { backgroundColor: color + '22' }]}>
             <Text style={[styles.stepBadgeText, { color }]}>Leg {index + 1}</Text>
           </View>
+          {isWalk && (
+            <View style={styles.walkBadge}>
+              <Text style={styles.walkBadgeText}>On foot</Text>
+            </View>
+          )}
           {active && (
             <View style={styles.activeBadge}>
               <Text style={styles.activeBadgeText}>● On map</Text>
@@ -75,14 +89,20 @@ function LegRow({
           {leg.fromName} → {leg.toName}
         </Text>
 
+        {typeof leg.minutes === 'number' && (
+          <Text style={styles.legMeta}>{formatDuration(leg.minutes)}</Text>
+        )}
+
         {/* Transfer note */}
         {!isLast && (
-          <Text style={styles.transferNote}>Change taxis at {leg.toName}</Text>
+          <Text style={styles.transferNote}>
+            {isWalk ? 'Continue to' : 'Change taxis at'} {leg.toName}
+          </Text>
         )}
       </View>
 
       {/* Fare */}
-      <Text style={styles.legFare}>{leg.fareZar > 0 ? formatZar(leg.fareZar) : 'Free'}</Text>
+      <Text style={styles.legFare}>{isWalk || leg.fareZar === 0 ? 'Free' : formatZar(leg.fareZar)}</Text>
     </Pressable>
   );
 }
@@ -125,6 +145,12 @@ export default function RouteScreen() {
 
   const { plan, fromLabel, toLabel, source } = saved;
   const cash = cashNeeded(plan.totalFareZar);
+  // Walk legs are not taxis, and a walk-only trip needs no cash or marshal.
+  const taxiCount = plan.legs.filter((leg) => leg.mode !== 'walk').length;
+  const isWalkOnly = taxiCount === 0;
+  const totalMinutes = plan.legs.every((leg) => typeof leg.minutes === 'number')
+    ? plan.legs.reduce((sum, leg) => sum + (leg.minutes ?? 0), 0)
+    : null;
 
   const onReportDemand = async () => {
     setDemandState('sending');
@@ -171,7 +197,7 @@ export default function RouteScreen() {
         {/* Data source badge */}
         {source !== 'api' && (
           <View style={styles.sampleBadge}>
-            <Text style={styles.sampleBadgeText}>⚠️ Sample data — routing API offline</Text>
+            <Text style={styles.sampleBadgeText}>⚠️ Sample data — not a live route</Text>
           </View>
         )}
 
@@ -183,8 +209,15 @@ export default function RouteScreen() {
           </View>
           <View style={styles.statDivider} />
           <View style={styles.statItem}>
-            <Text style={styles.statValue}>{plan.legCount}</Text>
-            <Text style={styles.statLabel}>Taxi{plan.legCount === 1 ? '' : 's'}</Text>
+            <Text style={styles.statValue}>
+              {totalMinutes === null ? `${plan.legs.length}` : formatDuration(totalMinutes)}
+            </Text>
+            <Text style={styles.statLabel}>{totalMinutes === null ? 'Legs' : 'Duration'}</Text>
+          </View>
+          <View style={styles.statDivider} />
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{taxiCount}</Text>
+            <Text style={styles.statLabel}>Taxi{taxiCount === 1 ? '' : 's'}</Text>
           </View>
           <View style={styles.statDivider} />
           <View style={styles.statItem}>
@@ -286,38 +319,42 @@ export default function RouteScreen() {
         </View>
 
         {/* Cash tip card */}
-        <View style={styles.cashCard}>
-          <View style={styles.cashIconWrap}>
-            <Text style={styles.cashIcon}>💵</Text>
+        {!isWalkOnly && (
+          <View style={styles.cashCard}>
+            <View style={styles.cashIconWrap}>
+              <Text style={styles.cashIcon}>💵</Text>
+            </View>
+            <View style={styles.cashText}>
+              <Text style={styles.cashAmount}>Carry {formatZar(cash)} in cash</Text>
+              <Text style={styles.cashNote}>
+                Operators rarely give change — carry small notes and coins.
+              </Text>
+            </View>
           </View>
-          <View style={styles.cashText}>
-            <Text style={styles.cashAmount}>Carry {formatZar(cash)} in cash</Text>
-            <Text style={styles.cashNote}>
-              Operators rarely give change — carry small notes and coins.
-            </Text>
-          </View>
-        </View>
+        )}
 
         {/* Demand button */}
-        <Pressable
-          style={({ pressed }) => [
-            styles.demandButton,
-            demandState === 'sent' && styles.demandButtonSent,
-            pressed && demandState !== 'sent' && styles.demandButtonPressed,
-          ]}
-          onPress={onReportDemand}
-          disabled={demandState === 'sending' || demandState === 'sent'}
-        >
-          <Text style={[styles.demandText, demandState === 'sent' && styles.demandTextSent]}>
-            {demandState === 'sending'
-              ? 'Reporting demand…'
-              : demandState === 'sent'
-                ? '✅ Demand reported — marshals notified'
-                : demandState === 'failed'
-                  ? 'Could not report — tap to retry'
-                  : '📢 Report high demand on this route'}
-          </Text>
-        </Pressable>
+        {!isWalkOnly && (
+          <Pressable
+            style={({ pressed }) => [
+              styles.demandButton,
+              demandState === 'sent' && styles.demandButtonSent,
+              pressed && demandState !== 'sent' && styles.demandButtonPressed,
+            ]}
+            onPress={onReportDemand}
+            disabled={demandState === 'sending' || demandState === 'sent'}
+          >
+            <Text style={[styles.demandText, demandState === 'sent' && styles.demandTextSent]}>
+              {demandState === 'sending'
+                ? 'Reporting demand…'
+                : demandState === 'sent'
+                  ? '✅ Demand reported — marshals notified'
+                  : demandState === 'failed'
+                    ? 'Could not report — tap to retry'
+                    : '📢 Report high demand on this route'}
+            </Text>
+          </Pressable>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -348,7 +385,9 @@ const styles = StyleSheet.create({
     ...cardShadow,
   },
   statItem: { flex: 1, alignItems: 'center', gap: 3 },
-  statValue: { fontSize: 20, fontWeight: '800', color: colors.accent },
+  // Four stats share the strip now (fare, duration, taxis, cash); 17 px keeps
+  // "R52" and "2 h 55" on one line on a 360 px phone.
+  statValue: { fontSize: 17, fontWeight: '800', color: colors.accent },
   statLabel: { fontSize: 11, color: colors.textSecondary, fontWeight: '500' },
   statDivider: { width: 1, backgroundColor: colors.border, marginVertical: 4 },
 
@@ -425,7 +464,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#FEF3C7',
   },
   transferBadgeText: { fontSize: 11, fontWeight: '600', color: '#92400E' },
+  walkBadge: {
+    borderRadius: radii.pill,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    backgroundColor: colors.greenSoft,
+  },
+  walkBadgeText: { fontSize: 11, fontWeight: '600', color: colors.greenDark },
   legEnds: { fontSize: 14, fontWeight: '600', color: colors.text },
+  legMeta: { fontSize: 12, color: colors.textSecondary },
   transferNote: { fontSize: 12, color: colors.amberText, fontStyle: 'italic' },
   legFare: {
     fontSize: 16,

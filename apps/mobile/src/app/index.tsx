@@ -11,10 +11,10 @@ import {
   View,
 } from 'react-native';
 import MapView, { Marker, Polyline, type Region } from '../components/MapView';
-import { Link, router } from 'expo-router';
+import { Link } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PlanLeg, PlanPriority, PlanResult, RankSuggestion } from '@hackathon26/shared';
-import { planJourney, searchRanks } from '../lib/api';
+import { ApiError, planJourney, searchRanks, type PlanSource } from '../lib/api';
 import { polylineMidpoint } from '../lib/geo';
 import { savePlan } from '../lib/planStore';
 import { hasMapsApiKey, MapFallback } from '../components/mapSupport';
@@ -55,6 +55,14 @@ function formatZar(amount: number): string {
   return `R${amount.toFixed(2).replace(/\.00$/, '')}`;
 }
 
+/** "14 min" for short hops, "2 h 55" once an hour is passed. */
+function formatDuration(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest === 0 ? `${hours} h` : `${hours} h ${rest}`;
+}
+
 export default function HomeScreen() {
   const [from, setFrom] = useState<EndpointState>({ text: '' });
   const [to, setTo] = useState<EndpointState>({ text: '' });
@@ -62,8 +70,10 @@ export default function HomeScreen() {
   const [activeField, setActiveField] = useState<'from' | 'to' | null>(null);
   const [suggestions, setSuggestions] = useState<RankSuggestion[]>([]);
   const [plan, setPlan] = useState<PlanResult | null>(null);
+  const [planSource, setPlanSource] = useState<PlanSource | null>(null);
   const [searching, setSearching] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [suggestionError, setSuggestionError] = useState<string | null>(null);
   const [searchAttempted, setSearchAttempted] = useState(false);
   const mapRef = useRef<MapView>(null);
   const insets = useSafeAreaInsets();
@@ -76,8 +86,19 @@ export default function HomeScreen() {
     const id = ++searchIdRef.current;
     const timer = setTimeout(() => {
       searchRanks(query)
-        .then((results) => { if (searchIdRef.current === id) setSuggestions(results); })
-        .catch(() => { if (searchIdRef.current === id) setSuggestions([]); });
+        .then((results) => {
+          if (searchIdRef.current !== id) return;
+          setSuggestions(results);
+          setSuggestionError(null);
+        })
+        .catch((failure: unknown) => {
+          if (searchIdRef.current !== id) return;
+          // A dead API must not look like "no ranks match".
+          setSuggestions([]);
+          setSuggestionError(
+            failure instanceof ApiError ? failure.userMessage : 'Could not load ranks.',
+          );
+        });
     }, 250);
     return () => clearTimeout(timer);
   }, [activeField, from.text, to.text]);
@@ -102,10 +123,12 @@ export default function HomeScreen() {
     setSearching(true);
     setError(null);
     setPlan(null);
+    setPlanSource(null);
     setSearchAttempted(true);
     try {
       const { plan: result, source } = await planJourney(from.rank.rankId, to.rank.rankId, priority);
       setPlan(result);
+      setPlanSource(source);
       if (result) {
         savePlan({ plan: result, fromLabel: from.rank.name, toLabel: to.rank.name, source });
       }
@@ -123,8 +146,13 @@ export default function HomeScreen() {
           );
         }
       }
-    } catch {
-      setError('Could not reach the transit API. Is services/api running?');
+    } catch (failure) {
+      // No fallback: the screen says what went wrong and offers a retry.
+      setError(
+        failure instanceof ApiError
+          ? failure.userMessage
+          : 'Could not reach the transit API. Is services/api running?',
+      );
     } finally {
       setSearching(false);
     }
@@ -165,6 +193,14 @@ export default function HomeScreen() {
 
   const hasPlan = Boolean(plan && plan.legs.length > 0);
   const showSheet = hasPlan || searchAttempted || error;
+
+  // A walk leg is not a taxi: count what the commuter actually boards, and show
+  // the total duration whenever every leg reports one.
+  const taxiCount = plan ? plan.legs.filter((leg) => leg.mode !== 'walk').length : 0;
+  const totalMinutes =
+    plan && plan.legs.every((leg) => typeof leg.minutes === 'number')
+      ? plan.legs.reduce((sum, leg) => sum + (leg.minutes ?? 0), 0)
+      : null;
 
   // The search panel floats at the top; its bottom edge is the visual top of the map.
   // The results sheet floats at the bottom over the map.
@@ -231,6 +267,7 @@ export default function HomeScreen() {
             kind="from"
             state={from}
             suggestions={suggestionsFor('from')}
+            loadError={activeField === 'from' ? suggestionError : null}
             focused={activeField === 'from'}
             onFocus={() => setActiveField('from')}
             onChangeText={(text) => setFrom({ text })}
@@ -243,6 +280,7 @@ export default function HomeScreen() {
             kind="to"
             state={to}
             suggestions={suggestionsFor('to')}
+            loadError={activeField === 'to' ? suggestionError : null}
             focused={activeField === 'to'}
             onFocus={() => setActiveField('to')}
             onChangeText={(text) => setTo({ text })}
@@ -327,6 +365,12 @@ export default function HomeScreen() {
 
             {hasPlan && plan && (
               <>
+                {planSource === 'fixtures' && (
+                  <View style={styles.sampleBadge}>
+                    <Text style={styles.sampleBadgeText}>⚠️ Sample data — not a live route</Text>
+                  </View>
+                )}
+
                 {/* Summary pills */}
                 <View style={styles.summaryPills}>
                   <View style={styles.summaryPill}>
@@ -335,13 +379,19 @@ export default function HomeScreen() {
                   </View>
                   <View style={styles.summaryPillDivider} />
                   <View style={styles.summaryPill}>
-                    <Text style={styles.summaryPillValue}>{plan.legCount}</Text>
-                    <Text style={styles.summaryPillLabel}>Taxis</Text>
+                    <Text style={styles.summaryPillValue}>
+                      {totalMinutes === null ? plan.legs.length : formatDuration(totalMinutes)}
+                    </Text>
+                    <Text style={styles.summaryPillLabel}>
+                      {totalMinutes === null ? 'Legs' : 'Duration'}
+                    </Text>
                   </View>
                   <View style={styles.summaryPillDivider} />
                   <View style={styles.summaryPill}>
-                    <Text style={styles.summaryPillValue}>{plan.legs.length}</Text>
-                    <Text style={styles.summaryPillLabel}>Legs</Text>
+                    <Text style={styles.summaryPillValue}>{taxiCount}</Text>
+                    <Text style={styles.summaryPillLabel}>
+                      {taxiCount === 1 ? 'Taxi' : 'Taxis'}
+                    </Text>
                   </View>
                 </View>
 
@@ -358,6 +408,11 @@ export default function HomeScreen() {
                           <View style={[styles.legStepBadge, { backgroundColor: color + '22' }]}>
                             <Text style={[styles.legStepText, { color }]}>#{index + 1}</Text>
                           </View>
+                          {leg.mode === 'walk' && (
+                            <View style={styles.walkBadge}>
+                              <Text style={styles.walkBadgeText}>On foot</Text>
+                            </View>
+                          )}
                           {index < plan.legs.length - 1 && (
                             <View style={styles.transferBadge}>
                               <Text style={styles.transferBadgeText}>Transfer</Text>
@@ -367,23 +422,27 @@ export default function HomeScreen() {
                         <Text style={styles.legNames} numberOfLines={2}>
                           {leg.fromName} → {leg.toName}
                         </Text>
+                        {typeof leg.minutes === 'number' && (
+                          <Text style={styles.legMeta}>{formatDuration(leg.minutes)}</Text>
+                        )}
                         {index < plan.legs.length - 1 && (
                           <Text style={styles.transferNote}>🔄 Change at {leg.toName}</Text>
                         )}
                       </View>
                       <View style={styles.legFares}>
-                        <Text style={styles.legFare}>{formatZar(leg.fareZar)}</Text>
+                        <Text style={styles.legFare}>
+                          {leg.fareZar === 0 ? 'Free' : formatZar(leg.fareZar)}
+                        </Text>
                         <Text style={styles.runningTotal}>{formatZar(running)} total</Text>
                       </View>
                     </View>
                   );
                 })}
 
-                {/* CTA */}
+                {/* CTA: the Link owns navigation — an extra router.push() pushed twice. */}
                 <Link href="/route" asChild>
                   <Pressable
                     style={({ pressed }) => [styles.breakdownLink, pressed && styles.breakdownLinkPressed]}
-                    onPress={() => router.push('/route')}
                   >
                     <Text style={styles.breakdownLinkText}>Full journey breakdown →</Text>
                   </Pressable>
@@ -403,13 +462,24 @@ interface EndpointInputProps {
   kind: 'from' | 'to';
   state: EndpointState;
   suggestions: RankSuggestion[];
+  /** Set when the rank lookup itself failed (as opposed to no matches). */
+  loadError: string | null;
   focused: boolean;
   onFocus: () => void;
   onChangeText: (text: string) => void;
   onPick: (rank: RankSuggestion) => void;
 }
 
-function EndpointInput({ kind, state, suggestions, focused, onFocus, onChangeText, onPick }: EndpointInputProps) {
+function EndpointInput({
+  kind,
+  state,
+  suggestions,
+  loadError,
+  focused,
+  onFocus,
+  onChangeText,
+  onPick,
+}: EndpointInputProps) {
   const inputRef = useRef<TextInput>(null);
 
   const clear = () => {
@@ -446,6 +516,12 @@ function EndpointInput({ kind, state, suggestions, focused, onFocus, onChangeTex
           </Pressable>
         )}
       </View>
+
+      {loadError && (
+        <View style={styles.suggestionError}>
+          <Text style={styles.suggestionErrorText}>{loadError}</Text>
+        </View>
+      )}
 
       {suggestions.length > 0 && (
         <ScrollView
@@ -622,6 +698,14 @@ const styles = StyleSheet.create({
   suggestionText: { flex: 1 },
   suggestionName: { fontSize: 14, fontWeight: '500', color: colors.text },
   suggestionArea: { fontSize: 11, color: colors.textFaint, marginTop: 1 },
+  suggestionError: {
+    marginTop: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    backgroundColor: '#FEF2F2',
+    borderRadius: radii.md,
+  },
+  suggestionErrorText: { fontSize: 12, color: '#B91C1C', fontWeight: '500' },
 
   /* Priority chips -------------------------------------------------------- */
   priorityRow: {
@@ -723,6 +807,16 @@ const styles = StyleSheet.create({
   },
   summaryPillValue: { fontSize: 18, fontWeight: '800', color: colors.accent },
 
+  /* Sample-data badge ----------------------------------------------------- */
+  sampleBadge: {
+    alignSelf: 'flex-start',
+    backgroundColor: colors.amberBg,
+    borderRadius: radii.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  sampleBadgeText: { fontSize: 11, fontWeight: '600', color: colors.amberText },
+
   /* Leg rows -------------------------------------------------------------- */
   legRow: {
     flexDirection: 'row',
@@ -743,7 +837,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#FEF3C7',
   },
   transferBadgeText: { fontSize: 11, fontWeight: '600', color: '#92400E' },
+  walkBadge: {
+    borderRadius: radii.pill,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    backgroundColor: colors.greenSoft,
+  },
+  walkBadgeText: { fontSize: 11, fontWeight: '600', color: colors.greenDark },
   legNames: { fontSize: 13, fontWeight: '600', color: colors.text, lineHeight: 18 },
+  legMeta: { fontSize: 11, color: colors.textSecondary },
   transferNote: { fontSize: 11, color: colors.amberText, marginTop: 1 },
   legFares: { alignItems: 'flex-end', justifyContent: 'center', paddingRight: 12, gap: 2 },
   legFare: { fontSize: 15, fontWeight: '800', color: colors.text },
