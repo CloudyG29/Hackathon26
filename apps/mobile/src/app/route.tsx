@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import MapView, { Marker, Polyline } from 'react-native-maps';
+import MapView, { Marker, Polyline } from '../components/MapView';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Link, router } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -8,7 +8,7 @@ import { formatZar } from '../lib/format';
 import { polylineMidpoint, regionForPath } from '../lib/geo';
 import { loadPlan } from '../lib/planStore';
 import { reportDemand } from '../lib/api';
-import { hasMapsApiKey, MapFallback } from '../components/JourneyMap';
+import { hasMapsApiKey, MapFallback } from '../components/mapSupport';
 import { LEG_COLORS, PIN_COLORS, cardShadow, chipShadow, colors, radii } from '../lib/theme';
 import { ScreenHeader } from '../components/ScreenHeader';
 

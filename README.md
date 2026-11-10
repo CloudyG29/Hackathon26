@@ -99,9 +99,37 @@ Use two terminals from the repository root.
 # Terminal 1 — API on http://localhost:4000
 npm run api
 
-# Terminal 2 — Expo dev server
+# Terminal 2 — Expo dev server (equivalent to: npm start)
 npm run mobile
 ```
+
+`npm run mobile` starts Expo inside `apps/mobile`. Run Expo from there (or via
+these root scripts) — **not** from the repository root: the root is an npm
+workspace root, not an Expo project, so `npx expo start` there starts a
+phantom app named `hackathon26` with no entry point.
+
+```powershell
+Set-Location apps/mobile
+npx expo start          # development build / emulator
+npx expo start --go     # Expo Go on a physical phone
+npx expo start --web    # browser, no device or emulator needed
+```
+
+#### Running in the browser
+
+The app also runs on the web (`npm run mobile:web`, or press `w` in the Expo
+text UI). This needs no Android SDK, emulator, or phone — useful for demos and
+for CI. Two caveats:
+
+- **The map is native-only.** `react-native-maps` has no browser build, so
+  `src/components/MapView.web.tsx` stands in for it and the screens render the
+  "Map preview unavailable" placeholder. Routes, fares, legs and demand
+  reporting all work normally.
+- **The browser talks to the API directly**, so the API must allow CORS (it
+  does: `app.use(cors())`) and stay on `http://localhost:4000`. If you add web
+  dependencies again, note that `react-native-web`, `react-dom` and
+  `@expo/metro-runtime` are required — Metro fails with
+  `Unable to resolve "react-native-web/dist/index"` without them.
 
 ### Sending your first request
 
@@ -154,9 +182,13 @@ Failures come back as `{ "error": "message" }` with status 400 (invalid
 body), 404 (unknown rank, or no viable route between the two) or 503
 (database not configured).
 
-The mobile app calls this same endpoint. Inside the Android emulator,
-`localhost` is the phone itself — point `EXPO_PUBLIC_API_URL` in
-`apps/mobile/.env` at `http://10.0.2.2:4000` instead.
+The mobile app calls this same endpoint and picks the host itself: the Android
+emulator cannot reach the dev machine via `localhost`, so inside the emulator it
+targets `http://10.0.2.2:4000` automatically. Set `EXPO_PUBLIC_API_URL` in
+`apps/mobile/.env` (your machine's LAN IP) only when running on a physical
+phone. If the app cannot reach the API it silently falls back to seeded
+fixtures, so a plan that looks plausible but ignores your data means the URL or
+the API process is wrong.
 
 ### Live rerouting (strike toggle)
 
@@ -212,10 +244,12 @@ The response carries one option per requested priority (all three by
 default), each with the same leg shape as `/routes/plan`, and `GET /health`
 is available for a quick check.
 
-### Building the app for the device (required for maps)
+### Building the app for the device (needed for a custom maps key)
 
-`react-native-maps` contains native code, so Expo Go will not run it. You need a
-development build, once:
+`react-native-maps` ships inside Expo Go for SDK 57, so the app runs there with
+a working map and no build step — that is the fastest way to demo it. A
+development build is only needed to test the app under its own package name
+(`com.hackathon26.transitguide`) or to inject your own Google Maps key:
 
 ```sh
 Set-Location apps/mobile
@@ -260,7 +294,9 @@ Run from the repository root:
 
 | Command                | Does                                          |
 | ---------------------- | --------------------------------------------- |
+| `npm start`            | Alias for `npm run mobile`                    |
 | `npm run mobile`       | Start the Expo dev server                     |
+| `npm run mobile:web`   | Start Expo and open the app in a browser      |
 | `npm run mobile:android` | Start Expo and open on Android              |
 | `npm run api`          | Start the API with reload on change           |
 | `npm run import:csir`  | Regenerate `data/seed/` from the CSIR server  |

@@ -12,8 +12,10 @@
     "node": ">=20"
   },
   "scripts": {
+    "start": "npm run mobile",
     "mobile": "npm run start --workspace @hackathon26/mobile",
     "mobile:android": "npm run android --workspace @hackathon26/mobile",
+    "mobile:web": "npm run web --workspace @hackathon26/mobile",
     "api": "npm run dev --workspace @hackathon26/api",
     "import:csir": "npm run import:csir --workspace @hackathon26/api",
     "typecheck": "npm run typecheck --workspaces --if-present"
@@ -26,6 +28,7 @@
     "react-dom": "19.2.3"
   },
   "dependencies": {
-    "@supabase/server": "^1.8.0"
+    "@supabase/server": "^1.8.0",
+    "expo": "^57.0.31"
   }
 }

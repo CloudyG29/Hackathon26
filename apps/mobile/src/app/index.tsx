@@ -10,14 +10,14 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import MapView, { Marker, Polyline, Region } from 'react-native-maps';
+import MapView, { Marker, Polyline, type Region } from '../components/MapView';
 import { Link, router } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PlanLeg, PlanPriority, PlanResult, RankSuggestion } from '@hackathon26/shared';
 import { planJourney, searchRanks } from '../lib/api';
 import { polylineMidpoint } from '../lib/geo';
 import { savePlan } from '../lib/planStore';
-import { hasMapsApiKey, MapFallback } from '../components/JourneyMap';
+import { hasMapsApiKey, MapFallback } from '../components/mapSupport';
 import { LEG_COLORS, PIN_COLORS, cardShadow, chipShadow, colors, radii } from '../lib/theme';
 
 /**
