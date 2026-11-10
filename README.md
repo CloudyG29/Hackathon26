@@ -131,6 +131,47 @@ for CI. Two caveats:
   `@expo/metro-runtime` are required — Metro fails with
   `Unable to resolve "react-native-web/dist/index"` without them.
 
+#### Running on a physical Android phone
+
+Fastest path — Expo Go, no Android SDK needed. `react-native-maps` ships inside
+Expo Go for SDK 57, so the map works there without a Google Maps key.
+
+```powershell
+# 1. Tell the phone where the API is (LAN IP, not localhost and not 10.0.2.2)
+#    apps/mobile/.env:
+#    EXPO_PUBLIC_API_URL=http://192.168.1.10:4000
+
+# 2. Terminal 1
+npm run api
+
+# 3. Terminal 2 - --go matters, expo-dev-client is installed so the
+#    default is a development build
+Set-Location apps/mobile
+npx expo start --go
+```
+
+Install **Expo Go** from the Play Store, put the phone on the **same Wi-Fi** as
+the PC (phone data off), then scan the QR code from inside Expo Go. Allow
+Node.js through Windows Firewall on private networks when prompted — the phone
+needs both Metro on 8081 and the API on 4000.
+
+USB instead of Wi-Fi: Expo still talks over the network, but with Android
+platform tools installed you can tunnel both ports, which removes the firewall,
+Wi-Fi and changing-IP problems entirely:
+
+```powershell
+adb reverse tcp:8081 tcp:8081
+adb reverse tcp:4000 tcp:4000
+# then EXPO_PUBLIC_API_URL=http://localhost:4000 works on the phone
+npx expo start --go --localhost
+```
+
+A development build (own package name, own maps key) needs the Android SDK:
+
+```powershell
+npx expo run:android --device      # needs Android Studio + adb
+```
+
 ### Sending your first request
 
 With the API up and `services/api/.env` pointing at a Supabase project that
@@ -184,11 +225,13 @@ body), 404 (unknown rank, or no viable route between the two) or 503
 
 The mobile app calls this same endpoint and picks the host itself: the Android
 emulator cannot reach the dev machine via `localhost`, so inside the emulator it
-targets `http://10.0.2.2:4000` automatically. Set `EXPO_PUBLIC_API_URL` in
-`apps/mobile/.env` (your machine's LAN IP) only when running on a physical
-phone. If the app cannot reach the API it silently falls back to seeded
-fixtures, so a plan that looks plausible but ignores your data means the URL or
-the API process is wrong.
+targets `http://10.0.2.2:4000` automatically. That address is emulator-only — a
+**physical phone must be told the host**: set `EXPO_PUBLIC_API_URL` in
+`apps/mobile/.env` to your machine's LAN IP, then restart the Expo server so the
+new value is inlined into the bundle. A failed request stays a visible error on
+screen (with the URL it tried); the app never substitutes seeded plans for live
+data. To work without a backend on purpose, set
+`EXPO_PUBLIC_USE_SAMPLE_DATA=true` — every screen then shows a sample-data badge.
 
 ### Live rerouting (strike toggle)
 
