@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import { supabase } from '../db';
+import { describeDataLayerError } from '../errors';
 
 const router = Router();
 
@@ -26,7 +27,8 @@ router.put('/', async (req, res) => {
     const { error } = await supabase.from('routes').upsert(parsed.data);
 
     if (error) {
-        return res.status(500).json({ error: 'Failed to save route', details: error.message });
+        const failure = describeDataLayerError(`${error.code ?? ''}: ${error.message}`);
+        return res.status(failure.status).json({ error: failure.error, message: error.message });
     }
 
     res.json({ message: 'Route saved successfully' });
@@ -45,13 +47,21 @@ router.patch('/:id/block', async (req, res) => {
         return res.status(400).json({ error: 'is_blocked must be a boolean' });
     }
 
-    const { error } = await supabase
+    // select() echoes the updated row, which is how a missing id is detected:
+    // an update that matches nothing still reports success otherwise.
+    const { data, error } = await supabase
         .from('routes')
         .update({ is_blocked })
-        .eq('id', id);
+        .eq('id', id)
+        .select('id');
 
     if (error) {
-        return res.status(500).json({ error: 'Failed to update route', details: error.message });
+        const failure = describeDataLayerError(`${error.code ?? ''}: ${error.message}`);
+        return res.status(failure.status).json({ error: failure.error, message: error.message });
+    }
+
+    if (!data || data.length === 0) {
+        return res.status(404).json({ error: 'Route not found', message: `No route with id ${id}` });
     }
 
     res.json({ message: `Route block status updated to ${is_blocked}` });
