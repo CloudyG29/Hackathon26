@@ -25,10 +25,10 @@ import type {
  * track ends 30-37 km from the Phomolong rank anchor (one of the importer's
  * rank-placement warnings), so it would draw a line to the wrong place.
  *
- * planJourney() falls back to buildFixturePlan() whenever the API is
- * unreachable, so the demo keeps working offline and still honours the
- * cheapest / fastest / easiest (fewest taxis) choice. Keep the numbers in
- * sync with data/seed.
+ * Only used when EXPO_PUBLIC_USE_SAMPLE_DATA=true (offline demo mode); with the
+ * flag unset planJourney() never substitutes these plans for a failed request.
+ * When it is on, buildFixturePlan() still honours the cheapest / fastest /
+ * easiest (fewest taxis) choice. Keep the numbers in sync with data/seed.
  */
 
 /** Compact surveyed-geometry point, matching the PlanLeg wire shape. */
