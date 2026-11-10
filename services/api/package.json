@@ -10,6 +10,7 @@
     "start": "tsx src/index.ts",
     "import:csir": "tsx src/scripts/import-csir.ts",
     "seed:db": "tsx src/scripts/seed-db.ts",
+    "test": "node --import tsx --test src/planner.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
