@@ -14,7 +14,7 @@ import MapView, { Marker, Polyline, type Region } from '../components/MapView';
 import { Link } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PlanLeg, PlanPriority, PlanResult, RankSuggestion } from '@hackathon26/shared';
-import { ApiError, planJourney, searchRanks, type PlanSource } from '../lib/api';
+import { ApiError, planJourney, searchRanks, SAMPLE_DATA, type PlanSource } from '../lib/api';
 import { polylineMidpoint } from '../lib/geo';
 import { savePlan } from '../lib/planStore';
 import { hasMapsApiKey, MapFallback } from '../components/mapSupport';
@@ -287,6 +287,13 @@ export default function HomeScreen() {
             onPick={(rank) => pickSuggestion('to', rank)}
           />
         </View>
+
+        {/* Offline demo mode is stated before the first search, not only after */}
+        {SAMPLE_DATA && (
+          <View style={styles.sampleBanner}>
+            <Text style={styles.sampleBannerText}>⚠️ Offline sample data — routes here are not live</Text>
+          </View>
+        )}
 
         {/* Priority chips */}
         <ScrollView
@@ -816,6 +823,17 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   sampleBadgeText: { fontSize: 11, fontWeight: '600', color: colors.amberText },
+
+  /* Always-on sample-mode banner ------------------------------------------ */
+  sampleBanner: {
+    alignSelf: 'flex-start',
+    backgroundColor: colors.amberBg,
+    borderRadius: radii.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    marginTop: 8,
+  },
+  sampleBannerText: { fontSize: 11, fontWeight: '600', color: colors.amberText },
 
   /* Leg rows -------------------------------------------------------------- */
   legRow: {

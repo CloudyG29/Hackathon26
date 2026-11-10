@@ -23,7 +23,7 @@ import { buildFixturePlan } from './fixtures';
 import { stubSearchRanks } from './stubs';
 
 /** Opt-in offline demo mode. Never enabled implicitly. */
-const SAMPLE_DATA = process.env.EXPO_PUBLIC_USE_SAMPLE_DATA === 'true';
+export const SAMPLE_DATA = process.env.EXPO_PUBLIC_USE_SAMPLE_DATA === 'true';
 
 /**
  * Bail out after this long. RN's fetch has no timeout of its own: a dropped SYN
