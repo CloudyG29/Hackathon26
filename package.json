@@ -22,13 +22,5 @@
   },
   "devDependencies": {
     "typescript": "~6.0.3"
-  },
-  "overrides": {
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
-  },
-  "dependencies": {
-    "@supabase/server": "^1.8.0",
-    "expo": "^57.0.31"
   }
 }
