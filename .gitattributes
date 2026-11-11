@@ -1,5 +1,9 @@
 * text=auto
 
+# Immutable survey archive (data/survey/raw): CHECKSUMS.sha256 is verified
+# byte-for-byte, so git must never normalise anything inside it.
+data/survey/raw/** -text -diff
+
 *.png binary
 *.jpg binary
 *.jpeg binary

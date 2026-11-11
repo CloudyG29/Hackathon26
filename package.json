@@ -18,9 +18,16 @@
     "mobile:web": "npm run web --workspace @hackathon26/mobile",
     "api": "npm run dev --workspace @hackathon26/api",
     "import:csir": "npm run import:csir --workspace @hackathon26/api",
+    "archive:survey": "npm run archive:survey --workspace @hackathon26/api",
+    "staging:survey": "npm run staging:survey --workspace @hackathon26/api",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {
     "typescript": "~6.0.3"
+  },
+  "dependencies": {
+    "expo": "~57.0.32",
+    "react": "19.2.3",
+    "react-native": "0.86.3"
   }
 }

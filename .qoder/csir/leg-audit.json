@@ -1,0 +1,235 @@
+{
+  "duplicateDirectedEdges": {
+    "distinctPairs": 295,
+    "pairsWithMultipleLegs": 26,
+    "samples": [
+      [
+        "rank-f40>rank-wonderkop-taxi-rank",
+        [
+          "leg-cr0009-out",
+          "leg-cr0035-out"
+        ]
+      ],
+      [
+        "rank-kwamhlanga-taxi-rank>rank-f40",
+        [
+          "leg-cr0012-return",
+          "leg-cr0070-return"
+        ]
+      ],
+      [
+        "rank-baragwanath-taxi-rank>rank-f40",
+        [
+          "leg-cr0018-return",
+          "leg-cr0019-return",
+          "leg-cr0050-return"
+        ]
+      ],
+      [
+        "rank-f51>rank-bela-bela-taxi-rank",
+        [
+          "leg-cr0037-out",
+          "leg-cr0038-out"
+        ]
+      ],
+      [
+        "rank-f9>rank-f51",
+        [
+          "leg-cr0040-2-out",
+          "leg-cr0133-out"
+        ]
+      ],
+      [
+        "rank-f3>rank-f2",
+        [
+          "leg-cr0045-out",
+          "leg-cr0061-return",
+          "leg-cr0064-return",
+          "leg-cr0074-return"
+        ]
+      ],
+      [
+        "rank-f2>rank-f3",
+        [
+          "leg-cr0045-return",
+          "leg-cr0061-out",
+          "leg-cr0064-out",
+          "leg-cr0065-out"
+        ]
+      ],
+      [
+        "rank-f64>rank-f3",
+        [
+          "leg-cr0059-out",
+          "leg-cr0062-return"
+        ]
+      ],
+      [
+        "rank-denneboom-temporary-taxi-rank>rank-kwamhlanga-taxi-rank",
+        [
+          "leg-cr0079-out",
+          "leg-cr0080-out",
+          "leg-cr0081-out",
+          "leg-cr0111-out"
+        ]
+      ],
+      [
+        "rank-kwamhlanga-taxi-rank>rank-denneboom-temporary-taxi-rank",
+        [
+          "leg-cr0079-return",
+          "leg-cr0080-return",
+          "leg-cr0081-return",
+          "leg-cr0111-return"
+        ]
+      ]
+    ]
+  },
+  "seedPathGeometry": {
+    "legs": 335,
+    "minRatio": 1.01,
+    "p10": 1.09,
+    "median": 1.28,
+    "p90": 1.92,
+    "max": 11.82,
+    "nearlyStraightLegs": 3,
+    "overTwoTimes": 32,
+    "overTwoTimesSamples": [
+      {
+        "id": "leg-cr0016-out",
+        "ratio": 2.04,
+        "from": "Mphalane Taxi Rank",
+        "to": "Morwe Street",
+        "pathKm": 3.5,
+        "straightKm": 1.7
+      },
+      {
+        "id": "leg-cr0045-out",
+        "ratio": 5.13,
+        "from": "Bosman",
+        "to": "Bosman Station Square",
+        "pathKm": 47.9,
+        "straightKm": 9.3
+      },
+      {
+        "id": "leg-cr0045-return",
+        "ratio": 5.52,
+        "from": "Bosman Station Square",
+        "to": "Bosman",
+        "pathKm": 51.6,
+        "straightKm": 9.3
+      },
+      {
+        "id": "leg-cr0057-2-out",
+        "ratio": 4.74,
+        "from": "Bosman",
+        "to": "187-156 Mogul St Taxi Rank",
+        "pathKm": 39.5,
+        "straightKm": 8.3
+      },
+      {
+        "id": "leg-cr0060-out",
+        "ratio": 5.63,
+        "from": "Van De Walt St & Struben St",
+        "to": "Technikon Taxi Rank",
+        "pathKm": 21.9,
+        "straightKm": 3.9
+      },
+      {
+        "id": "leg-cr0061-out",
+        "ratio": 11.17,
+        "from": "Bosman Station Square",
+        "to": "Bosman",
+        "pathKm": 104.3,
+        "straightKm": 9.3
+      },
+      {
+        "id": "leg-cr0061-return",
+        "ratio": 11.27,
+        "from": "Bosman",
+        "to": "Bosman Station Square",
+        "pathKm": 105.2,
+        "straightKm": 9.3
+      },
+      {
+        "id": "leg-cr0062-return",
+        "ratio": 4.55,
+        "from": "Van De Walt St & Struben St",
+        "to": "Bosman",
+        "pathKm": 45.3,
+        "straightKm": 10
+      }
+    ]
+  },
+  "farePerKm": {
+    "count": 335,
+    "max": 6.67,
+    "p90": 1.46,
+    "median": 0.78,
+    "min": 0.28,
+    "worstSamples": [
+      {
+        "id": "leg-cr0001-out",
+        "rate": 6.666666666666667,
+        "fare": 10,
+        "km": 1.5
+      },
+      {
+        "id": "leg-cr0001-return",
+        "rate": 6.666666666666667,
+        "fare": 10,
+        "km": 1.5
+      },
+      {
+        "id": "leg-cr0059-out",
+        "rate": 4.444444444444444,
+        "fare": 12,
+        "km": 2.7
+      },
+      {
+        "id": "leg-cr0016-return",
+        "rate": 4.347826086956522,
+        "fare": 10,
+        "km": 2.3
+      },
+      {
+        "id": "leg-cr0066-return",
+        "rate": 3.243243243243243,
+        "fare": 12,
+        "km": 3.7
+      },
+      {
+        "id": "leg-cr0066-2-out",
+        "rate": 3.1578947368421053,
+        "fare": 12,
+        "km": 3.8
+      }
+    ],
+    "cheapestSamples": [
+      {
+        "id": "leg-cr0124-return",
+        "rate": 0.35363457760314343,
+        "fare": 18,
+        "km": 50.9
+      },
+      {
+        "id": "leg-cr0196-out",
+        "rate": 0.3206997084548105,
+        "fare": 11,
+        "km": 34.3
+      },
+      {
+        "id": "leg-cr0196-return",
+        "rate": 0.29569892473118276,
+        "fare": 11,
+        "km": 37.2
+      },
+      {
+        "id": "leg-cr0170-out",
+        "rate": 0.2814569536423841,
+        "fare": 85,
+        "km": 302
+      }
+    ]
+  },
+  "tinyLegs": []
+}

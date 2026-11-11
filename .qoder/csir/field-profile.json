@@ -1,0 +1,970 @@
+{
+  "rowCount": 661,
+  "fields": {
+    "fid": {
+      "type": "esriFieldTypeOID",
+      "length": 4,
+      "nullable": false,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 661,
+      "domain": null,
+      "min": 1,
+      "max": 661,
+      "sample": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    "regionname": {
+      "type": "esriFieldTypeString",
+      "length": 50,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 1,
+      "domain": null,
+      "values": [
+        "Tshwane"
+      ]
+    },
+    "region_id": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 1,
+      "domain": null,
+      "min": 10004,
+      "max": 10004,
+      "values": [
+        "10004"
+      ]
+    },
+    "assoc_id": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 30,
+      "domain": null,
+      "min": 402,
+      "max": 533,
+      "sample": [
+        "402",
+        "403",
+        "405",
+        "406",
+        "409",
+        "408",
+        "407",
+        "412"
+      ]
+    },
+    "assocname": {
+      "type": "esriFieldTypeString",
+      "length": 200,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 30,
+      "domain": null,
+      "sample": [
+        "Atteridgeville Saulsville Taxi Owners Association",
+        "Bazaar Pretoria Local And Long Distance Taxi Association",
+        "Boseka Boeja Taxi Association",
+        "Centurion Taxi Association",
+        "Erasmus Akasia Taxi Association",
+        "Elardus Park Taxi Association",
+        "Eersterust Taxi Association",
+        "Greater Bronkhorstspruit Taxi Association"
+      ]
+    },
+    "route_id": {
+      "type": "esriFieldTypeString",
+      "length": 10,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 169,
+      "domain": null,
+      "sample": [
+        "CR0001",
+        "CR0002",
+        "CR0003",
+        "CR0004",
+        "CR0005",
+        "CR0014",
+        "CR0015",
+        "CR0016"
+      ]
+    },
+    "shapeno": {
+      "type": "esriFieldTypeString",
+      "length": 10,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 661,
+      "domain": null,
+      "sample": [
+        "CR0001A",
+        "CR0001B",
+        "CR0001C",
+        "CR0001D",
+        "CR0001E",
+        "CR0001F",
+        "CR0002A",
+        "CR0002B"
+      ]
+    },
+    "surveydate": {
+      "type": "esriFieldTypeDate",
+      "length": 29,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 10,
+      "domain": null,
+      "values": [
+        "1543968000000",
+        "1544140800000",
+        "1548288000000",
+        "1548892800000",
+        "1549411200000",
+        "1549497600000",
+        "1549929600000",
+        "1550102400000",
+        "1551139200000",
+        "1551744000000"
+      ],
+      "minIso": "2018-12-05T00:00:00.000Z",
+      "maxIso": "2019-03-05T00:00:00.000Z",
+      "sampleRaw": [
+        1544140800000,
+        1544140800000,
+        1544140800000
+      ]
+    },
+    "dayofweek": {
+      "type": "esriFieldTypeString",
+      "length": 10,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 4,
+      "domain": null,
+      "values": [
+        "Fri",
+        "Thu",
+        "Tue",
+        "Wed"
+      ]
+    },
+    "originname": {
+      "type": "esriFieldTypeString",
+      "length": 200,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 153,
+      "domain": null,
+      "sample": [
+        "Atteridgevielle Taxi Rank",
+        "Mphalane Taxi Rank",
+        "Atteridgeville Train Station",
+        "Laudium Taxi Rank",
+        "Bloed Street Taxi Rank",
+        "Iscor",
+        "Van Der Walt Taxi Rank",
+        "Kalafong Hospital"
+      ]
+    },
+    "originpnt": {
+      "type": "esriFieldTypeString",
+      "length": 200,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 176,
+      "domain": null,
+      "sample": [
+        "Corner Manude Street & Shuwerberg Rd",
+        "Corner Maunde & Mphalane treet",
+        "Corner Makhaza & Maunde Street",
+        "Corner 6th & 4th street",
+        "Corner Lillian Ngoyi & Bloed Street",
+        "Corner Maunde & Quagga RD",
+        "Corner Lillian Ngoyi & Vermeulen Street",
+        "Corner Kalfong RD & Mokwape Mathe Street"
+      ]
+    },
+    "origintype": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 11,
+      "domain": null,
+      "values": [
+        "Complex",
+        "Formal",
+        "Garage",
+        "Informal",
+        "Intersection",
+        "Magistrate Court",
+        "Railway Station",
+        "Shopping Centre",
+        "Stop",
+        "Street",
+        "Train Station"
+      ]
+    },
+    "destname": {
+      "type": "esriFieldTypeString",
+      "length": 200,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 161,
+      "domain": null,
+      "sample": [
+        "Mphalane Taxi Rank",
+        "Atteridgevielle Taxi Rank",
+        "Atteridgeville Train Station",
+        "Laudium Taxi Rank",
+        "Bloed Street Taxi Rank",
+        "Iscor",
+        "Van Der Walt Taxi Rank",
+        "Kalafong Hospital"
+      ]
+    },
+    "destpnt": {
+      "type": "esriFieldTypeString",
+      "length": 200,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 182,
+      "domain": null,
+      "sample": [
+        "Corner Maunde & Mphalane treet",
+        "Corner Manude Street & Shuwerberg Rd",
+        "Corner Makhaza & Maunde Street",
+        "Corner 6th & 4th street",
+        "Corner Lillian Ngoyi & Bloed Street",
+        "Corner Maunde & Quagga RD",
+        "Corner Lillian Ngoyi & Vermeulen Street",
+        "Corner Kalfong RD & Mokwape Mathe Street"
+      ]
+    },
+    "desttype": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 11,
+      "domain": null,
+      "values": [
+        "Complex",
+        "Formal",
+        "Garage",
+        "Informal",
+        "Intersection",
+        "Magistrate Court",
+        "Railway Station",
+        "Shopping Centre",
+        "Stop",
+        "Street",
+        "Train Station"
+      ]
+    },
+    "vianame": {
+      "type": "esriFieldTypeString",
+      "length": 200,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 25,
+      "domain": null,
+      "sample": [
+        " ",
+        "Pretoria North",
+        "Wonderboom",
+        "Garankuwa zone 4",
+        "zone 4",
+        "M17",
+        "wonderboom",
+        "R101"
+      ]
+    },
+    "trnsferpnt": {
+      "type": "esriFieldTypeString",
+      "length": 200,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 41,
+      "domain": null,
+      "sample": [
+        " ",
+        "Phomolong",
+        "Andries & Struben Taxi Rank",
+        "Unisa",
+        "Fonteine",
+        "Andries & Struben Street Taxi Rank",
+        "Wonderboom",
+        "Makapane"
+      ]
+    },
+    "originmuni": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 6,
+      "domain": null,
+      "values": [
+        "City of Ekurhuleni",
+        "City of Johannesburg",
+        "City of Tshwane",
+        "Limpopo",
+        "Mpumalanga",
+        "North West"
+      ]
+    },
+    "destmuni": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 7,
+      "domain": null,
+      "values": [
+        "City of Ekurhuleni",
+        "City of Johannesburg",
+        "City of Tshwane",
+        "Cityr of Tshwane",
+        "Limpopo",
+        "Mpumalanga",
+        "North West"
+      ]
+    },
+    "assocroute": {
+      "type": "esriFieldTypeString",
+      "length": 200,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 42,
+      "domain": null,
+      "sample": [
+        "Atteridgeville Saulsville Taxi Association",
+        "Atteridgeville Saulsville Taxi Owners Association",
+        "Bzaar",
+        "Bazaar",
+        "Bazaar Taxi Association",
+        "Boseka Boeja Taxi Association",
+        "Centurion Taxi Association",
+        "Erasmus Akasia Taxi Association"
+      ]
+    },
+    "noassoc": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 4,
+      "domain": null,
+      "min": 0,
+      "max": 3,
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "noofvehs": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 1,
+      "domain": null,
+      "min": 0,
+      "max": 0,
+      "values": [
+        "0"
+      ]
+    },
+    "noofseats": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 5,
+      "domain": null,
+      "min": 9,
+      "max": 22,
+      "values": [
+        "14",
+        "15",
+        "16",
+        "22",
+        "9"
+      ]
+    },
+    "period": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 3,
+      "domain": null,
+      "min": 1,
+      "max": 3,
+      "values": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "routeleg": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 2,
+      "domain": null,
+      "min": 1,
+      "max": 2,
+      "values": [
+        "1",
+        "2"
+      ]
+    },
+    "fare": {
+      "type": "esriFieldTypeDouble",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 43,
+      "domain": null,
+      "min": 0,
+      "max": 270,
+      "sample": [
+        "10",
+        "12",
+        "16",
+        "115",
+        "60",
+        "80",
+        "160",
+        "170"
+      ]
+    },
+    "alt_fare1": {
+      "type": "esriFieldTypeDouble",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 45,
+      "domain": null,
+      "min": 0,
+      "max": 270,
+      "sample": [
+        "10",
+        "12",
+        "16",
+        "115",
+        "60",
+        "80",
+        "160",
+        "170"
+      ]
+    },
+    "alt_fare2": {
+      "type": "esriFieldTypeDouble",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 45,
+      "domain": null,
+      "min": 0,
+      "max": 270,
+      "sample": [
+        "10",
+        "12",
+        "16",
+        "115",
+        "60",
+        "80",
+        "160",
+        "170"
+      ]
+    },
+    "alt_fare3": {
+      "type": "esriFieldTypeDouble",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 44,
+      "domain": null,
+      "min": 0,
+      "max": 270,
+      "sample": [
+        "10",
+        "12",
+        "16",
+        "115",
+        "60",
+        "80",
+        "160",
+        "170"
+      ]
+    },
+    "alt_fare4": {
+      "type": "esriFieldTypeDouble",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 44,
+      "domain": null,
+      "min": 0,
+      "max": 270,
+      "sample": [
+        "10",
+        "12",
+        "16",
+        "115",
+        "60",
+        "80",
+        "160",
+        "18"
+      ]
+    },
+    "routelengt": {
+      "type": "esriFieldTypeDouble",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 601,
+      "domain": null,
+      "min": 0.85,
+      "max": 338.52,
+      "sample": [
+        "1.49",
+        "1.53",
+        "1.48",
+        "1.33",
+        "0.85",
+        "3.8",
+        "3.09",
+        "3.26"
+      ]
+    },
+    "category": {
+      "type": "esriFieldTypeString",
+      "length": 50,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 3,
+      "domain": null,
+      "values": [
+        "Long Distactance >=101km",
+        "Medium Distance 31km - 100km",
+        "Short Distance 0 to 30 km"
+      ]
+    },
+    "shapefile": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 661,
+      "domain": null,
+      "sample": [
+        "CR0001A",
+        "CR0001B",
+        "CR0001C",
+        "CR0001D",
+        "CR0001E",
+        "CR0001F",
+        "CR0002A",
+        "CR0002B"
+      ]
+    },
+    "shpname": {
+      "type": "esriFieldTypeString",
+      "length": 50,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 661,
+      "domain": null,
+      "sample": [
+        "Tshw_ASOTA_CR0001_CR0001A_track",
+        "Tshw_ASOTA_CR0001_CR0001B Track_track",
+        "Tshw_ASOTA_CR0001_CR0001C Track_track",
+        "Tshw_ASOTA_CR0001_CR0001D Track_track",
+        "Tshw_ASOTA_CR0001_CR0001E Track_track",
+        "Tshw_ASOTA_CR0001_CR0001F Track_track",
+        "Tshw_ASOTA_CR0002_CR0002A Track_track",
+        "Tshw_ASOTA_CR0002_CR0002B Track_track"
+      ]
+    },
+    "matchid": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 165,
+      "domain": null,
+      "min": 0,
+      "max": 1851,
+      "sample": [
+        "1494",
+        "1492",
+        "1496",
+        "1500",
+        "1498",
+        "1501",
+        "1490",
+        "1491"
+      ]
+    },
+    "trackid": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 661,
+      "domain": null,
+      "min": 40001,
+      "max": 40672,
+      "sample": [
+        "40001",
+        "40002",
+        "40003",
+        "40004",
+        "40005",
+        "40006",
+        "40007",
+        "40008"
+      ]
+    },
+    "spo_featur": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 150,
+      "domain": null,
+      "min": 0,
+      "max": 41375,
+      "sample": [
+        "37713",
+        "37710",
+        "37709",
+        "37708",
+        "37707",
+        "37718",
+        "0",
+        "34510"
+      ]
+    },
+    "spo_sp_nm": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 149,
+      "domain": null,
+      "sample": [
+        "Phumolong",
+        "Saulsville SP",
+        "Atteridgeville Ext 6, 16, 17",
+        "Atteridgeville Ext 3, 7",
+        "Atteridgeville SP",
+        "Laudium SP",
+        " ",
+        "Pretoria Central"
+      ]
+    },
+    "spo_mp_nm": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 71,
+      "domain": null,
+      "sample": [
+        "Saulsville",
+        "Atteridgeville",
+        "Laudium",
+        " ",
+        "Pretoria",
+        "Marble Hall",
+        "Wonderkoppies",
+        "Modimolle"
+      ]
+    },
+    "spo_mn_nm": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 21,
+      "domain": null,
+      "sample": [
+        "City of Tshwane",
+        " ",
+        "Ephraim Mogale",
+        "Madibeng",
+        "Modimolle",
+        "Makhuduthamaga",
+        "Elias Motsoaledi",
+        "Thembisile"
+      ]
+    },
+    "spo_dc_nm": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 13,
+      "domain": null,
+      "values": [
+        " ",
+        "Bojanala",
+        "Capricorn",
+        "City of Johannesburg",
+        "City of Tshwane",
+        "Dr Kenneth Kaunda",
+        "Ekurhuleni",
+        "Gert Sibande",
+        "Greater Sekhukhune",
+        "Mopani",
+        "Nkangala",
+        "Waterberg",
+        "West Rand"
+      ]
+    },
+    "spo_label": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 149,
+      "domain": null,
+      "sample": [
+        "Phumolong",
+        "Saulsville SP",
+        "Atteridgeville Ext 6, 16, 17",
+        "Atteridgeville Ext 3, 7",
+        "Atteridgeville SP",
+        "Laudium SP",
+        " ",
+        "Pretoria Central"
+      ]
+    },
+    "spd_featur": {
+      "type": "esriFieldTypeInteger",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 145,
+      "domain": null,
+      "min": 0,
+      "max": 41375,
+      "sample": [
+        "37710",
+        "37713",
+        "37707",
+        "37718",
+        "37719",
+        "37708",
+        "0",
+        "34510"
+      ]
+    },
+    "spd_sp_nm": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 145,
+      "domain": null,
+      "sample": [
+        "Saulsville SP",
+        "Phumolong",
+        "Atteridgeville SP",
+        "Laudium SP",
+        "Claudius",
+        "Atteridgeville Ext 3, 7",
+        " ",
+        "Pretoria Central"
+      ]
+    },
+    "spd_mp_nm": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 72,
+      "domain": null,
+      "sample": [
+        "Saulsville",
+        "Atteridgeville",
+        "Laudium",
+        "Centurion",
+        " ",
+        "Pretoria",
+        "Marble Hall",
+        "Modimolle"
+      ]
+    },
+    "spd_mn_nm": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 23,
+      "domain": null,
+      "sample": [
+        "City of Tshwane",
+        " ",
+        "Ephraim Mogale",
+        "Modimolle",
+        "Makhuduthamaga",
+        "Madibeng",
+        "Elias Motsoaledi",
+        "Thembisile"
+      ]
+    },
+    "spd_dc_nm": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 14,
+      "domain": null,
+      "values": [
+        " ",
+        "Bojanala",
+        "Capricorn",
+        "City of Johannesburg",
+        "City of Tshwane",
+        "Dr Kenneth Kaunda",
+        "Ekurhuleni",
+        "Gert Sibande",
+        "Greater Sekhukhune",
+        "Mopani",
+        "Ngaka Modiri Molema",
+        "Nkangala",
+        "Waterberg",
+        "West Rand"
+      ]
+    },
+    "spd_label": {
+      "type": "esriFieldTypeString",
+      "length": 100,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 145,
+      "domain": null,
+      "sample": [
+        "Saulsville SP",
+        "Phumolong",
+        "Atteridgeville SP",
+        "Laudium SP",
+        "Claudius",
+        "Atteridgeville Ext 3, 7",
+        " ",
+        "Pretoria Central"
+      ]
+    },
+    "shape_leng": {
+      "type": "esriFieldTypeDouble",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 618,
+      "domain": null,
+      "min": 0.0085119,
+      "max": 0.79193603,
+      "sample": [
+        "0.01489335",
+        "0.01532518",
+        "0.01481869",
+        "0.01331191",
+        "0.0085119",
+        "0.03796968",
+        "0.03091239",
+        "0.03257469"
+      ]
+    },
+    "SHAPE__Length": {
+      "type": "esriFieldTypeDouble",
+      "length": null,
+      "nullable": true,
+      "nonNull": 661,
+      "nullCount": 0,
+      "distinct": 619,
+      "domain": null,
+      "min": 973.6342842648903,
+      "max": 88882.59940178698,
+      "sample": [
+        "1696.9209597461852",
+        "1745.3652163198526",
+        "1687.670642773323",
+        "1515.800472068645",
+        "973.6342842648903",
+        "4427.913899225669",
+        "3619.8359875752244",
+        "3805.6595649782125"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1495 @@
+{
+  "CR0034": [
+    {
+      "fid": 74,
+      "route_id": "CR0034",
+      "routeleg": 1,
+      "tracking": 40073,
+      "matchid": 1506,
+      "date": "2019-01-24",
+      "day": "Thu",
+      "period": 1,
+      "origin": "Marabastad Taxi Rank",
+      "originPnt": "Corner Mogul & Tenth Street",
+      "dest": "Soshanguve Block X",
+      "destPnt": "Taolo Street",
+      "via": "",
+      "xfer": "",
+      "fare": 25,
+      "alt": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "km": 36.89,
+      "shpKm": 0,
+      "assoc": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 75,
+      "route_id": "CR0034",
+      "routeleg": 2,
+      "tracking": 40074,
+      "matchid": 1506,
+      "date": "2019-01-24",
+      "day": "Thu",
+      "period": 1,
+      "origin": "Soshanguve Block X",
+      "originPnt": "Taolo Street",
+      "dest": "Marabastad Taxi Rank",
+      "destPnt": "Corner Mogul & Tenth Street",
+      "via": "",
+      "xfer": "",
+      "fare": 25,
+      "alt": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "km": 34.74,
+      "shpKm": 0,
+      "assoc": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 76,
+      "route_id": "CR0034",
+      "routeleg": 1,
+      "tracking": 40075,
+      "matchid": 1506,
+      "date": "2019-01-24",
+      "day": "Thu",
+      "period": 2,
+      "origin": "Marabastad Taxi Rank",
+      "originPnt": "Corner Mogul & Tenth Street",
+      "dest": "Soutpan",
+      "destPnt": "Soutpan Rd",
+      "via": "",
+      "xfer": "",
+      "fare": 25,
+      "alt": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "km": 43.25,
+      "shpKm": 0,
+      "assoc": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 77,
+      "route_id": "CR0034",
+      "routeleg": 2,
+      "tracking": 40076,
+      "matchid": 1506,
+      "date": "2019-01-24",
+      "day": "Thu",
+      "period": 2,
+      "origin": "Soutpan",
+      "originPnt": "Soutpan Rd",
+      "dest": "Bloed Mall Taci Rank",
+      "destPnt": "Corner Lillian Ngoyi & Bloed Street",
+      "via": "",
+      "xfer": "",
+      "fare": 25,
+      "alt": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "km": 38.08,
+      "shpKm": 0,
+      "assoc": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 78,
+      "route_id": "CR0034",
+      "routeleg": 1,
+      "tracking": 40077,
+      "matchid": 1506,
+      "date": "2019-01-24",
+      "day": "Thu",
+      "period": 3,
+      "origin": "Marabastad Taxi Rank",
+      "originPnt": "Corner Mogul & Tenth Street",
+      "dest": "Soshanguve Block V",
+      "destPnt": "Botsebi Street",
+      "via": "",
+      "xfer": "",
+      "fare": 25,
+      "alt": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "km": 37.98,
+      "shpKm": 0,
+      "assoc": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 79,
+      "route_id": "CR0034",
+      "routeleg": 2,
+      "tracking": 40078,
+      "matchid": 1506,
+      "date": "2019-01-24",
+      "day": "Thu",
+      "period": 3,
+      "origin": "Soshanguve Block V",
+      "originPnt": "Botsebi Street",
+      "dest": "Marabastad Taxi Rank",
+      "destPnt": "Corner Mogul & Tenth Street",
+      "via": "",
+      "xfer": "",
+      "fare": 25,
+      "alt": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "km": 33.91,
+      "shpKm": 0,
+      "assoc": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    }
+  ],
+  "CR0050": [
+    {
+      "fid": 630,
+      "route_id": "CR0050",
+      "routeleg": 1,
+      "tracking": 40638,
+      "matchid": 1798,
+      "date": "2019-01-24",
+      "day": "Thu",
+      "period": 1,
+      "origin": "Bloed Mall Taxi Rank",
+      "originPnt": "Corner Lillian Ngoyi & Bloed Street",
+      "dest": "Natalspruit Taxi Rank",
+      "destPnt": "Corner Kgotso & Hospital Rd",
+      "via": "",
+      "xfer": "",
+      "fare": 40,
+      "alt": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "km": 73.82,
+      "shpKm": 0,
+      "assoc": "Simunye Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 631,
+      "route_id": "CR0050",
+      "routeleg": 2,
+      "tracking": 40639,
+      "matchid": 1798,
+      "date": "2019-01-24",
+      "day": "Thu",
+      "period": 1,
+      "origin": "Natalspruit Taxi Rank",
+      "originPnt": "Corner Kgotso & Hospital Rd",
+      "dest": "Bloed Mall Taxi Rank",
+      "destPnt": "Corner Lillian Ngoyi & Bloed Street",
+      "via": "",
+      "xfer": "",
+      "fare": 40,
+      "alt": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "km": 67.56,
+      "shpKm": 0,
+      "assoc": "Simunye Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 632,
+      "route_id": "CR0050",
+      "routeleg": 1,
+      "tracking": 40640,
+      "matchid": 1798,
+      "date": "2019-01-24",
+      "day": "Thu",
+      "period": 2,
+      "origin": "Bloed Mall Taxi Rank",
+      "originPnt": "Corner Lillian Ngoyi & Bloed Street",
+      "dest": "Natalspruit Taxi Rank",
+      "destPnt": "Corner Kgotso & Hospital Rd",
+      "via": "",
+      "xfer": "",
+      "fare": 40,
+      "alt": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "km": 76.02,
+      "shpKm": 0,
+      "assoc": "Simunye Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 633,
+      "route_id": "CR0050",
+      "routeleg": 2,
+      "tracking": 40641,
+      "matchid": 1798,
+      "date": "2019-01-24",
+      "day": "Thu",
+      "period": 3,
+      "origin": "Natalspruit Taxi Rank",
+      "originPnt": "Corner Kgotso & Hospital Rd",
+      "dest": "Bloed Mall Taxi Rank",
+      "destPnt": "Corner Lillian Ngoyi & Bloed Street",
+      "via": "",
+      "xfer": "",
+      "fare": 40,
+      "alt": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "km": 69.34,
+      "shpKm": 0,
+      "assoc": "Simunye Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    }
+  ],
+  "CR0019": [
+    {
+      "fid": 496,
+      "route_id": "CR0019",
+      "routeleg": 1,
+      "tracking": 40503,
+      "matchid": 1751,
+      "date": "2018-12-05",
+      "day": "Wed",
+      "period": 1,
+      "origin": "Marabastad Taxi Rank",
+      "originPnt": "Corner Mogul & Tenth Street",
+      "dest": "Randburg Mall Taxi Rank",
+      "destPnt": "Jan Smuts Ave",
+      "via": "",
+      "xfer": "",
+      "fare": 32,
+      "alt": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "km": 51.52,
+      "shpKm": 0,
+      "assoc": "Pretoria Randburg Soshanguve Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 497,
+      "route_id": "CR0019",
+      "routeleg": 2,
+      "tracking": 40504,
+      "matchid": 1751,
+      "date": "2018-12-05",
+      "day": "Wed",
+      "period": 1,
+      "origin": "Randburg Mall Taxi Rank",
+      "originPnt": "Jan Smuts Ave",
+      "dest": "Marabastad Taxi Rank",
+      "destPnt": "Corner Mogul & Tenth Street",
+      "via": "",
+      "xfer": "",
+      "fare": 32,
+      "alt": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "km": 49.24,
+      "shpKm": 0,
+      "assoc": "Pretoria Randburg Soshanguve Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 498,
+      "route_id": "CR0019",
+      "routeleg": 1,
+      "tracking": 40505,
+      "matchid": 1751,
+      "date": "2018-12-05",
+      "day": "Wed",
+      "period": 3,
+      "origin": "Marabastad Taxi Rank",
+      "originPnt": "Corner Mogul & Tenth Street",
+      "dest": "Randburg Mall Taxi Rank",
+      "destPnt": "Jan Smuts Ave",
+      "via": "",
+      "xfer": "",
+      "fare": 32,
+      "alt": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "km": 48.27,
+      "shpKm": 0,
+      "assoc": "Pretoria Randburg Soshanguve Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 499,
+      "route_id": "CR0019",
+      "routeleg": 2,
+      "tracking": 40506,
+      "matchid": 1751,
+      "date": "2018-12-05",
+      "day": "Wed",
+      "period": 3,
+      "origin": "Randburg Mall Taxi Rank",
+      "originPnt": "Jan Smuts Ave",
+      "dest": "Marabastad Taxi Rank",
+      "destPnt": "Corner Mogul & Tenth Street",
+      "via": "",
+      "xfer": "",
+      "fare": 32,
+      "alt": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "km": 50.72,
+      "shpKm": 0,
+      "assoc": "Pretoria Randburg Soshanguve Taxi Association",
+      "category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehs": 0
+    }
+  ],
+  "CR0055": [
+    {
+      "fid": 147,
+      "route_id": "CR0055",
+      "routeleg": 1,
+      "tracking": 40152,
+      "matchid": 1546,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 1,
+      "origin": "Prinsloo Taxi Rank",
+      "originPnt": "Corner Struben & Sisulu Street",
+      "dest": "Waterkloof Heights Taxi Rank",
+      "destPnt": "Corner Eridanus & Rigel Avenue",
+      "via": "",
+      "xfer": "",
+      "fare": 15,
+      "alt": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "km": 9.45,
+      "shpKm": 0,
+      "assoc": "Elardus Park Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 148,
+      "route_id": "CR0055",
+      "routeleg": 2,
+      "tracking": 40153,
+      "matchid": 1546,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 1,
+      "origin": "Waterkloof Heights Taxi Rank",
+      "originPnt": "Corner Eridanus & Rigel Avenue",
+      "dest": "Dr Savage Taxi Rank",
+      "destPnt": "Corner Dr Savage & Soutpansberg",
+      "via": "",
+      "xfer": "",
+      "fare": 15,
+      "alt": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "km": 10.22,
+      "shpKm": 0,
+      "assoc": "Elardus Park Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 149,
+      "route_id": "CR0055",
+      "routeleg": 1,
+      "tracking": 40154,
+      "matchid": 1546,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 2,
+      "origin": "Prinsloo Taxi Rank",
+      "originPnt": "Corner Struben & Sisulu Street",
+      "dest": "Waterkloof Heights Taxi Rank",
+      "destPnt": "Corner Eridanus & Rigel Avenue",
+      "via": "",
+      "xfer": "",
+      "fare": 15,
+      "alt": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "km": 11.27,
+      "shpKm": 0,
+      "assoc": "Elardus Park Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 150,
+      "route_id": "CR0055",
+      "routeleg": 2,
+      "tracking": 40155,
+      "matchid": 1546,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 2,
+      "origin": "Waterkloof Heights Taxi Rank",
+      "originPnt": "Corner Eridanus & Rigel Avenue",
+      "dest": "Dr Savage Taxi Rank",
+      "destPnt": "Corner Dr Savage & Soutpansberg",
+      "via": "",
+      "xfer": "",
+      "fare": 15,
+      "alt": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "km": 12.06,
+      "shpKm": 0,
+      "assoc": "Elardus Park Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 151,
+      "route_id": "CR0055",
+      "routeleg": 1,
+      "tracking": 40156,
+      "matchid": 1546,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 3,
+      "origin": "Prinsloo Taxi Rank",
+      "originPnt": "Corner Struben & Sisulu Street",
+      "dest": "Erasmuskloof",
+      "destPnt": "Corner R50 & N4",
+      "via": "",
+      "xfer": "",
+      "fare": 15,
+      "alt": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "km": 11.42,
+      "shpKm": 0,
+      "assoc": "Elardus Park Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 152,
+      "route_id": "CR0055",
+      "routeleg": 2,
+      "tracking": 40157,
+      "matchid": 1546,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 3,
+      "origin": "Erasmuskloof",
+      "originPnt": "Corner R50 & N4",
+      "dest": "Prinsloo Taxi Rank",
+      "destPnt": "Corner Struben & Sisulu Street",
+      "via": "",
+      "xfer": "",
+      "fare": 15,
+      "alt": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "km": 14.81,
+      "shpKm": 0,
+      "assoc": "Elardus Park Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    }
+  ],
+  "CR0066": [
+    {
+      "fid": 516,
+      "route_id": "CR0066",
+      "routeleg": 1,
+      "tracking": 40523,
+      "matchid": 1760,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 1,
+      "origin": "Bosman Taxi Rank",
+      "originPnt": "Cnr Jeff Masemola & Bosman Street",
+      "dest": "Marabastad Taxi Rank",
+      "destPnt": "Corner Mogul & Fourth",
+      "via": "",
+      "xfer": "",
+      "fare": 12,
+      "alt": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "km": 4.39,
+      "shpKm": 0,
+      "assoc": "Pretoria Station Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 517,
+      "route_id": "CR0066",
+      "routeleg": 2,
+      "tracking": 40524,
+      "matchid": 1760,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 1,
+      "origin": "Marabastad Taxi Rank",
+      "originPnt": "Corner Mogul & Fourth",
+      "dest": "Tembisa Taxi Rank",
+      "destPnt": "Corner Scheiding & Railway Street",
+      "via": "",
+      "xfer": "",
+      "fare": 12,
+      "alt": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "km": 3.68,
+      "shpKm": 0,
+      "assoc": "Pretoria Station Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 518,
+      "route_id": "CR0066",
+      "routeleg": 1,
+      "tracking": 40525,
+      "matchid": 1760,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 2,
+      "origin": "Bosman Taxi Rank",
+      "originPnt": "Cnr Jeff Masemola & Bosman Street",
+      "dest": "Marabastad Taxi Rank",
+      "destPnt": "Corner Mogul & Fourth",
+      "via": "",
+      "xfer": "",
+      "fare": 12,
+      "alt": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "km": 4.39,
+      "shpKm": 0,
+      "assoc": "Pretoria Station Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 519,
+      "route_id": "CR0066",
+      "routeleg": 2,
+      "tracking": 40526,
+      "matchid": 1760,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 2,
+      "origin": "Marabastad Taxi Rank",
+      "originPnt": "Corner Mogul & Fourth",
+      "dest": "Bosman Taxi Rank",
+      "destPnt": "Cnr Jeff Masemola & Bosman Street",
+      "via": "",
+      "xfer": "",
+      "fare": 12,
+      "alt": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "km": 3.68,
+      "shpKm": 0,
+      "assoc": "Pretoria Station Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 520,
+      "route_id": "CR0066",
+      "routeleg": 1,
+      "tracking": 40527,
+      "matchid": 1760,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 3,
+      "origin": "Bosman Taxi Rank",
+      "originPnt": "Cnr Jeff Masemola & Bosman Street",
+      "dest": "Marabastad Taxi Rank",
+      "destPnt": "Corner Mogul & Fourth",
+      "via": "",
+      "xfer": "",
+      "fare": 12,
+      "alt": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "km": 4.58,
+      "shpKm": 0,
+      "assoc": "Pretoria Station Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    },
+    {
+      "fid": 521,
+      "route_id": "CR0066",
+      "routeleg": 2,
+      "tracking": 40528,
+      "matchid": 1760,
+      "date": "2019-01-31",
+      "day": "Thu",
+      "period": 3,
+      "origin": "Marabastad Taxi Rank",
+      "originPnt": "Corner Mogul & Fourth",
+      "dest": "Tembisa Taxi Rank",
+      "destPnt": "Corner Scheiding & Railway Street",
+      "via": "",
+      "xfer": "",
+      "fare": 12,
+      "alt": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "km": 3.78,
+      "shpKm": 0,
+      "assoc": "Pretoria Station Taxi Association",
+      "category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehs": 0
+    }
+  ],
+  "altFareProfile": {
+    "rows": 661,
+    "anyAltNonZero": 660,
+    "altAllEqualFare": 620,
+    "altIntroducesNewValue": 41,
+    "samples": [
+      [
+        170,
+        170,
+        170,
+        170,
+        18
+      ],
+      [
+        40,
+        20,
+        14,
+        10,
+        10
+      ],
+      [
+        40,
+        20,
+        14,
+        10,
+        10
+      ],
+      [
+        40,
+        20,
+        14,
+        10,
+        10
+      ],
+      [
+        40,
+        20,
+        14,
+        10,
+        10
+      ],
+      [
+        60,
+        40,
+        40,
+        40,
+        40
+      ],
+      [
+        60,
+        40,
+        40,
+        40,
+        40
+      ],
+      [
+        18,
+        30,
+        30,
+        30,
+        30
+      ],
+      [
+        18,
+        30,
+        30,
+        30,
+        30
+      ],
+      [
+        60,
+        60,
+        40,
+        40,
+        40
+      ],
+      [
+        18,
+        15,
+        15,
+        15,
+        15
+      ],
+      [
+        18,
+        18,
+        18,
+        18,
+        15
+      ]
+    ]
+  },
+  "routeConsistency": {
+    "routeIds": 169,
+    "multiAssoc": 0,
+    "multiCategory": 8,
+    "multiSeats": 22,
+    "multiDate": 0,
+    "multiOriginMuni": 53,
+    "multiAssocSamples": [],
+    "multiDateSamples": []
+  },
+  "tracksPerBucket": {
+    "buckets": 335,
+    "tracks": 661,
+    "distribution": {
+      "1": 130,
+      "2": 88,
+      "3": 113,
+      "4": 4
+    }
+  },
+  "returnLabelMismatch": {
+    "leg2Tracks": 327,
+    "unmatched": 19,
+    "samples": [
+      {
+        "rid": "CR0034",
+        "leg2": "soutpan>bloed mall taci rank",
+        "leg1Pairs": [
+          "marabastad taxi rank>soshanguve block x",
+          "marabastad taxi rank>soutpan",
+          "marabastad taxi rank>soshanguve block v"
+        ]
+      },
+      {
+        "rid": "CR0054",
+        "leg2": "elardus taxi rank>dr savage taxi rank",
+        "leg1Pairs": [
+          "prinsloo taxi rank>elardus taxi rank"
+        ]
+      },
+      {
+        "rid": "CR0055",
+        "leg2": "waterkloof heights taxi rank>dr savage taxi rank",
+        "leg1Pairs": [
+          "prinsloo taxi rank>waterkloof heights taxi rank",
+          "prinsloo taxi rank>erasmuskloof"
+        ]
+      },
+      {
+        "rid": "CR0055",
+        "leg2": "waterkloof heights taxi rank>dr savage taxi rank",
+        "leg1Pairs": [
+          "prinsloo taxi rank>waterkloof heights taxi rank",
+          "prinsloo taxi rank>erasmuskloof"
+        ]
+      },
+      {
+        "rid": "CR0040",
+        "leg2": "hammanskraal taxi rank>bloed mall taxi rank",
+        "leg1Pairs": [
+          "bloed mall taxi rank>hammanskraal temba city"
+        ]
+      },
+      {
+        "rid": "CR0040",
+        "leg2": "hammanskraal taxi rank>bloed mall taxi rank",
+        "leg1Pairs": [
+          "bloed mall taxi rank>hammanskraal temba city"
+        ]
+      },
+      {
+        "rid": "CR0057",
+        "leg2": "mtn taxi rank>jerusalem taxi rank",
+        "leg1Pairs": [
+          "bosman taxi rank>mtn taxi rank"
+        ]
+      },
+      {
+        "rid": "CR0057",
+        "leg2": "mtn taxi rank>jerusalem taxi rank",
+        "leg1Pairs": [
+          "bosman taxi rank>mtn taxi rank"
+        ]
+      },
+      {
+        "rid": "CR0057",
+        "leg2": "mtn taxi rank>jerusalem taxi rank",
+        "leg1Pairs": [
+          "bosman taxi rank>mtn taxi rank"
+        ]
+      },
+      {
+        "rid": "CR0088",
+        "leg2": "prinsloo taxi rank>nelmapius taxi rank",
+        "leg1Pairs": [
+          "nelmapius taxi rank>bloed mall taxi rank"
+        ]
+      },
+      {
+        "rid": "CR0088",
+        "leg2": "prinsloo taxi rank>nelmapius taxi rank",
+        "leg1Pairs": [
+          "nelmapius taxi rank>bloed mall taxi rank"
+        ]
+      },
+      {
+        "rid": "CR0088",
+        "leg2": "prinsloo taxi rank>nelmapius taxi rank",
+        "leg1Pairs": [
+          "nelmapius taxi rank>bloed mall taxi rank"
+        ]
+      }
+    ]
+  },
+  "cbdRanks": [
+    {
+      "id": "rank-bloed-mall-taxi-rank",
+      "name": "Bloed Mall Taxi Rank",
+      "area": "Pretoria, City of Tshwane",
+      "loc": {
+        "latitude": -25.7400597,
+        "longitude": 28.1949233
+      }
+    },
+    {
+      "id": "rank-f1",
+      "name": "M11 Rd Taxi Rank",
+      "area": "Pretoria, Pretoria CBD",
+      "loc": {
+        "latitude": -25.7555514,
+        "longitude": 28.1868219
+      }
+    },
+    {
+      "id": "rank-f12",
+      "name": "152-160 M11 Rd Taxi Rank",
+      "area": "Pretoria, Pretoria CBD",
+      "loc": {
+        "latitude": -25.7555563,
+        "longitude": 28.1869764
+      }
+    },
+    {
+      "id": "rank-f2",
+      "name": "Bosman Station Square",
+      "area": "Pretoria Cbd",
+      "loc": {
+        "latitude": -25.7560556,
+        "longitude": 28.1863567
+      }
+    },
+    {
+      "id": "rank-f25",
+      "name": "Belle Ombre",
+      "area": "Marabastad, Pretoria",
+      "loc": {
+        "latitude": -25.7385087,
+        "longitude": 28.1805604
+      }
+    },
+    {
+      "id": "rank-f28",
+      "name": "49-59 2nd St Taxi Rank",
+      "area": "Marabastad, Pretoria",
+      "loc": {
+        "latitude": -25.7412334,
+        "longitude": 28.1739151
+      }
+    },
+    {
+      "id": "rank-f36",
+      "name": "396 Grand St Taxi Rank",
+      "area": "Marabastad",
+      "loc": {
+        "latitude": -25.7408565,
+        "longitude": 28.175349
+      }
+    },
+    {
+      "id": "rank-f38",
+      "name": "Boom 4th street",
+      "area": "Marabastad, Pretoria",
+      "loc": {
+        "latitude": -25.7400349,
+        "longitude": 28.1745611
+      }
+    },
+    {
+      "id": "rank-f40",
+      "name": "187-156 Mogul St Taxi Rank",
+      "area": "Marabastad, Pretoria",
+      "loc": {
+        "latitude": -25.7384,
+        "longitude": 28.1760346
+      }
+    },
+    {
+      "id": "rank-f43",
+      "name": "202 Boom St Taxi Rank",
+      "area": "Pretoria Cbd, Pretori Cbd",
+      "loc": {
+        "latitude": -25.739334,
+        "longitude": 28.1896581
+      }
+    },
+    {
+      "id": "rank-f45",
+      "name": "Schubart Park",
+      "area": "Pretoria Cbd",
+      "loc": {
+        "latitude": -25.7389325,
+        "longitude": 28.1873792
+      }
+    },
+    {
+      "id": "rank-f47",
+      "name": "Van Der Walt(Top Centre)",
+      "area": "Preetoria Cbd, Pretoria Cbd",
+      "loc": {
+        "latitude": -25.7447609,
+        "longitude": 28.1918131
+      }
+    },
+    {
+      "id": "rank-f48",
+      "name": "Prinsloo Street-To-Nellmapius",
+      "area": "Pretoria Cbd, Pretoria Cdb",
+      "loc": {
+        "latitude": -25.7442432,
+        "longitude": 28.1930543
+      }
+    },
+    {
+      "id": "rank-f49",
+      "name": "Prinsloo ST & Bloed ST",
+      "area": "Pretoria Cbd",
+      "loc": {
+        "latitude": -25.7429012,
+        "longitude": 28.1952568
+      }
+    },
+    {
+      "id": "rank-f51",
+      "name": "Bloed Street East Rank",
+      "area": "Pretoria",
+      "loc": {
+        "latitude": -25.7393428,
+        "longitude": 28.19123
+      }
+    },
+    {
+      "id": "rank-f62",
+      "name": "Brown St & Van de Walt",
+      "area": "Pretoria Cbd",
+      "loc": {
+        "latitude": -25.7409609,
+        "longitude": 28.1927944
+      }
+    },
+    {
+      "id": "rank-f64",
+      "name": "Van De Walt St & Struben St",
+      "area": "Pretoria Cbd",
+      "loc": {
+        "latitude": -25.7408827,
+        "longitude": 28.1925675
+      }
+    },
+    {
+      "id": "rank-f65",
+      "name": "Van De Walt & Proes St",
+      "area": "Pretoria Cbd",
+      "loc": {
+        "latitude": -25.7425993,
+        "longitude": 28.1925897
+      }
+    },
+    {
+      "id": "rank-f66",
+      "name": "VAN DE WALT &amp;amp; VERMEULEN ST",
+      "area": "Pretoria Cbd",
+      "loc": {
+        "latitude": -25.743201,
+        "longitude": 28.1925527
+      }
+    },
+    {
+      "id": "rank-f68",
+      "name": "Scheiding St Taxi Rank",
+      "area": "Pretoria Cbd",
+      "loc": {
+        "latitude": -25.7551226,
+        "longitude": 28.1910987
+      }
+    },
+    {
+      "id": "rank-f80",
+      "name": "7 Sisulu Taxi Rank",
+      "area": "Pretoria CBD, Pretoria",
+      "loc": {
+        "latitude": -25.7459149,
+        "longitude": 28.192933
+      }
+    },
+    {
+      "id": "rank-f81",
+      "name": "Prinsloo str and proes",
+      "area": "Pretoria CBD, Pretoria",
+      "loc": {
+        "latitude": -25.7461049,
+        "longitude": 28.1955294
+      }
+    },
+    {
+      "id": "rank-f82",
+      "name": "Struben Street Rank",
+      "area": "Pretoria CBD, Pretoria",
+      "loc": {
+        "latitude": -25.7429757,
+        "longitude": 28.1952213
+      }
+    },
+    {
+      "id": "rank-marabastad",
+      "name": "Marabastad",
+      "area": "Brits, City of Tshwane",
+      "loc": {
+        "latitude": -25.6214249,
+        "longitude": 27.9778719
+      }
+    },
+    {
+      "id": "rank-marabastad-2",
+      "name": "Marabastad",
+      "area": "Brits, City of Tshwane",
+      "loc": {
+        "latitude": -25.6011982,
+        "longitude": 27.9729629
+      }
+    },
+    {
+      "id": "rank-marabastad-taxi-rank",
+      "name": "Marabastad Taxi Rank",
+      "area": "Pretoria, City of Tshwane",
+      "loc": {
+        "latitude": -25.7401664,
+        "longitude": 28.1771933
+      }
+    }
+  ],
+  "seedCR0034": [
+    {
+      "route": {
+        "id": "rt-cr0034",
+        "label": "Marabastad Taxi Rank ↔ Soshanguve Block V",
+        "associationId": "assoc-403",
+        "category": "medium",
+        "mode": "mini_bus_taxi",
+        "seats": 15,
+        "isBlocked": false,
+        "sourceNote": "CSIR taxi route survey (route_id CR0034, surveyed 2019-01-24)"
+      },
+      "legs": [
+        {
+          "id": "leg-cr0034-out",
+          "from": "rank-f40",
+          "to": "rank-soshanguve-block-v",
+          "km": 38,
+          "fare": 25,
+          "dir": "out"
+        },
+        {
+          "id": "leg-cr0034-return",
+          "from": "rank-soshanguve-block-v",
+          "to": "rank-f28",
+          "km": 33.9,
+          "fare": 25,
+          "dir": "return"
+        }
+      ]
+    },
+    {
+      "route": {
+        "id": "rt-cr0034-2",
+        "label": "Marabastad Taxi Rank ↔ Soshanguve Block X",
+        "associationId": "assoc-403",
+        "category": "medium",
+        "mode": "mini_bus_taxi",
+        "seats": 15,
+        "isBlocked": false,
+        "sourceNote": "CSIR taxi route survey (route_id CR0034, surveyed 2019-01-24)"
+      },
+      "legs": [
+        {
+          "id": "leg-cr0034-2-out",
+          "from": "rank-f40",
+          "to": "rank-soshanguve-block-x",
+          "km": 36.9,
+          "fare": 25,
+          "dir": "out"
+        },
+        {
+          "id": "leg-cr0034-2-return",
+          "from": "rank-soshanguve-block-x",
+          "to": "rank-marabastad-taxi-rank",
+          "km": 34.7,
+          "fare": 25,
+          "dir": "return"
+        }
+      ]
+    },
+    {
+      "route": {
+        "id": "rt-cr0034-3",
+        "label": "Marabastad Taxi Rank ↔ Soutpan",
+        "associationId": "assoc-403",
+        "category": "medium",
+        "mode": "mini_bus_taxi",
+        "seats": 15,
+        "isBlocked": false,
+        "sourceNote": "CSIR taxi route survey (route_id CR0034, surveyed 2019-01-24)"
+      },
+      "legs": [
+        {
+          "id": "leg-cr0034-3-out",
+          "from": "rank-f40",
+          "to": "rank-soutpan",
+          "km": 43.3,
+          "fare": 25,
+          "dir": "out"
+        }
+      ]
+    },
+    {
+      "route": {
+        "id": "rt-cr0034-4",
+        "label": "Soutpan ↔ Bloed Mall Taci Rank",
+        "associationId": "assoc-403",
+        "category": "medium",
+        "mode": "mini_bus_taxi",
+        "seats": 15,
+        "isBlocked": false,
+        "sourceNote": "CSIR taxi route survey (route_id CR0034, surveyed 2019-01-24)"
+      },
+      "legs": [
+        {
+          "id": "leg-cr0034-4-out",
+          "from": "rank-soutpan",
+          "to": "rank-f45",
+          "km": 38.1,
+          "fare": 25,
+          "dir": "out"
+        }
+      ]
+    }
+  ],
+  "seedCR0034Ranks": [
+    {
+      "id": "rank-f40",
+      "name": "187-156 Mogul St Taxi Rank",
+      "loc": {
+        "latitude": -25.7384,
+        "longitude": 28.1760346
+      },
+      "note": "Informal loading point in Marabastad. 4 queue marshals on duty. 4 loading bays. "
+    },
+    {
+      "id": "rank-soshanguve-block-v",
+      "name": "Soshanguve Block V",
+      "loc": {
+        "latitude": -25.4469465,
+        "longitude": 28.1217968
+      },
+      "note": "Informal boarding point: Botsebi Street."
+    },
+    {
+      "id": "rank-f28",
+      "name": "49-59 2nd St Taxi Rank",
+      "loc": {
+        "latitude": -25.7412334,
+        "longitude": 28.1739151
+      },
+      "note": "Informal loading point in Marabastad. 1 queue marshals on duty. 1 loading bays. "
+    },
+    {
+      "id": "rank-soshanguve-block-x",
+      "name": "Soshanguve Block X",
+      "loc": {
+        "latitude": -25.4574252,
+        "longitude": 28.1277082
+      },
+      "note": "Informal boarding point: Taolo Street."
+    },
+    {
+      "id": "rank-marabastad-taxi-rank",
+      "name": "Marabastad Taxi Rank",
+      "loc": {
+        "latitude": -25.7401664,
+        "longitude": 28.1771933
+      },
+      "note": "Formal boarding point: Corner Mogul & Tenth Street."
+    },
+    {
+      "id": "rank-soutpan",
+      "name": "Soutpan",
+      "loc": {
+        "latitude": -25.4139895,
+        "longitude": 28.1073757
+      },
+      "note": "Informal boarding point: Soutpan Rd."
+    },
+    {
+      "id": "rank-f45",
+      "name": "Schubart Park",
+      "loc": {
+        "latitude": -25.7389325,
+        "longitude": 28.1873792
+      },
+      "note": "Informal loading point in Pretoria Cbd. 2 queue marshals on duty. 1 loading bays"
+    }
+  ],
+  "f40f45": {
+    "directLeg": [],
+    "f40out": 19,
+    "f45in": 2,
+    "f45out": 2
+  },
+  "seedLabelDisagreement": {
+    "mismatches": 155,
+    "samples": [
+      {
+        "leg": "leg-cr0001-out",
+        "route": "rt-cr0001",
+        "label": "atteridgeville Taxi Rank ↔ Mphalane Taxi Rank",
+        "from": "phomolong",
+        "to": "mphalane taxi rank"
+      },
+      {
+        "leg": "leg-cr0001-return",
+        "route": "rt-cr0001",
+        "label": "atteridgeville Taxi Rank ↔ Mphalane Taxi Rank",
+        "from": "mphalane taxi rank",
+        "to": "phomolong"
+      },
+      {
+        "leg": "leg-cr0003-out",
+        "route": "rt-cr0003",
+        "label": "Mphalane Taxi Rank ↔ Laudium Taxi Rank",
+        "from": "mphalane taxi rank",
+        "to": "first street"
+      },
+      {
+        "leg": "leg-cr0003-return",
+        "route": "rt-cr0003",
+        "label": "Mphalane Taxi Rank ↔ Laudium Taxi Rank",
+        "from": "first street",
+        "to": "phomolong"
+      },
+      {
+        "leg": "leg-cr0004-out",
+        "route": "rt-cr0004",
+        "label": "Mphalane Taxi Rank ↔ Bloed Street Taxi Rank",
+        "from": "mphalane taxi rank",
+        "to": "van de walt st & struben st"
+      },
+      {
+        "leg": "leg-cr0004-return",
+        "route": "rt-cr0004",
+        "label": "Mphalane Taxi Rank ↔ Bloed Street Taxi Rank",
+        "from": "van de walt st & struben st",
+        "to": "mphalane taxi rank"
+      },
+      {
+        "leg": "leg-cr0011-out",
+        "route": "rt-cr0011",
+        "label": "Groblersdal Taxi Rank ↔ Marabastad Taxi Rank",
+        "from": "boom 4th street",
+        "to": "groblersdal taxi rank"
+      },
+      {
+        "leg": "leg-cr0013-return",
+        "route": "rt-cr0013",
+        "label": "Bazaar Taxi Rank ↔ Jane Furse Taxi Rank",
+        "from": "jane furse taxi rank",
+        "to": "boom 4th street"
+      },
+      {
+        "leg": "leg-cr0014-out",
+        "route": "rt-cr0014",
+        "label": "Mphalane Taxi Rank ↔ Van Der Walt Taxi Rank",
+        "from": "mphalane taxi rank",
+        "to": "van der walt(top centre)"
+      },
+      {
+        "leg": "leg-cr0014-return",
+        "route": "rt-cr0014",
+        "label": "Mphalane Taxi Rank ↔ Van Der Walt Taxi Rank",
+        "from": "prinsloo street-to-nellmapius",
+        "to": "mphalane taxi rank"
+      },
+      {
+        "leg": "leg-cr0020-out",
+        "route": "rt-cr0020",
+        "label": "Marabastad Taxi Rank ↔ Hammanskraal Taxi Rank",
+        "from": "187-156 mogul st taxi rank",
+        "to": "hammanskraal station"
+      },
+      {
+        "leg": "leg-cr0020-return",
+        "route": "rt-cr0020",
+        "label": "Marabastad Taxi Rank ↔ Hammanskraal Taxi Rank",
+        "from": "hammanskraal station",
+        "to": "schubart park"
+      },
+      {
+        "leg": "leg-cr0034-4-out",
+        "route": "rt-cr0034-4",
+        "label": "Soutpan ↔ Bloed Mall Taci Rank",
+        "from": "soutpan",
+        "to": "schubart park"
+      },
+      {
+        "leg": "leg-cr0037-out",
+        "route": "rt-cr0037",
+        "label": "Bloed Mall Taxi Rank ↔ Bela Bela Taxi Rank",
+        "from": "bloed street east rank",
+        "to": "bela bela taxi rank"
+      },
+      {
+        "leg": "leg-cr0037-return",
+        "route": "rt-cr0037",
+        "label": "Bloed Mall Taxi Rank ↔ Bela Bela Taxi Rank",
+        "from": "bela bela taxi rank",
+        "to": "brown st & van de walt"
+      }
+    ]
+  }
+}

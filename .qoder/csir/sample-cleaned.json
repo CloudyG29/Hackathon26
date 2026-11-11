@@ -1,0 +1,913 @@
+[
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 74,
+      "source_trackid": 40073,
+      "source_matchid": 1506,
+      "source_route_id": "CR0034",
+      "source_shapeno": "CR0034A",
+      "survey_date": "2019-01-24",
+      "survey_day": "Thu",
+      "survey_period": 1,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0034",
+      "routeleg": 1,
+      "origin_label": "Marabastad Taxi Rank",
+      "origin_boarding_point": "Corner Mogul & Tenth Street",
+      "destination_label": "Soshanguve Block X",
+      "destination_boarding_point": "Taolo Street",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 25,
+      "other_fare_values_zar": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "route_length_km": 36.89,
+      "distance_category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "association_id": 403,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "forward_of_recorded_leg",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 76,
+      "source_trackid": 40075,
+      "source_matchid": 1506,
+      "source_route_id": "CR0034",
+      "source_shapeno": "CR0034C",
+      "survey_date": "2019-01-24",
+      "survey_day": "Thu",
+      "survey_period": 2,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0034",
+      "routeleg": 1,
+      "origin_label": "Marabastad Taxi Rank",
+      "origin_boarding_point": "Corner Mogul & Tenth Street",
+      "destination_label": "Soutpan",
+      "destination_boarding_point": "Soutpan Rd",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 25,
+      "other_fare_values_zar": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "route_length_km": 43.25,
+      "distance_category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "association_id": 403,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "forward_of_recorded_leg",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 77,
+      "source_trackid": 40076,
+      "source_matchid": 1506,
+      "source_route_id": "CR0034",
+      "source_shapeno": "CR0034D",
+      "survey_date": "2019-01-24",
+      "survey_day": "Thu",
+      "survey_period": 2,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0034",
+      "routeleg": 2,
+      "origin_label": "Soutpan",
+      "origin_boarding_point": "Soutpan Rd",
+      "destination_label": "Bloed Mall Taci Rank",
+      "destination_boarding_point": "Corner Lillian Ngoyi & Bloed Street",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 25,
+      "other_fare_values_zar": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "route_length_km": 38.08,
+      "distance_category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "association_id": 403,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "second_leg_of_recorded_run",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "label_typo",
+      "second_leg_destination_differs_from_first_leg_origin"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 78,
+      "source_trackid": 40077,
+      "source_matchid": 1506,
+      "source_route_id": "CR0034",
+      "source_shapeno": "CR0034E",
+      "survey_date": "2019-01-24",
+      "survey_day": "Thu",
+      "survey_period": 3,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0034",
+      "routeleg": 1,
+      "origin_label": "Marabastad Taxi Rank",
+      "origin_boarding_point": "Corner Mogul & Tenth Street",
+      "destination_label": "Soshanguve Block V",
+      "destination_boarding_point": "Botsebi Street",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 25,
+      "other_fare_values_zar": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "route_length_km": 37.98,
+      "distance_category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "association_id": 403,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "forward_of_recorded_leg",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 79,
+      "source_trackid": 40078,
+      "source_matchid": 1506,
+      "source_route_id": "CR0034",
+      "source_shapeno": "CR0034F",
+      "survey_date": "2019-01-24",
+      "survey_day": "Thu",
+      "survey_period": 3,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0034",
+      "routeleg": 2,
+      "origin_label": "Soshanguve Block V",
+      "origin_boarding_point": "Botsebi Street",
+      "destination_label": "Marabastad Taxi Rank",
+      "destination_boarding_point": "Corner Mogul & Tenth Street",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 25,
+      "other_fare_values_zar": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "route_length_km": 33.91,
+      "distance_category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Bazaar Pretoria Local And Long Distance Taxi Association",
+      "association_id": 403,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "second_leg_of_recorded_run",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "second_leg_destination_differs_from_first_leg_origin"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 147,
+      "source_trackid": 40152,
+      "source_matchid": 1546,
+      "source_route_id": "CR0055",
+      "source_shapeno": "CR0055A",
+      "survey_date": "2019-01-31",
+      "survey_day": "Thu",
+      "survey_period": 1,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0055",
+      "routeleg": 1,
+      "origin_label": "Prinsloo Taxi Rank",
+      "origin_boarding_point": "Corner Struben & Sisulu Street",
+      "destination_label": "Waterkloof Heights Taxi Rank",
+      "destination_boarding_point": "Corner Eridanus & Rigel Avenue",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 15,
+      "other_fare_values_zar": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "route_length_km": 9.45,
+      "distance_category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Elardus Park Taxi Association",
+      "association_id": 408,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "forward_of_recorded_leg",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 148,
+      "source_trackid": 40153,
+      "source_matchid": 1546,
+      "source_route_id": "CR0055",
+      "source_shapeno": "CR0055B",
+      "survey_date": "2019-01-31",
+      "survey_day": "Thu",
+      "survey_period": 1,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0055",
+      "routeleg": 2,
+      "origin_label": "Waterkloof Heights Taxi Rank",
+      "origin_boarding_point": "Corner Eridanus & Rigel Avenue",
+      "destination_label": "Dr Savage Taxi Rank",
+      "destination_boarding_point": "Corner Dr Savage & Soutpansberg",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 15,
+      "other_fare_values_zar": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "route_length_km": 10.22,
+      "distance_category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Elardus Park Taxi Association",
+      "association_id": 408,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "second_leg_of_recorded_run",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner",
+      "second_leg_destination_differs_from_first_leg_origin"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 151,
+      "source_trackid": 40156,
+      "source_matchid": 1546,
+      "source_route_id": "CR0055",
+      "source_shapeno": "CR0055E",
+      "survey_date": "2019-01-31",
+      "survey_day": "Thu",
+      "survey_period": 3,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0055",
+      "routeleg": 1,
+      "origin_label": "Prinsloo Taxi Rank",
+      "origin_boarding_point": "Corner Struben & Sisulu Street",
+      "destination_label": "Erasmuskloof",
+      "destination_boarding_point": "Corner R50 & N4",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 15,
+      "other_fare_values_zar": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "route_length_km": 11.42,
+      "distance_category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Elardus Park Taxi Association",
+      "association_id": 408,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "forward_of_recorded_leg",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 152,
+      "source_trackid": 40157,
+      "source_matchid": 1546,
+      "source_route_id": "CR0055",
+      "source_shapeno": "CR0055F",
+      "survey_date": "2019-01-31",
+      "survey_day": "Thu",
+      "survey_period": 3,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0055",
+      "routeleg": 2,
+      "origin_label": "Erasmuskloof",
+      "origin_boarding_point": "Corner R50 & N4",
+      "destination_label": "Prinsloo Taxi Rank",
+      "destination_boarding_point": "Corner Struben & Sisulu Street",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 15,
+      "other_fare_values_zar": [
+        15,
+        15,
+        15,
+        15
+      ],
+      "route_length_km": 14.81,
+      "distance_category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Elardus Park Taxi Association",
+      "association_id": 408,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "second_leg_of_recorded_run",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner",
+      "second_leg_destination_differs_from_first_leg_origin"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 496,
+      "source_trackid": 40503,
+      "source_matchid": 1751,
+      "source_route_id": "CR0019",
+      "source_shapeno": "CR0019A",
+      "survey_date": "2018-12-05",
+      "survey_day": "Wed",
+      "survey_period": 1,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0019",
+      "routeleg": 1,
+      "origin_label": "Marabastad Taxi Rank",
+      "origin_boarding_point": "Corner Mogul & Tenth Street",
+      "destination_label": "Randburg Mall Taxi Rank",
+      "destination_boarding_point": "Jan Smuts Ave",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 32,
+      "other_fare_values_zar": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "route_length_km": 51.52,
+      "distance_category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Pretoria Randburg Soshanguve Taxi Association",
+      "association_id": 426,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Johannesburg"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "forward_of_recorded_leg",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "cross_municipality",
+      "boarding_point_is_street_corner"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 499,
+      "source_trackid": 40506,
+      "source_matchid": 1751,
+      "source_route_id": "CR0019",
+      "source_shapeno": "CR0019D",
+      "survey_date": "2018-12-05",
+      "survey_day": "Wed",
+      "survey_period": 3,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0019",
+      "routeleg": 2,
+      "origin_label": "Randburg Mall Taxi Rank",
+      "origin_boarding_point": "Jan Smuts Ave",
+      "destination_label": "Marabastad Taxi Rank",
+      "destination_boarding_point": "Corner Mogul & Tenth Street",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 32,
+      "other_fare_values_zar": [
+        32,
+        32,
+        32,
+        32
+      ],
+      "route_length_km": 50.72,
+      "distance_category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Pretoria Randburg Soshanguve Taxi Association",
+      "association_id": 426,
+      "origin_municipality": "City of Johannesburg",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "second_leg_of_recorded_run",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "cross_municipality",
+      "second_leg_destination_differs_from_first_leg_origin"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 516,
+      "source_trackid": 40523,
+      "source_matchid": 1760,
+      "source_route_id": "CR0066",
+      "source_shapeno": "CR0066A",
+      "survey_date": "2019-01-31",
+      "survey_day": "Thu",
+      "survey_period": 1,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0066",
+      "routeleg": 1,
+      "origin_label": "Bosman Taxi Rank",
+      "origin_boarding_point": "Cnr Jeff Masemola & Bosman Street",
+      "destination_label": "Marabastad Taxi Rank",
+      "destination_boarding_point": "Corner Mogul & Fourth",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 12,
+      "other_fare_values_zar": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "route_length_km": 4.39,
+      "distance_category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Pretoria Station Taxi Association",
+      "association_id": 427,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "forward_of_recorded_leg",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 517,
+      "source_trackid": 40524,
+      "source_matchid": 1760,
+      "source_route_id": "CR0066",
+      "source_shapeno": "CR0066B",
+      "survey_date": "2019-01-31",
+      "survey_day": "Thu",
+      "survey_period": 1,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0066",
+      "routeleg": 2,
+      "origin_label": "Marabastad Taxi Rank",
+      "origin_boarding_point": "Corner Mogul & Fourth",
+      "destination_label": "Tembisa Taxi Rank",
+      "destination_boarding_point": "Corner Scheiding & Railway Street",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 12,
+      "other_fare_values_zar": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "route_length_km": 3.68,
+      "distance_category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Pretoria Station Taxi Association",
+      "association_id": 427,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "second_leg_of_recorded_run",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner",
+      "second_leg_destination_differs_from_first_leg_origin"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 518,
+      "source_trackid": 40525,
+      "source_matchid": 1760,
+      "source_route_id": "CR0066",
+      "source_shapeno": "CR0066C",
+      "survey_date": "2019-01-31",
+      "survey_day": "Thu",
+      "survey_period": 2,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0066",
+      "routeleg": 1,
+      "origin_label": "Bosman Taxi Rank",
+      "origin_boarding_point": "Cnr Jeff Masemola & Bosman Street",
+      "destination_label": "Marabastad Taxi Rank",
+      "destination_boarding_point": "Corner Mogul & Fourth",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 12,
+      "other_fare_values_zar": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "route_length_km": 4.39,
+      "distance_category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Pretoria Station Taxi Association",
+      "association_id": 427,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "forward_of_recorded_leg",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 519,
+      "source_trackid": 40526,
+      "source_matchid": 1760,
+      "source_route_id": "CR0066",
+      "source_shapeno": "CR0066D",
+      "survey_date": "2019-01-31",
+      "survey_day": "Thu",
+      "survey_period": 2,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0066",
+      "routeleg": 2,
+      "origin_label": "Marabastad Taxi Rank",
+      "origin_boarding_point": "Corner Mogul & Fourth",
+      "destination_label": "Bosman Taxi Rank",
+      "destination_boarding_point": "Cnr Jeff Masemola & Bosman Street",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 12,
+      "other_fare_values_zar": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "route_length_km": 3.68,
+      "distance_category": "Short Distance 0 to 30 km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Pretoria Station Taxi Association",
+      "association_id": 427,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "second_leg_of_recorded_run",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "boarding_point_is_street_corner",
+      "second_leg_destination_differs_from_first_leg_origin"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 630,
+      "source_trackid": 40638,
+      "source_matchid": 1798,
+      "source_route_id": "CR0050",
+      "source_shapeno": "CR0050A",
+      "survey_date": "2019-01-24",
+      "survey_day": "Thu",
+      "survey_period": 1,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0050",
+      "routeleg": 1,
+      "origin_label": "Bloed Mall Taxi Rank",
+      "origin_boarding_point": "Corner Lillian Ngoyi & Bloed Street",
+      "destination_label": "Natalspruit Taxi Rank",
+      "destination_boarding_point": "Corner Kgotso & Hospital Rd",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 40,
+      "other_fare_values_zar": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "route_length_km": 73.82,
+      "distance_category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Simunye Taxi Association",
+      "association_id": 432,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Johannesburg"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "forward_of_recorded_leg",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "cross_municipality",
+      "boarding_point_is_street_corner"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 631,
+      "source_trackid": 40639,
+      "source_matchid": 1798,
+      "source_route_id": "CR0050",
+      "source_shapeno": "CR0050B",
+      "survey_date": "2019-01-24",
+      "survey_day": "Thu",
+      "survey_period": 1,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0050",
+      "routeleg": 2,
+      "origin_label": "Natalspruit Taxi Rank",
+      "origin_boarding_point": "Corner Kgotso & Hospital Rd",
+      "destination_label": "Bloed Mall Taxi Rank",
+      "destination_boarding_point": "Corner Lillian Ngoyi & Bloed Street",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 40,
+      "other_fare_values_zar": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "route_length_km": 67.56,
+      "distance_category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Simunye Taxi Association",
+      "association_id": 432,
+      "origin_municipality": "City of Johannesburg",
+      "destination_municipality": "City of Tshwane"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "second_leg_of_recorded_run",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "cross_municipality",
+      "boarding_point_is_street_corner",
+      "second_leg_destination_differs_from_first_leg_origin"
+    ]
+  },
+  {
+    "provenance": {
+      "source_layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+      "source_fid": 632,
+      "source_trackid": 40640,
+      "source_matchid": 1798,
+      "source_route_id": "CR0050",
+      "source_shapeno": "CR0050C",
+      "survey_date": "2019-01-24",
+      "survey_day": "Thu",
+      "survey_period": 2,
+      "retrieved_at": "2026-11-11",
+      "licence": "none stated by publisher"
+    },
+    "observed": {
+      "route_id": "CR0050",
+      "routeleg": 1,
+      "origin_label": "Bloed Mall Taxi Rank",
+      "origin_boarding_point": "Corner Lillian Ngoyi & Bloed Street",
+      "destination_label": "Natalspruit Taxi Rank",
+      "destination_boarding_point": "Corner Kgotso & Hospital Rd",
+      "via_label": null,
+      "transfer_point_label": null,
+      "fare_zar": 40,
+      "other_fare_values_zar": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "route_length_km": 76.02,
+      "distance_category": "Medium Distance 31km - 100km",
+      "seats": 15,
+      "vehicles": 0,
+      "association_name": "Simunye Taxi Association",
+      "association_id": 432,
+      "origin_municipality": "City of Tshwane",
+      "destination_municipality": "City of Johannesburg"
+    },
+    "inferred_do_not_store_as_fact": {
+      "from_rank_id": null,
+      "to_rank_id": null,
+      "direction": "forward_of_recorded_leg",
+      "mode": "mini_bus_taxi",
+      "note": "rank identity, direction semantics and mode are derived, not surveyed; keep them in a separate resolution table with the rule that produced them"
+    },
+    "quality_flags": [
+      "cross_municipality",
+      "boarding_point_is_street_corner"
+    ]
+  }
+]

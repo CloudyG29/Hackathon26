@@ -106,7 +106,11 @@ npm run mobile
 `npm run mobile` starts Expo inside `apps/mobile`. Run Expo from there (or via
 these root scripts) — **not** from the repository root: the root is an npm
 workspace root, not an Expo project, so `npx expo start` there starts a
-phantom app named `hackathon26` with no entry point.
+phantom app named `hackathon26` with no entry point. The giveaway is
+`Unable to resolve "../../App" from "node_modules/expo/AppEntry.js"` — that
+is not a broken app, it is Metro serving the repository root. The root
+`metro.config.js` now refuses to boot in that case; if you ever delete it, the
+phantom server comes back.
 
 ```powershell
 Set-Location apps/mobile

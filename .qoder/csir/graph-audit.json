@@ -1,0 +1,166 @@
+{
+  "rankDegree": {
+    "ranks": 191,
+    "noOutgoing": 72,
+    "noIncoming": 58,
+    "isolated": 50,
+    "sinkOnly": 22,
+    "sourceOnly": 8
+  },
+  "components": {
+    "count": 53,
+    "sizes": [
+      134,
+      5,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "largest": 134
+  },
+  "f40tof45": {
+    "fare": 50,
+    "km": 81.4,
+    "legs": [
+      {
+        "id": "leg-cr0034-3-out",
+        "from": "187-156 Mogul St Taxi Rank",
+        "to": "Soutpan",
+        "km": 43.3,
+        "fare": 25
+      },
+      {
+        "id": "leg-cr0034-4-out",
+        "from": "Soutpan",
+        "to": "Schubart Park",
+        "km": 38.1,
+        "fare": 25
+      }
+    ],
+    "straightLineKm": 1.14
+  },
+  "localAdjacency": {
+    "pairsUnder2km": 598,
+    "withADirectLeg": 2,
+    "noDirectLeg": 596,
+    "share": 0.3,
+    "examples": [
+      {
+        "a": "Appel Crossing Taxi Rank",
+        "b": "Groblersdal Taxi Rank",
+        "metres": 0
+      },
+      {
+        "a": "Appel Crossing Taxi Rank",
+        "b": "Jane Furse Taxi Rank",
+        "metres": 0
+      },
+      {
+        "a": "Appel Crossing Taxi Rank",
+        "b": "KwaMhlanga Taxi Rank",
+        "metres": 0
+      },
+      {
+        "a": "Appel Crossing Taxi Rank",
+        "b": "Marble Hall",
+        "metres": 7
+      },
+      {
+        "a": "Appel Crossing Taxi Rank",
+        "b": "Monsterloos",
+        "metres": 0
+      },
+      {
+        "a": "Appel Crossing Taxi Rank",
+        "b": "Siyabuswa Taxi Rank",
+        "metres": 0
+      },
+      {
+        "a": "Appel Crossing Taxi Rank",
+        "b": "Vaalbank",
+        "metres": 0
+      },
+      {
+        "a": "Appel Crossing Taxi Rank",
+        "b": "Zebediela Taxi Rank",
+        "metres": 0
+      },
+      {
+        "a": "Atteridgeville Train Station",
+        "b": "Kalafong Hospital Rank",
+        "metres": 1499
+      },
+      {
+        "a": "Atteridgeville Train Station",
+        "b": "Morwe Street",
+        "metres": 999
+      },
+      {
+        "a": "Atteridgeville Train Station",
+        "b": "Saulsville Station",
+        "metres": 1248
+      },
+      {
+        "a": "Baragwanath Taxi Rank",
+        "b": "Sandton City",
+        "metres": 572
+      }
+    ]
+  },
+  "reachability": {
+    "orderedPairsTotal": 36290,
+    "reachable": 12405,
+    "unreachable": 23885,
+    "pctReachable": 34.2,
+    "directedEdges": 335
+  },
+  "fid77": {
+    "coords": 350,
+    "start": {
+      "latitude": -25.426610762576637,
+      "longitude": 28.10354936750935
+    },
+    "end": {
+      "latitude": -25.74053845638465,
+      "longitude": 28.187760368546186
+    },
+    "distEndToSchubartParkM": 183,
+    "distEndToBloedMallM": 719,
+    "distEndToBloedStreetEastM": 372,
+    "seedLeg": {
+      "from": "Soutpan",
+      "to": "Schubart Park",
+      "km": 38.1
+    }
+  },
+  "destinationsOutsideTshwaneBox": {
+    "count": 0,
+    "sample": []
+  },
+  "provenance": {
+    "legsWithSourceNote": 188,
+    "routeDates": [
+      "2018-12-05",
+      "2018-12-07",
+      "2019-01-24",
+      "2019-01-31",
+      "2019-02-06",
+      "2019-02-07",
+      "2019-02-12",
+      "2019-02-14",
+      "2019-02-26",
+      "2019-03-05"
+    ],
+    "legsWithoutMirrorFlag": 335,
+    "legsWithMirrorFlag": 0,
+    "legsWithDistance": 335,
+    "legsWithPath": 335
+  }
+}
