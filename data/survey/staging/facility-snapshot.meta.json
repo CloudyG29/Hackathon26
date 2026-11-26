@@ -1,0 +1,22 @@
+{
+  "id": "csir-taxi-facilities-2021",
+  "title": "Taxi Facilities (surveyed taxi ranks, City of Tshwane)",
+  "publisher": "Council for Scientific and Industrial Research (CSIR)",
+  "layerUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/TaxiFacilities/FeatureServer/0/query",
+  "retrievedAt": "2026-11-12T01:07:58.634Z",
+  "retrievedBy": "services/api/src/scripts/resolve-survey-places.ts",
+  "snapshotPath": "data/survey/staging/facility-snapshot-wgs84-4326.geojson",
+  "snapshotSha256": "c9f1559491e00f7fbcc63d69aa242887a4e39807d1f5a4ff1dd8486ed3f2067b",
+  "snapshotBytes": 398825,
+  "featureCount": 105,
+  "geometryType": "Point",
+  "nativeSrid": 4326,
+  "surveyDateMin": "2021-07-09",
+  "surveyDateMax": "2022-03-04",
+  "licence": "none published",
+  "caveats": [
+    "CORDINATES is a survey-entered \"lat, lon\" text field; the layer geometry is used when it does not parse.",
+    "FXDATESUBM is the questionnaire submission date, not a field-check date.",
+    "The layer is not part of the phase 0 archive (phase 0 archived the route layer only); this snapshot is the evidence and its sha256 is recorded per run."
+  ]
+}

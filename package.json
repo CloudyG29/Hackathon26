@@ -20,6 +20,7 @@
     "import:csir": "npm run import:csir --workspace @hackathon26/api",
     "archive:survey": "npm run archive:survey --workspace @hackathon26/api",
     "staging:survey": "npm run staging:survey --workspace @hackathon26/api",
+    "resolve:survey": "npm run resolve:survey --workspace @hackathon26/api",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
   "devDependencies": {

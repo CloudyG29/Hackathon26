@@ -70,5 +70,10 @@ export const chipShadow = {
 /** Distinct colors per leg so taxi changes are visually obvious. */
 export const LEG_COLORS = ['#4B6BFB', '#F59E0B', '#059669', '#D946EF'];
 
-/** Map pin colours. */
-export const PIN_COLORS = { start: '#059669', end: '#EF4444', transfer: '#F59E0B' };
+/** Map pin colours. `dropoff` marks the commuter's own "get off here" pin. */
+export const PIN_COLORS = {
+  start: '#059669',
+  end: '#EF4444',
+  transfer: '#F59E0B',
+  dropoff: '#7C3AED',
+};

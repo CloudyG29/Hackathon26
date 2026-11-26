@@ -299,15 +299,34 @@ function errorText(error: { message: string; code?: string }): string {
   return error.code ? `${error.code}: ${error.message}` : error.message;
 }
 
-/** Prefer the road-following DB path; fall back to the straight line between ranks. */
+/**
+ * Prefer the road-following DB path; fall back to the straight line between
+ * ranks.
+ *
+ * `routes.path` is jsonb holding the shared wire format — an array of
+ * `{ lat, lng }` objects (migration 0003, seeded from data/seed/legs.json) —
+ * so each point is copied onto the plan legs as-is. Points are validated
+ * because the column is nullable and any importer could write a malformed
+ * array: a path that is missing, empty or unusable becomes the straight line.
+ */
 function resolvePath(row: RouteRow, coords: Map<string, LatLng>): LatLng[] {
-  const points =
-    Array.isArray(row.path) && row.path.length >= 2
-      ? row.path
-      : [coords.get(row.from_rank_id), coords.get(row.to_rank_id)].filter(
-          (point): point is LatLng => point !== undefined,
-        );
-  return points.map((point) => ({ lat: point.lat, lng: point.lng }));
+  const stored = Array.isArray(row.path)
+    ? row.path.filter(isLatLng).map((point) => ({ lat: point.lat, lng: point.lng }))
+    : [];
+  if (stored.length >= 2) return stored;
+
+  return [coords.get(row.from_rank_id), coords.get(row.to_rank_id)]
+    .filter((point): point is LatLng => point !== undefined)
+    .map((point) => ({ lat: point.lat, lng: point.lng }));
+}
+
+/** A usable geometry point: both coordinates present and finite. */
+function isLatLng(point: unknown): point is LatLng {
+  if (typeof point !== 'object' || point === null) return false;
+  const { lat, lng } = point as { lat?: unknown; lng?: unknown };
+  return (
+    typeof lat === 'number' && Number.isFinite(lat) && typeof lng === 'number' && Number.isFinite(lng)
+  );
 }
 
 /** Coerce a Supabase cell to a finite number, or null when unusable. */

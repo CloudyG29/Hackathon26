@@ -1,0 +1,2786 @@
+{
+  "generatedAt": "2026-11-12T01:25:30.485Z",
+  "phase": 2,
+  "verdict": "pass_with_warnings",
+  "inputs": {
+    "phase1Database": {
+      "path": "data/survey/staging/survey-staging.sqlite",
+      "sha256": "7cce293942662e23602fb8974d0ba1c82c4b96936a993d8609df389c6fd0f4f8",
+      "observations": 661,
+      "sourceId": "csir-tshwane-taxi-routes",
+      "archiveDir": "data/survey/raw/csir-tshwane-taxi-routes",
+      "archiveSha256": "85f0eb5989ba3d45fe86d890c70a7b59da491c329fcf8ecfd000cdb718d44666"
+    },
+    "placeSource": {
+      "id": "csir-taxi-facilities-2021",
+      "title": "Taxi Facilities (surveyed taxi ranks, City of Tshwane)",
+      "publisher": "Council for Scientific and Industrial Research (CSIR)",
+      "layerUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/TaxiFacilities/FeatureServer/0/query",
+      "retrievedAt": "2026-11-12T01:07:58.634Z",
+      "snapshotPath": "data/survey/staging/facility-snapshot-wgs84-4326.geojson",
+      "snapshotSha256": "c9f1559491e00f7fbcc63d69aa242887a4e39807d1f5a4ff1dd8486ed3f2067b",
+      "featureCount": 105,
+      "surveyDateMin": "2021-07-09",
+      "surveyDateMax": "2022-03-04",
+      "licence": "none published"
+    },
+    "migrations": {
+      "postgres": "supabase/staging/0002_survey_places_and_edges.sql",
+      "sqliteMirror": "data/survey/staging/schema.phase2.sqlite.sql",
+      "applied": false
+    }
+  },
+  "counts": {
+    "survey_place_source": 1,
+    "survey_facility": 105,
+    "survey_rank": 235,
+    "survey_resolution": 1322,
+    "survey_edge": 656
+  },
+  "resolution": {
+    "endpoints": 1322,
+    "rules": {
+      "derived_cluster_300m": 575,
+      "facility_nearest_200m": 313,
+      "facility_name_exact": 206,
+      "derived_new": 110,
+      "derived_name_2km": 78,
+      "town_node_derived": 20,
+      "town_node_name": 20
+    },
+    "confidenceBands": {
+      "0.70-0.84": 803,
+      "0.85-0.94": 235,
+      "0.45-0.59": 170,
+      "0.95-1.00": 72,
+      "0.60-0.69": 42
+    },
+    "lowConfidenceEndpoints": 170,
+    "ambiguousNames": 70,
+    "nameLocationConflicts": 62,
+    "snappedWithoutNameMatch": 150,
+    "newRanksDerived": 130,
+    "townNodesByName": 20,
+    "labelsResolvingToSeveralRanks": {
+      "count": 78,
+      "worst": [
+        {
+          "label": "Marabastad Taxi Rank",
+          "distinctRanks": 14,
+          "rankIds": [
+            "rank-f25",
+            "rank-f28",
+            "rank-f35",
+            "rank-f37",
+            "rank-f38",
+            "rank-f40",
+            "rank-f42",
+            "rank-f45",
+            "rank-laudium-taxi-rank",
+            "rank-marabastad",
+            "rank-marabastad-2",
+            "rank-marabastad-taxi-rank",
+            "rank-marabastad-taxi-rank-2",
+            "rank-marabastad-taxi-rank-3"
+          ]
+        },
+        {
+          "label": "Bloed mall",
+          "distinctRanks": 11,
+          "rankIds": [
+            "rank-bloed-mall-taxi-rank",
+            "rank-erusmus-taxi-rank",
+            "rank-f40",
+            "rank-f43",
+            "rank-f45",
+            "rank-f51",
+            "rank-f62",
+            "rank-f64",
+            "rank-f82",
+            "rank-f83",
+            "rank-f94"
+          ]
+        },
+        {
+          "label": "Pretoria",
+          "distinctRanks": 7,
+          "rankIds": [
+            "rank-f47",
+            "rank-f50",
+            "rank-f62",
+            "rank-f64",
+            "rank-f65",
+            "rank-f94",
+            "rank-pretoria"
+          ]
+        },
+        {
+          "label": "Prinsloo Street Taxi Rank",
+          "distinctRanks": 7,
+          "rankIds": [
+            "rank-dutoit-taxi-rank",
+            "rank-erusmus-taxi-rank",
+            "rank-f105",
+            "rank-f51",
+            "rank-f81",
+            "rank-f82",
+            "rank-prinsloo-street-taxi-rank"
+          ]
+        },
+        {
+          "label": "Bronkhorspruit Taxi Rank",
+          "distinctRanks": 6,
+          "rankIds": [
+            "rank-benoni-2",
+            "rank-bronkhorspruit-taxi-rank",
+            "rank-bronkhorspruit-taxi-rank-2",
+            "rank-bronkhorspruit-taxi-rank-3",
+            "rank-kwa-mhlanga-taxi-rank",
+            "rank-refilwe-taxi-rank"
+          ]
+        },
+        {
+          "label": "Mamelodi Crossing Taxi Rank",
+          "distinctRanks": 6,
+          "rankIds": [
+            "rank-appel-crossing-taxi-rank-2",
+            "rank-eersterust",
+            "rank-f62",
+            "rank-mamelodi-crossing-taxi-rank",
+            "rank-mamelodi-crossing-taxi-rank-2",
+            "rank-mamelodi-crossing-taxi-rank-3"
+          ]
+        },
+        {
+          "label": "Bloed Street Taxi Rank",
+          "distinctRanks": 5,
+          "rankIds": [
+            "rank-f45",
+            "rank-f62",
+            "rank-f64",
+            "rank-f65",
+            "rank-f83"
+          ]
+        },
+        {
+          "label": "De Beines",
+          "distinctRanks": 5,
+          "rankIds": [
+            "rank-de-beines",
+            "rank-de-beines-2",
+            "rank-de-beines-3",
+            "rank-de-beines-4",
+            "rank-wonderkop-taxi-rank"
+          ]
+        },
+        {
+          "label": "Mabopane Station",
+          "distinctRanks": 5,
+          "rankIds": [
+            "rank-erasmus-taxi-rank-2",
+            "rank-f58",
+            "rank-f63",
+            "rank-f7",
+            "rank-mabopane-station"
+          ]
+        },
+        {
+          "label": "Bazaar Taxi Rank",
+          "distinctRanks": 4,
+          "rankIds": [
+            "rank-bazaar-taxi-rank",
+            "rank-f40",
+            "rank-f43",
+            "rank-f51"
+          ]
+        }
+      ],
+      "note": "A label mapping to several ranks is normal when an association name is reused at different loading points; every occurrence still carries its own rule, confidence and flags."
+    },
+    "facilityNameCollisions": 16,
+    "overrides": {
+      "snapped_without_name_match": 313,
+      "cluster_name_differs": 237,
+      "label_names_place_elsewhere": 150,
+      "new_place_from_endpoint": 110,
+      "derived_name_only": 78,
+      "name_match_not_at_endpoint": 72,
+      "ambiguous_name": 70,
+      "name_location_conflict": 62,
+      "same_name_rank_elsewhere": 30,
+      "town_node_derived_from_boundary_point": 20,
+      "town_node_resolved_by_name": 20
+    }
+  },
+  "direction": {
+    "pairRules": {
+      "mirrored_endpoints_same_period": 324,
+      "reversed_labels": 208,
+      "unpaired": 91,
+      "mirrored_endpoints": 38
+    },
+    "pairedRuns": 570,
+    "unpairedRuns": 91,
+    "ambiguousPairings": 80,
+    "nonMirroredEdges": 204,
+    "pairsNamingEachOther": true,
+    "pairedWithExcludedPartner": 4,
+    "heuristicOverrides": {
+      "endpointAssignmentByAffinity": 39,
+      "nearFarAnchorRule": 40,
+      "multipartTracesReducedToLongestPart": 57
+    }
+  },
+  "edges": {
+    "created": 656,
+    "excluded": 5,
+    "byDirection": {
+      "out": 333,
+      "return": 323
+    },
+    "byRouteleg": {
+      "1": 333,
+      "2": 323
+    },
+    "uniqueDirectedPairs": 369,
+    "uniqueUndirectedCorridors": 268,
+    "qualityFlags": {
+      "non_mirrored_pair": 204,
+      "origin_snapped_without_name_match": 162,
+      "low_confidence_endpoint": 160,
+      "dest_snapped_without_name_match": 151,
+      "origin_cluster_name_differs": 122,
+      "dest_cluster_name_differs": 111,
+      "path_start_far_from_rank": 108,
+      "path_end_far_from_rank": 106,
+      "direction_from_routeleg_only": 90,
+      "unpaired_run": 90,
+      "ambiguous_pairing": 80,
+      "origin_label_names_place_elsewhere": 80,
+      "pair_confidence_reduced": 80,
+      "pair_spans_survey_periods": 79,
+      "dest_new_place_from_endpoint": 77,
+      "dest_label_names_place_elsewhere": 70,
+      "longest_part_of_multipart_trace": 55,
+      "origin_derived_name_only": 44,
+      "dest_name_match_not_at_endpoint": 39,
+      "origin_ambiguous_name": 39,
+      "near_far_anchor_rule": 36,
+      "path_reversed_to_match_labels": 35,
+      "dest_derived_name_only": 34,
+      "origin_name_location_conflict": 33,
+      "origin_name_match_not_at_endpoint": 33,
+      "origin_new_place_from_endpoint": 33,
+      "dest_ambiguous_name": 31,
+      "dest_name_location_conflict": 29,
+      "dest_town_node_derived_from_boundary_point": 20,
+      "dest_same_name_rank_elsewhere": 17,
+      "origin_same_name_rank_elsewhere": 13,
+      "dest_town_node_resolved_by_name": 11,
+      "far_end_truncated_at_study_boundary": 6,
+      "labels_disagree_with_geometry": 6,
+      "origin_town_node_resolved_by_name": 5,
+      "pair_partner_excluded": 4,
+      "zero_fare": 1
+    },
+    "anchorGapMeters": {
+      "note": "Distance from each stored path end to the rank it was resolved to, taking the worse of the two ends per edge. Large values mark a trace that stops short of its rank, or a rank placed away from its own track.",
+      "count": 656,
+      "median": 140.6,
+      "p75": 582.6,
+      "p90": 1645.4,
+      "p99": 37061.8,
+      "max": 52377.8,
+      "over250m": 208,
+      "over2km": 52,
+      "over10km": 45,
+      "explainedByStudyBoundary": 6
+    },
+    "distanceVersusSurveyed": {
+      "comparable": 656,
+      "medianRatio": 1.033,
+      "minRatio": 0.071,
+      "maxRatio": 1.096,
+      "underHalf": 118,
+      "note": "Ratio of the surveyed track length to ROUTELENGT. Long-distance traces stop at the study boundary."
+    }
+  },
+  "gates": [
+    {
+      "id": "G1",
+      "title": "phase 0 archive unchanged",
+      "status": "pass",
+      "detail": "data/survey/raw/csir-tshwane-taxi-routes/CHECKSUMS.sha256 still hashes to 85f0eb5989ba3d45"
+    },
+    {
+      "id": "G2",
+      "title": "phase 1 database unchanged",
+      "status": "pass",
+      "detail": "sha256 7cce293942662e23 before and after"
+    },
+    {
+      "id": "G3",
+      "title": "place corpus complete",
+      "status": "pass",
+      "detail": "105/105 facilities loaded, 0 skipped"
+    },
+    {
+      "id": "G4",
+      "title": "row counts",
+      "status": "pass",
+      "detail": "place_source 1, facility 105, rank 235, resolution 1322, edge 656"
+    },
+    {
+      "id": "G5",
+      "title": "database integrity",
+      "status": "pass",
+      "detail": "integrity_check=ok, foreign_key_check=0 violation(s)"
+    },
+    {
+      "id": "G6",
+      "title": "edge endpoints reference a rank",
+      "status": "pass",
+      "detail": "0 of 656 edges have a missing from/to rank"
+    },
+    {
+      "id": "G7",
+      "title": "source_row_ids reference a run",
+      "status": "pass",
+      "detail": "0 bad reference(s); 661 survey_run rows in the copy"
+    },
+    {
+      "id": "G8",
+      "title": "path geometry is a WGS84 LineString",
+      "status": "pass",
+      "detail": "0 of 656 edges have invalid geometry"
+    },
+    {
+      "id": "G9",
+      "title": "distance_km matches stored geometry",
+      "status": "pass",
+      "detail": "worst delta 0 km over 656 edges"
+    },
+    {
+      "id": "G10",
+      "title": "fare preserved verbatim",
+      "status": "pass",
+      "detail": "0 edge(s) disagree with survey_run.fare on the primary run"
+    },
+    {
+      "id": "G11",
+      "title": "routeleg -> direction mapping",
+      "status": "pass",
+      "detail": "0 edge(s) where routeleg and inferred direction disagree"
+    },
+    {
+      "id": "G12",
+      "title": "no self-loop edges",
+      "status": "pass",
+      "detail": "0 stored, 5 circular run(s) excluded"
+    },
+    {
+      "id": "G13",
+      "title": "postgres and sqlite schemas agree",
+      "status": "pass",
+      "detail": "5 tables identical in both dialects"
+    },
+    {
+      "id": "G14",
+      "title": "resolution coverage",
+      "status": "pass",
+      "detail": "0 unresolved, 0 run(s) without exactly two resolutions"
+    },
+    {
+      "id": "G15",
+      "title": "path ends near the resolved rank",
+      "status": "warn",
+      "detail": "202 of 656 edges have a path end >250 m from its rank"
+    },
+    {
+      "id": "G16",
+      "title": "paired runs name each other",
+      "status": "pass",
+      "detail": "0 two-row edge(s) whose partner array does not point back; 4 pair(s) name a run that has no edge of its own"
+    }
+  ],
+  "summary": {
+    "gates": 16,
+    "passed": 15,
+    "warned": 1,
+    "failed": 0
+  },
+  "reviewRequired": [
+    {
+      "reason": "name points to a rank over 1 km from the surveyed endpoint (the chain trusts the name)",
+      "total": 62,
+      "examples": [
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-291",
+          "routeId": "CR0084",
+          "role": "origin",
+          "label": "Phomolong",
+          "rankId": "rank-f57",
+          "distanceM": 37166.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-286",
+          "routeId": "CR0084",
+          "role": "destination",
+          "label": "Phomolong",
+          "rankId": "rank-f57",
+          "distanceM": 37061.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-287",
+          "routeId": "CR0084",
+          "role": "origin",
+          "label": "Phomolong",
+          "rankId": "rank-f57",
+          "distanceM": 37061.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-288",
+          "routeId": "CR0084",
+          "role": "destination",
+          "label": "Phomolong",
+          "rankId": "rank-f57",
+          "distanceM": 37038.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-290",
+          "routeId": "CR0084",
+          "role": "destination",
+          "label": "Phomolong",
+          "rankId": "rank-f57",
+          "distanceM": 37038.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-289",
+          "routeId": "CR0084",
+          "role": "origin",
+          "label": "Phomolong",
+          "rankId": "rank-f57",
+          "distanceM": 37038.3
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-192",
+          "routeId": "CR0151",
+          "role": "destination",
+          "label": "Soshanguve Taxi Rank",
+          "rankId": "rank-f97",
+          "distanceM": 33895.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-193",
+          "routeId": "CR0151",
+          "role": "origin",
+          "label": "Soshanguve Taxi Rank",
+          "rankId": "rank-f97",
+          "distanceM": 33885.1
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-642",
+          "routeId": "CR0126",
+          "role": "origin",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 22053.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-644",
+          "routeId": "CR0126",
+          "role": "origin",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 21941.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-645",
+          "routeId": "CR0126",
+          "role": "destination",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 21848.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-643",
+          "routeId": "CR0126",
+          "role": "destination",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 21605.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-641",
+          "routeId": "CR0126",
+          "role": "destination",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 21411.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-640",
+          "routeId": "CR0126",
+          "role": "origin",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 21410.1
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-302",
+          "routeId": "CR0087",
+          "role": "origin",
+          "label": "Nelmapius Taxi Rank",
+          "rankId": "rank-f34",
+          "distanceM": 21285.1
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-300",
+          "routeId": "CR0087",
+          "role": "origin",
+          "label": "Nelmapius Taxi Rank",
+          "rankId": "rank-f34",
+          "distanceM": 21278.3
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-467",
+          "routeId": "CR0063",
+          "role": "destination",
+          "label": "Bosman Taxi Rank",
+          "rankId": "rank-f3",
+          "distanceM": 19194.3
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-651",
+          "routeId": "CR0128",
+          "role": "destination",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 18944.3
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-653",
+          "routeId": "CR0128",
+          "role": "destination",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 18944.3
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-655",
+          "routeId": "CR0128",
+          "role": "destination",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 18944.3
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-647",
+          "routeId": "CR0127",
+          "role": "destination",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 18943.4
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-649",
+          "routeId": "CR0127",
+          "role": "destination",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 18942.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-646",
+          "routeId": "CR0127",
+          "role": "origin",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 18940
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-650",
+          "routeId": "CR0128",
+          "role": "origin",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 18940
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-652",
+          "routeId": "CR0128",
+          "role": "origin",
+          "label": "Kopanong Taxi Rank",
+          "rankId": "rank-f104",
+          "distanceM": 18940
+        }
+      ]
+    },
+    {
+      "reason": "endpoint snapped to a facility while the label names a different place",
+      "total": 150,
+      "examples": [
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-16",
+          "routeId": "CR0003",
+          "role": "destination",
+          "label": "Mphalane Taxi Rank",
+          "rankId": "rank-f57",
+          "distanceM": 50.2,
+          "alternateRankId": "rank-mphalane-taxi-rank",
+          "alternateDistanceM": 1397.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-67",
+          "routeId": "CR0008",
+          "role": "origin",
+          "label": "Marble Hall",
+          "rankId": "rank-f36",
+          "distanceM": 28.5,
+          "alternateRankId": "rank-marble-hall",
+          "alternateDistanceM": 54293.4
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-71",
+          "routeId": "CR0010",
+          "role": "origin",
+          "label": "Modimolle Taci Rank",
+          "rankId": "rank-f40",
+          "distanceM": 93.4,
+          "alternateRankId": "rank-modimolle-taci-rank",
+          "alternateDistanceM": 45194.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-72",
+          "routeId": "CR0013",
+          "role": "origin",
+          "label": "Bazaar Taxi Rank",
+          "rankId": "rank-f40",
+          "distanceM": 101.5,
+          "alternateRankId": "rank-bazaar-taxi-rank",
+          "alternateDistanceM": 45254.3
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-73",
+          "routeId": "CR0013",
+          "role": "origin",
+          "label": "Jane Furse Taxi Rank",
+          "rankId": "rank-f38",
+          "distanceM": 21.6,
+          "alternateRankId": "rank-jane-furse-taxi-rank",
+          "alternateDistanceM": 54272.1
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-74",
+          "routeId": "CR0034",
+          "role": "origin",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f40",
+          "distanceM": 97.6,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53975.2
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-76",
+          "routeId": "CR0034",
+          "role": "origin",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f40",
+          "distanceM": 75.9,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53984.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-78",
+          "routeId": "CR0034",
+          "role": "origin",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f40",
+          "distanceM": 96.1,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53976.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-79",
+          "routeId": "CR0034",
+          "role": "destination",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f28",
+          "distanceM": 171,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 54433.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-80",
+          "routeId": "CR0035",
+          "role": "origin",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f40",
+          "distanceM": 80.2,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53984.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-81",
+          "routeId": "CR0035",
+          "role": "destination",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f40",
+          "distanceM": 56.3,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 54013.6
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-82",
+          "routeId": "CR0035",
+          "role": "origin",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f40",
+          "distanceM": 80.2,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53984.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-83",
+          "routeId": "CR0035",
+          "role": "destination",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f42",
+          "distanceM": 108.1,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 54133.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-121",
+          "routeId": "CR0138",
+          "role": "origin",
+          "label": "Pretoria",
+          "rankId": "rank-f64",
+          "distanceM": 96.3,
+          "alternateRankId": "rank-pretoria",
+          "alternateDistanceM": 253.6
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-126",
+          "routeId": "CR0142",
+          "role": "destination",
+          "label": "Marabastad",
+          "rankId": "rank-f25",
+          "distanceM": 52.8,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53638.4
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-127",
+          "routeId": "CR0142",
+          "role": "origin",
+          "label": "Marabastad",
+          "rankId": "rank-f25",
+          "distanceM": 48.8,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53642.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-128",
+          "routeId": "CR0142",
+          "role": "destination",
+          "label": "Marabastad",
+          "rankId": "rank-f25",
+          "distanceM": 52.6,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53638.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-129",
+          "routeId": "CR0142",
+          "role": "origin",
+          "label": "Marabastad",
+          "rankId": "rank-f25",
+          "distanceM": 47.8,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53643.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-130",
+          "routeId": "CR0142",
+          "role": "destination",
+          "label": "Marabastad",
+          "rankId": "rank-f25",
+          "distanceM": 10.3,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53680.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-131",
+          "routeId": "CR0142",
+          "role": "origin",
+          "label": "Marabastad",
+          "rankId": "rank-f25",
+          "distanceM": 47.8,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53643.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-148",
+          "routeId": "CR0055",
+          "role": "destination",
+          "label": "Dr Savage Taxi Rank",
+          "rankId": "rank-f83",
+          "distanceM": 60.4,
+          "alternateRankId": "rank-dr-savage-taxi-rank",
+          "alternateDistanceM": 433.6
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-163",
+          "routeId": "CR0020",
+          "role": "origin",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f40",
+          "distanceM": 116.8,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53950.1
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-164",
+          "routeId": "CR0020",
+          "role": "destination",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f45",
+          "distanceM": 49,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53206.2
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-165",
+          "routeId": "CR0020",
+          "role": "origin",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f40",
+          "distanceM": 116.8,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 53950.1
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-166",
+          "routeId": "CR0020",
+          "role": "destination",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-f42",
+          "distanceM": 168.4,
+          "alternateRankId": "rank-marabastad-taxi-rank",
+          "alternateDistanceM": 54081.1
+        }
+      ]
+    },
+    {
+      "reason": "several facilities share the label; the nearest one was taken",
+      "total": 70,
+      "examples": [
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-163",
+          "role": "destination",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 132.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-164",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 148.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-165",
+          "role": "destination",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 143
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-166",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 151.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-218",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 149.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-220",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 144
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-225",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 139.4
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-226",
+          "role": "destination",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f32",
+          "distanceM": 191
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-227",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 144.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-228",
+          "role": "destination",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 129.1
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-229",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 144.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-230",
+          "role": "destination",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 152.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-231",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 144.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-232",
+          "role": "destination",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 131.1
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-233",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 151.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-234",
+          "role": "destination",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 139.3
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-235",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 152.3
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-236",
+          "role": "destination",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 139.3
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-237",
+          "role": "origin",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 151.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-238",
+          "role": "destination",
+          "label": "Hammanskraal Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f9",
+          "distanceM": 137.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-239",
+          "role": "origin",
+          "label": "Bosman Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f3",
+          "distanceM": 13199.7
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-241",
+          "role": "origin",
+          "label": "Bosman Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f11",
+          "distanceM": 1060.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-243",
+          "role": "origin",
+          "label": "Bosman Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f11",
+          "distanceM": 1060.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-337",
+          "role": "destination",
+          "label": "Bosman Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f11",
+          "distanceM": 940.2
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-338",
+          "role": "origin",
+          "label": "Bosman Taxi Rank",
+          "candidates": 2,
+          "rankId": "rank-f11",
+          "distanceM": 773.1
+        }
+      ]
+    },
+    {
+      "reason": "one label resolved to several ranks - the same place name is used at different loading points",
+      "total": 78,
+      "examples": [
+        {
+          "label": "Marabastad Taxi Rank",
+          "distinctRanks": 14,
+          "rankIds": [
+            "rank-f25",
+            "rank-f28",
+            "rank-f35",
+            "rank-f37",
+            "rank-f38",
+            "rank-f40",
+            "rank-f42",
+            "rank-f45",
+            "rank-laudium-taxi-rank",
+            "rank-marabastad",
+            "rank-marabastad-2",
+            "rank-marabastad-taxi-rank",
+            "rank-marabastad-taxi-rank-2",
+            "rank-marabastad-taxi-rank-3"
+          ]
+        },
+        {
+          "label": "Bloed mall",
+          "distinctRanks": 11,
+          "rankIds": [
+            "rank-bloed-mall-taxi-rank",
+            "rank-erusmus-taxi-rank",
+            "rank-f40",
+            "rank-f43",
+            "rank-f45",
+            "rank-f51",
+            "rank-f62",
+            "rank-f64",
+            "rank-f82",
+            "rank-f83",
+            "rank-f94"
+          ]
+        },
+        {
+          "label": "Pretoria",
+          "distinctRanks": 7,
+          "rankIds": [
+            "rank-f47",
+            "rank-f50",
+            "rank-f62",
+            "rank-f64",
+            "rank-f65",
+            "rank-f94",
+            "rank-pretoria"
+          ]
+        },
+        {
+          "label": "Prinsloo Street Taxi Rank",
+          "distinctRanks": 7,
+          "rankIds": [
+            "rank-dutoit-taxi-rank",
+            "rank-erusmus-taxi-rank",
+            "rank-f105",
+            "rank-f51",
+            "rank-f81",
+            "rank-f82",
+            "rank-prinsloo-street-taxi-rank"
+          ]
+        },
+        {
+          "label": "Bronkhorspruit Taxi Rank",
+          "distinctRanks": 6,
+          "rankIds": [
+            "rank-benoni-2",
+            "rank-bronkhorspruit-taxi-rank",
+            "rank-bronkhorspruit-taxi-rank-2",
+            "rank-bronkhorspruit-taxi-rank-3",
+            "rank-kwa-mhlanga-taxi-rank",
+            "rank-refilwe-taxi-rank"
+          ]
+        },
+        {
+          "label": "Mamelodi Crossing Taxi Rank",
+          "distinctRanks": 6,
+          "rankIds": [
+            "rank-appel-crossing-taxi-rank-2",
+            "rank-eersterust",
+            "rank-f62",
+            "rank-mamelodi-crossing-taxi-rank",
+            "rank-mamelodi-crossing-taxi-rank-2",
+            "rank-mamelodi-crossing-taxi-rank-3"
+          ]
+        },
+        {
+          "label": "Bloed Street Taxi Rank",
+          "distinctRanks": 5,
+          "rankIds": [
+            "rank-f45",
+            "rank-f62",
+            "rank-f64",
+            "rank-f65",
+            "rank-f83"
+          ]
+        },
+        {
+          "label": "De Beines",
+          "distinctRanks": 5,
+          "rankIds": [
+            "rank-de-beines",
+            "rank-de-beines-2",
+            "rank-de-beines-3",
+            "rank-de-beines-4",
+            "rank-wonderkop-taxi-rank"
+          ]
+        },
+        {
+          "label": "Mabopane Station",
+          "distinctRanks": 5,
+          "rankIds": [
+            "rank-erasmus-taxi-rank-2",
+            "rank-f58",
+            "rank-f63",
+            "rank-f7",
+            "rank-mabopane-station"
+          ]
+        },
+        {
+          "label": "Bazaar Taxi Rank",
+          "distinctRanks": 4,
+          "rankIds": [
+            "rank-bazaar-taxi-rank",
+            "rank-f40",
+            "rank-f43",
+            "rank-f51"
+          ]
+        },
+        {
+          "label": "Brits Main Taxi Rank",
+          "distinctRanks": 4,
+          "rankIds": [
+            "rank-brits-main-taxi-rank",
+            "rank-f64",
+            "rank-f65",
+            "rank-marabastad-2"
+          ]
+        },
+        {
+          "label": "Brits Taxi Rank",
+          "distinctRanks": 4,
+          "rankIds": [
+            "rank-brits-taxi-rank",
+            "rank-marabastad",
+            "rank-marabastad-2",
+            "rank-wonderkop-taxi-rank"
+          ]
+        },
+        {
+          "label": "Cullinan Taxi Rank",
+          "distinctRanks": 4,
+          "rankIds": [
+            "rank-cullinan-taxi-rank",
+            "rank-cullinan-taxi-rank-2",
+            "rank-refilwe-taxi-rank",
+            "rank-refilwe-taxi-rank-2"
+          ]
+        },
+        {
+          "label": "Denneboom Temporary Taxi Rank",
+          "distinctRanks": 4,
+          "rankIds": [
+            "rank-appel-crossing-taxi-rank-2",
+            "rank-denneboom-temporary-taxi-rank",
+            "rank-eersterust",
+            "rank-mamelodi-crossing-taxi-rank-3"
+          ]
+        },
+        {
+          "label": "Garsfontein Taxi Rank",
+          "distinctRanks": 4,
+          "rankIds": [
+            "rank-constatia-park",
+            "rank-elarasdus-park-2",
+            "rank-garsfontein",
+            "rank-garsfontein-taxi-rank"
+          ]
+        },
+        {
+          "label": "Refilwe Taxi Rank",
+          "distinctRanks": 4,
+          "rankIds": [
+            "rank-bronkhorspruit-taxi-rank",
+            "rank-premier-mine-hostel",
+            "rank-refilwe-taxi-rank",
+            "rank-refilwe-taxi-rank-2"
+          ]
+        },
+        {
+          "label": "Benoni Taxi Rank",
+          "distinctRanks": 3,
+          "rankIds": [
+            "rank-benoni",
+            "rank-benoni-2",
+            "rank-benoni-taxi-rank"
+          ]
+        },
+        {
+          "label": "Bloed Taxi Rank",
+          "distinctRanks": 3,
+          "rankIds": [
+            "rank-f43",
+            "rank-f64",
+            "rank-f66"
+          ]
+        },
+        {
+          "label": "Centurion Taxi Rank",
+          "distinctRanks": 3,
+          "rankIds": [
+            "rank-centurion",
+            "rank-centurion-mall",
+            "rank-centurion-taxi-rank"
+          ]
+        },
+        {
+          "label": "Dr Savage Taxi Rank",
+          "distinctRanks": 3,
+          "rankIds": [
+            "rank-dr-savage-taxi-rank",
+            "rank-f40",
+            "rank-f83"
+          ]
+        },
+        {
+          "label": "Elarasdus Park",
+          "distinctRanks": 3,
+          "rankIds": [
+            "rank-elarasdus-park",
+            "rank-elarasdus-park-2",
+            "rank-erasmuskloof-2"
+          ]
+        },
+        {
+          "label": "George Mukhari Hospital Taxi Rank",
+          "distinctRanks": 3,
+          "rankIds": [
+            "rank-f63",
+            "rank-f7",
+            "rank-george-mukhari-hospital"
+          ]
+        },
+        {
+          "label": "Jane Furse Taxi Rank",
+          "distinctRanks": 3,
+          "rankIds": [
+            "rank-denneboom-temporary-taxi-rank",
+            "rank-f38",
+            "rank-jane-furse-taxi-rank"
+          ]
+        },
+        {
+          "label": "Jerusalem Taxi Rank",
+          "distinctRanks": 3,
+          "rankIds": [
+            "rank-f103",
+            "rank-f35",
+            "rank-f36"
+          ]
+        },
+        {
+          "label": "Jerusalem Temporary Rank",
+          "distinctRanks": 3,
+          "rankIds": [
+            "rank-f40",
+            "rank-f43",
+            "rank-marabastad-taxi-rank-2"
+          ]
+        }
+      ]
+    },
+    {
+      "reason": "new rank derived from a survey endpoint (no surveyed facility and no previous place)",
+      "total": 110,
+      "examples": [
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-1",
+          "routeId": "CR0001",
+          "role": "destination",
+          "label": "Mphalane Taxi Rank",
+          "rankId": "rank-mphalane-taxi-rank",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-7",
+          "routeId": "CR0002",
+          "role": "destination",
+          "label": "Atteridgeville Train Station",
+          "rankId": "rank-atteridgeville-train-station",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-25",
+          "routeId": "CR0005",
+          "role": "destination",
+          "label": "Iscor",
+          "rankId": "rank-iscor",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-42",
+          "routeId": "CR0016",
+          "role": "destination",
+          "label": "Morwe Street",
+          "rankId": "rank-morwe-street",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-48",
+          "routeId": "CR0017",
+          "role": "destination",
+          "label": "Park Main Taxi Rank",
+          "rankId": "rank-park-main-taxi-rank",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-54",
+          "routeId": "CR0072",
+          "role": "origin",
+          "label": "Siyatlala Taxi Rank",
+          "rankId": "rank-siyatlala-taxi-rank",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-54",
+          "routeId": "CR0072",
+          "role": "destination",
+          "label": "Saulsville Station",
+          "rankId": "rank-saulsville-station",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-60",
+          "routeId": "CR0073",
+          "role": "destination",
+          "label": "Dutoit Taxi Rank",
+          "rankId": "rank-dutoit-taxi-rank",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-68",
+          "routeId": "CR0009",
+          "role": "destination",
+          "label": "Wonderkop Taxi Rank",
+          "rankId": "rank-wonderkop-taxi-rank",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-74",
+          "routeId": "CR0034",
+          "role": "destination",
+          "label": "Soshanguve Block X",
+          "rankId": "rank-soshanguve-block-x",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-75",
+          "routeId": "CR0034",
+          "role": "destination",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-marabastad-taxi-rank-2",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-76",
+          "routeId": "CR0034",
+          "role": "destination",
+          "label": "Soutpan",
+          "rankId": "rank-soutpan",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-78",
+          "routeId": "CR0034",
+          "role": "destination",
+          "label": "Soshanguve Block V",
+          "rankId": "rank-soshanguve-block-v",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-84",
+          "routeId": "CR0076",
+          "role": "origin",
+          "label": "Denneboom Temporary Taxi Rank",
+          "rankId": "rank-denneboom-temporary-taxi-rank",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-87",
+          "routeId": "CR0105",
+          "role": "origin",
+          "label": "Appel Crossing Taxi Rank",
+          "rankId": "rank-appel-crossing-taxi-rank-2",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-90",
+          "routeId": "CR0053",
+          "role": "destination",
+          "label": "Centurion Taxi Rank",
+          "rankId": "rank-centurion-taxi-rank",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-96",
+          "routeId": "CR0116",
+          "role": "origin",
+          "label": "Irene Station",
+          "rankId": "rank-irene-station",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-96",
+          "routeId": "CR0116",
+          "role": "destination",
+          "label": "Eco Park",
+          "rankId": "rank-eco-park",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-100",
+          "routeId": "CR0117",
+          "role": "destination",
+          "label": "Wierda Park",
+          "rankId": "rank-wierda-park",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-107",
+          "routeId": "CR0118",
+          "role": "destination",
+          "label": "Centurion Mall",
+          "rankId": "rank-centurion-mall",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-112",
+          "routeId": "CR0137",
+          "role": "origin",
+          "label": "Erasmus Taxi Rank",
+          "rankId": "rank-erasmus-taxi-rank",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-112",
+          "routeId": "CR0137",
+          "role": "destination",
+          "label": "Wonderboom Taxi Rank",
+          "rankId": "rank-wonderboom-taxi-rank",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-120",
+          "routeId": "CR0138",
+          "role": "destination",
+          "label": "Pretoria",
+          "rankId": "rank-pretoria",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-124",
+          "routeId": "CR0140",
+          "role": "destination",
+          "label": "Steve Biko Hospital",
+          "rankId": "rank-steve-biko-hospital",
+          "confidence": 0.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-125",
+          "routeId": "CR0141",
+          "role": "origin",
+          "label": "Erusmus Taxi Rank",
+          "rankId": "rank-erusmus-taxi-rank",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "reason": "long-distance far end identified by name only (track stops at the study boundary)",
+      "total": 20,
+      "examples": [
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-73",
+          "routeId": "CR0013",
+          "role": "destination",
+          "label": "Bazaar Taxi Rank",
+          "rankId": "rank-bazaar-taxi-rank",
+          "distanceM": 36524.6
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-84",
+          "routeId": "CR0076",
+          "role": "destination",
+          "label": "Jane Furse Taxi Rank",
+          "rankId": "rank-jane-furse-taxi-rank",
+          "distanceM": 0
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-85",
+          "routeId": "CR0076",
+          "role": "destination",
+          "label": "Denneboom Temporary Taxi Rank",
+          "rankId": "rank-denneboom-temporary-taxi-rank",
+          "distanceM": 39906.2
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-87",
+          "routeId": "CR0105",
+          "role": "destination",
+          "label": "Denneboom Temporary Taxi Rank",
+          "rankId": "rank-denneboom-temporary-taxi-rank",
+          "distanceM": 39906.2
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-89",
+          "routeId": "CR0110",
+          "role": "destination",
+          "label": "Denneboom Temporary Taxi Rank",
+          "rankId": "rank-denneboom-temporary-taxi-rank",
+          "distanceM": 39906.2
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-246",
+          "routeId": "CR0006",
+          "role": "destination",
+          "label": "Vaalbank",
+          "rankId": "rank-vaalbank",
+          "distanceM": 0
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-248",
+          "routeId": "CR0007",
+          "role": "destination",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-marabastad-taxi-rank",
+          "distanceM": 0
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-249",
+          "routeId": "CR0011",
+          "role": "destination",
+          "label": "Marabastad Taxi Rank",
+          "rankId": "rank-marabastad-taxi-rank",
+          "distanceM": 0
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-416",
+          "routeId": "CR0104",
+          "role": "destination",
+          "label": "Denneboom Temporary Taxi Rank",
+          "rankId": "rank-denneboom-temporary-taxi-rank",
+          "distanceM": 39906.2
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-417",
+          "routeId": "CR0109",
+          "role": "destination",
+          "label": "Marblehall",
+          "rankId": "rank-marble-hall",
+          "distanceM": 6.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-418",
+          "routeId": "CR0109",
+          "role": "destination",
+          "label": "Denneboom Temporary Taxi Rank",
+          "rankId": "rank-denneboom-temporary-taxi-rank",
+          "distanceM": 39906.2
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-457",
+          "routeId": "CR0061",
+          "role": "origin",
+          "label": "Indian Centre Taxi Rank",
+          "rankId": "rank-indian-centre-taxi-rank",
+          "distanceM": 32.6
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-469",
+          "routeId": "CR0064",
+          "role": "origin",
+          "label": "Tzaneen Taxi Rank",
+          "rankId": "rank-tzaneen-taxi-rank",
+          "distanceM": 1603.9
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-471",
+          "routeId": "CR0065",
+          "role": "origin",
+          "label": "Lebowakgomo Taxi Rank",
+          "rankId": "rank-lebowakgomo-taxi-rank",
+          "distanceM": 31.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-473",
+          "routeId": "CR0074",
+          "role": "origin",
+          "label": "Klerksdorp Taxi Rank",
+          "rankId": "rank-klerksdorp-taxi-rank",
+          "distanceM": 26.5
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-533",
+          "routeId": "CR0068",
+          "role": "destination",
+          "label": "Dr Savage Taxi Rank",
+          "rankId": "rank-dr-savage-taxi-rank",
+          "distanceM": 76129.2
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-535",
+          "routeId": "CR0069",
+          "role": "destination",
+          "label": "Dr Savage Taxi Rank",
+          "rankId": "rank-dr-savage-taxi-rank",
+          "distanceM": 76129.2
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-540",
+          "routeId": "CR0075",
+          "role": "destination",
+          "label": "Monsterloos",
+          "rankId": "rank-monsterloos",
+          "distanceM": 0
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-541",
+          "routeId": "CR0075",
+          "role": "destination",
+          "label": "Dr Savage Taxi Rank",
+          "rankId": "rank-dr-savage-taxi-rank",
+          "distanceM": 52377.8
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-616",
+          "routeId": "CR0175",
+          "role": "origin",
+          "label": "Indian Centre Taxi Rank (Polokwane)",
+          "rankId": "rank-indian-centre-taxi-rank-polokwane",
+          "distanceM": 1.4
+        }
+      ]
+    },
+    {
+      "reason": "routeleg has no mirrored counterpart: direction rests on the survey grouping alone",
+      "total": 91,
+      "examples": [
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-37",
+          "routeId": "CR0015",
+          "routeleg": 2,
+          "fromRankId": "rank-f55",
+          "toRankId": "rank-mphalane-taxi-rank"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-76",
+          "routeId": "CR0034",
+          "routeleg": 1,
+          "fromRankId": "rank-f40",
+          "toRankId": "rank-soutpan"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-77",
+          "routeId": "CR0034",
+          "routeleg": 2,
+          "fromRankId": "rank-soutpan",
+          "toRankId": "rank-f45"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-94",
+          "routeId": "CR0053",
+          "routeleg": 2,
+          "fromRankId": "rank-centurion-taxi-rank",
+          "toRankId": "rank-f25"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-95",
+          "routeId": "CR0053",
+          "routeleg": 2,
+          "fromRankId": "rank-centurion-taxi-rank",
+          "toRankId": "rank-f25"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-124",
+          "routeId": "CR0140",
+          "routeleg": 1,
+          "fromRankId": "rank-erasmus-taxi-rank",
+          "toRankId": "rank-steve-biko-hospital"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-125",
+          "routeId": "CR0141",
+          "routeleg": 2,
+          "fromRankId": "rank-erusmus-taxi-rank",
+          "toRankId": "rank-steve-biko-hospital-2"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-134",
+          "routeId": "CR0144",
+          "routeleg": 2,
+          "fromRankId": "rank-marabastad-2",
+          "toRankId": "rank-erasmus-taxi-rank-2"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-141",
+          "routeId": "CR0054",
+          "routeleg": 1,
+          "fromRankId": "rank-f25",
+          "toRankId": "rank-elardus-taxi-rank"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-142",
+          "routeId": "CR0054",
+          "routeleg": 2,
+          "fromRankId": "rank-elardus-taxi-rank",
+          "toRankId": "rank-dr-savage-taxi-rank"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-149",
+          "routeId": "CR0055",
+          "routeleg": 1,
+          "fromRankId": "rank-f83",
+          "toRankId": "rank-waterkloof-heights-taxi-rank"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-150",
+          "routeId": "CR0055",
+          "routeleg": 2,
+          "fromRankId": "rank-waterkloof-heights-taxi-rank",
+          "toRankId": "rank-dr-savage-taxi-rank"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-179",
+          "routeId": "CR0148",
+          "routeleg": 1,
+          "fromRankId": "rank-f7",
+          "toRankId": "rank-marabastad-2"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-180",
+          "routeId": "CR0148",
+          "routeleg": 2,
+          "fromRankId": "rank-brits-main-taxi-rank",
+          "toRankId": "rank-f7"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-185",
+          "routeId": "CR0149",
+          "routeleg": 1,
+          "fromRankId": "rank-f7",
+          "toRankId": "rank-marabastad-2"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-192",
+          "routeId": "CR0151",
+          "routeleg": 1,
+          "fromRankId": "rank-f7",
+          "toRankId": "rank-f97"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-193",
+          "routeId": "CR0151",
+          "routeleg": 1,
+          "fromRankId": "rank-f97",
+          "toRankId": "rank-f6"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-200",
+          "routeId": "CR0154",
+          "routeleg": 2,
+          "fromRankId": "rank-erasmus-taxi-rank-2",
+          "toRankId": "rank-f7"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-201",
+          "routeId": "CR0154",
+          "routeleg": 2,
+          "fromRankId": "rank-erasmus-taxi-rank-2",
+          "toRankId": "rank-f7"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-202",
+          "routeId": "CR0154",
+          "routeleg": 2,
+          "fromRankId": "rank-erasmus-taxi-rank-2",
+          "toRankId": "rank-f7"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-205",
+          "routeId": "CR0155",
+          "routeleg": 1,
+          "fromRankId": "rank-garankuwa-hospital-taxi-rank",
+          "toRankId": "rank-f65"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-208",
+          "routeId": "CR0156",
+          "routeleg": 1,
+          "fromRankId": "rank-garankuwa-hospital-taxi-rank",
+          "toRankId": "rank-f64"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-211",
+          "routeId": "CR0156",
+          "routeleg": 2,
+          "fromRankId": "rank-f65",
+          "toRankId": "rank-garankuwa-hospital-taxi-rank"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-212",
+          "routeId": "CR0156",
+          "routeleg": 2,
+          "fromRankId": "rank-f65",
+          "toRankId": "rank-garankuwa-hospital-taxi-rank"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-217",
+          "routeId": "CR0040",
+          "routeleg": 1,
+          "fromRankId": "rank-f51",
+          "toRankId": "rank-hammanskraal-temba-city"
+        }
+      ]
+    },
+    {
+      "reason": "paired, but the counterpart does not run the other way (through-running or mislabelled route)",
+      "total": 204,
+      "examples": [
+        {
+          "edgeId": "edge-cr0002:fid-10",
+          "routeId": "CR0002",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-mphalane-taxi-rank",
+          "to": "rank-atteridgeville-train-station",
+          "partner": "csir-tshwane-taxi-routes:fid-9"
+        },
+        {
+          "edgeId": "edge-cr0002:fid-9",
+          "routeId": "CR0002",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-mphalane-taxi-rank",
+          "to": "rank-atteridgeville-train-station",
+          "partner": "csir-tshwane-taxi-routes:fid-10"
+        },
+        {
+          "edgeId": "edge-cr0003:fid-15",
+          "routeId": "CR0003",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-mphalane-taxi-rank",
+          "to": "rank-f71",
+          "partner": "csir-tshwane-taxi-routes:fid-16"
+        },
+        {
+          "edgeId": "edge-cr0003:fid-16",
+          "routeId": "CR0003",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-f71",
+          "to": "rank-f57",
+          "partner": "csir-tshwane-taxi-routes:fid-15"
+        },
+        {
+          "edgeId": "edge-cr0007:fid-247",
+          "routeId": "CR0007",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-f40",
+          "to": "rank-siyabuswa-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-248"
+        },
+        {
+          "edgeId": "edge-cr0007:fid-248",
+          "routeId": "CR0007",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-f103",
+          "to": "rank-marabastad-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-247"
+        },
+        {
+          "edgeId": "edge-cr0008:fid-66",
+          "routeId": "CR0008",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-f40",
+          "to": "rank-marble-hall",
+          "partner": "csir-tshwane-taxi-routes:fid-67"
+        },
+        {
+          "edgeId": "edge-cr0008:fid-67",
+          "routeId": "CR0008",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-f36",
+          "to": "rank-marabastad-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-66"
+        },
+        {
+          "edgeId": "edge-cr0010:fid-70",
+          "routeId": "CR0010",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-f40",
+          "to": "rank-modimolle-taci-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-71"
+        },
+        {
+          "edgeId": "edge-cr0010:fid-71",
+          "routeId": "CR0010",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-f40",
+          "to": "rank-bazaar-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-70"
+        },
+        {
+          "edgeId": "edge-cr0013:fid-72",
+          "routeId": "CR0013",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-f40",
+          "to": "rank-jane-furse-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-73"
+        },
+        {
+          "edgeId": "edge-cr0013:fid-73",
+          "routeId": "CR0013",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-f38",
+          "to": "rank-bazaar-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-72"
+        },
+        {
+          "edgeId": "edge-cr0014:fid-33",
+          "routeId": "CR0014",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-mphalane-taxi-rank",
+          "to": "rank-f47",
+          "partner": "csir-tshwane-taxi-routes:fid-34"
+        },
+        {
+          "edgeId": "edge-cr0014:fid-34",
+          "routeId": "CR0014",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-f48",
+          "to": "rank-mphalane-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-33"
+        },
+        {
+          "edgeId": "edge-cr0014:fid-35",
+          "routeId": "CR0014",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-mphalane-taxi-rank",
+          "to": "rank-f47",
+          "partner": "csir-tshwane-taxi-routes:fid-36"
+        },
+        {
+          "edgeId": "edge-cr0014:fid-36",
+          "routeId": "CR0014",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-f48",
+          "to": "rank-mphalane-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-35"
+        },
+        {
+          "edgeId": "edge-cr0018:fid-494",
+          "routeId": "CR0018",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-f40",
+          "to": "rank-mtn-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-495"
+        },
+        {
+          "edgeId": "edge-cr0018:fid-495",
+          "routeId": "CR0018",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-mtn-taxi-rank",
+          "to": "rank-f42",
+          "partner": "csir-tshwane-taxi-routes:fid-494"
+        },
+        {
+          "edgeId": "edge-cr0019:fid-496",
+          "routeId": "CR0019",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-f40",
+          "to": "rank-randfontein-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-497"
+        },
+        {
+          "edgeId": "edge-cr0019:fid-497",
+          "routeId": "CR0019",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-mtn-taxi-rank",
+          "to": "rank-f40",
+          "partner": "csir-tshwane-taxi-routes:fid-496"
+        },
+        {
+          "edgeId": "edge-cr0019:fid-498",
+          "routeId": "CR0019",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-f40",
+          "to": "rank-randburg-mall-taxi-rank",
+          "partner": "csir-tshwane-taxi-routes:fid-499"
+        },
+        {
+          "edgeId": "edge-cr0019:fid-499",
+          "routeId": "CR0019",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-mtn-taxi-rank",
+          "to": "rank-f40",
+          "partner": "csir-tshwane-taxi-routes:fid-498"
+        },
+        {
+          "edgeId": "edge-cr0020:fid-163",
+          "routeId": "CR0020",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-f40",
+          "to": "rank-f9",
+          "partner": "csir-tshwane-taxi-routes:fid-164"
+        },
+        {
+          "edgeId": "edge-cr0020:fid-164",
+          "routeId": "CR0020",
+          "routeleg": 2,
+          "direction": "return",
+          "from": "rank-f9",
+          "to": "rank-f45",
+          "partner": "csir-tshwane-taxi-routes:fid-163"
+        },
+        {
+          "edgeId": "edge-cr0020:fid-165",
+          "routeId": "CR0020",
+          "routeleg": 1,
+          "direction": "out",
+          "from": "rank-f40",
+          "to": "rank-f9",
+          "partner": "csir-tshwane-taxi-routes:fid-166"
+        }
+      ]
+    },
+    {
+      "reason": "excluded: circular run that starts and ends at the same rank",
+      "total": 5,
+      "examples": [
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-85",
+          "routeId": "CR0076",
+          "routeleg": 2,
+          "reason": "degenerate_self_loop",
+          "detail": "rank-denneboom-temporary-taxi-rank -> rank-denneboom-temporary-taxi-rank"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-89",
+          "routeId": "CR0110",
+          "routeleg": 2,
+          "reason": "degenerate_self_loop",
+          "detail": "rank-denneboom-temporary-taxi-rank -> rank-denneboom-temporary-taxi-rank"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-431",
+          "routeId": "CR0043",
+          "routeleg": 1,
+          "reason": "degenerate_self_loop",
+          "detail": "rank-f25 -> rank-f25"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-533",
+          "routeId": "CR0068",
+          "routeleg": 2,
+          "reason": "degenerate_self_loop",
+          "detail": "rank-dr-savage-taxi-rank -> rank-dr-savage-taxi-rank"
+        },
+        {
+          "runId": "csir-tshwane-taxi-routes:fid-535",
+          "routeId": "CR0069",
+          "routeleg": 2,
+          "reason": "degenerate_self_loop",
+          "detail": "rank-dr-savage-taxi-rank -> rank-dr-savage-taxi-rank"
+        }
+      ]
+    },
+    {
+      "reason": "path end sits far from its rank without a study-boundary explanation",
+      "total": 202,
+      "examples": [
+        {
+          "edgeId": "edge-cr0084:fid-291",
+          "routeId": "CR0084",
+          "startGapM": 37166.9,
+          "endGapM": 199.3,
+          "fromRankId": "rank-f57",
+          "toRankId": "rank-denneboom-temporary-taxi-rank"
+        },
+        {
+          "edgeId": "edge-cr0084:fid-286",
+          "routeId": "CR0084",
+          "startGapM": 73.5,
+          "endGapM": 37061.8,
+          "fromRankId": "rank-denneboom-temporary-taxi-rank",
+          "toRankId": "rank-f57"
+        },
+        {
+          "edgeId": "edge-cr0084:fid-287",
+          "routeId": "CR0084",
+          "startGapM": 37061.8,
+          "endGapM": 85.7,
+          "fromRankId": "rank-f57",
+          "toRankId": "rank-denneboom-temporary-taxi-rank"
+        },
+        {
+          "edgeId": "edge-cr0084:fid-288",
+          "routeId": "CR0084",
+          "startGapM": 73.5,
+          "endGapM": 37038.5,
+          "fromRankId": "rank-denneboom-temporary-taxi-rank",
+          "toRankId": "rank-f57"
+        },
+        {
+          "edgeId": "edge-cr0084:fid-290",
+          "routeId": "CR0084",
+          "startGapM": 73.5,
+          "endGapM": 37038.5,
+          "fromRankId": "rank-denneboom-temporary-taxi-rank",
+          "toRankId": "rank-f57"
+        },
+        {
+          "edgeId": "edge-cr0084:fid-289",
+          "routeId": "CR0084",
+          "startGapM": 37038.3,
+          "endGapM": 199.3,
+          "fromRankId": "rank-f57",
+          "toRankId": "rank-denneboom-temporary-taxi-rank"
+        },
+        {
+          "edgeId": "edge-cr0151:fid-192",
+          "routeId": "CR0151",
+          "startGapM": 30.4,
+          "endGapM": 33895.7,
+          "fromRankId": "rank-f7",
+          "toRankId": "rank-f97"
+        },
+        {
+          "edgeId": "edge-cr0151:fid-193",
+          "routeId": "CR0151",
+          "startGapM": 33885.1,
+          "endGapM": 118.1,
+          "fromRankId": "rank-f97",
+          "toRankId": "rank-f6"
+        },
+        {
+          "edgeId": "edge-cr0126:fid-642",
+          "routeId": "CR0126",
+          "startGapM": 22053.7,
+          "endGapM": 53.8,
+          "fromRankId": "rank-f104",
+          "toRankId": "rank-f8"
+        },
+        {
+          "edgeId": "edge-cr0126:fid-644",
+          "routeId": "CR0126",
+          "startGapM": 21941.8,
+          "endGapM": 41.7,
+          "fromRankId": "rank-f104",
+          "toRankId": "rank-f8"
+        },
+        {
+          "edgeId": "edge-cr0126:fid-645",
+          "routeId": "CR0126",
+          "startGapM": 136.7,
+          "endGapM": 21848.7,
+          "fromRankId": "rank-f8",
+          "toRankId": "rank-f104"
+        },
+        {
+          "edgeId": "edge-cr0126:fid-643",
+          "routeId": "CR0126",
+          "startGapM": 136.7,
+          "endGapM": 21605.5,
+          "fromRankId": "rank-f8",
+          "toRankId": "rank-f104"
+        },
+        {
+          "edgeId": "edge-cr0126:fid-641",
+          "routeId": "CR0126",
+          "startGapM": 67.2,
+          "endGapM": 21411.7,
+          "fromRankId": "rank-f8",
+          "toRankId": "rank-f104"
+        },
+        {
+          "edgeId": "edge-cr0126:fid-640",
+          "routeId": "CR0126",
+          "startGapM": 21410.1,
+          "endGapM": 53.8,
+          "fromRankId": "rank-f104",
+          "toRankId": "rank-f8"
+        },
+        {
+          "edgeId": "edge-cr0087:fid-302",
+          "routeId": "CR0087",
+          "startGapM": 21285.1,
+          "endGapM": 112.4,
+          "fromRankId": "rank-f34",
+          "toRankId": "rank-f37"
+        },
+        {
+          "edgeId": "edge-cr0087:fid-300",
+          "routeId": "CR0087",
+          "startGapM": 21278.3,
+          "endGapM": 112.4,
+          "fromRankId": "rank-f34",
+          "toRankId": "rank-f37"
+        },
+        {
+          "edgeId": "edge-cr0063:fid-467",
+          "routeId": "CR0063",
+          "startGapM": 66.6,
+          "endGapM": 19194.3,
+          "fromRankId": "rank-f28",
+          "toRankId": "rank-f3"
+        },
+        {
+          "edgeId": "edge-cr0128:fid-651",
+          "routeId": "CR0128",
+          "startGapM": 162.4,
+          "endGapM": 18944.3,
+          "fromRankId": "rank-f8",
+          "toRankId": "rank-f104"
+        },
+        {
+          "edgeId": "edge-cr0128:fid-653",
+          "routeId": "CR0128",
+          "startGapM": 145.7,
+          "endGapM": 18944.3,
+          "fromRankId": "rank-f8",
+          "toRankId": "rank-f104"
+        },
+        {
+          "edgeId": "edge-cr0128:fid-655",
+          "routeId": "CR0128",
+          "startGapM": 145.7,
+          "endGapM": 18944.3,
+          "fromRankId": "rank-f8",
+          "toRankId": "rank-f104"
+        },
+        {
+          "edgeId": "edge-cr0127:fid-647",
+          "routeId": "CR0127",
+          "startGapM": 82.5,
+          "endGapM": 18943.4,
+          "fromRankId": "rank-f8",
+          "toRankId": "rank-f104"
+        },
+        {
+          "edgeId": "edge-cr0127:fid-649",
+          "routeId": "CR0127",
+          "startGapM": 71.1,
+          "endGapM": 18942.5,
+          "fromRankId": "rank-f8",
+          "toRankId": "rank-f104"
+        },
+        {
+          "edgeId": "edge-cr0127:fid-646",
+          "routeId": "CR0127",
+          "startGapM": 18940,
+          "endGapM": 26.6,
+          "fromRankId": "rank-f104",
+          "toRankId": "rank-f8"
+        },
+        {
+          "edgeId": "edge-cr0128:fid-650",
+          "routeId": "CR0128",
+          "startGapM": 18940,
+          "endGapM": 116.1,
+          "fromRankId": "rank-f104",
+          "toRankId": "rank-f8"
+        },
+        {
+          "edgeId": "edge-cr0128:fid-652",
+          "routeId": "CR0128",
+          "startGapM": 18940,
+          "endGapM": 26.8,
+          "fromRankId": "rank-f104",
+          "toRankId": "rank-f8"
+        }
+      ]
+    }
+  ],
+  "sampleEdges": [
+    {
+      "role": "mirrored pair with both ends name-matched",
+      "id": "edge-cr0002:fid-11",
+      "routeId": "CR0002",
+      "routeleg": 1,
+      "direction": "out",
+      "from": {
+        "rankId": "rank-mphalane-taxi-rank",
+        "name": "Mphalane Taxi Rank",
+        "registry": "derived",
+        "rule": "derived_cluster_300m",
+        "confidence": 0.8
+      },
+      "to": {
+        "rankId": "rank-atteridgeville-train-station",
+        "name": "Atteridgeville Train Station",
+        "registry": "derived",
+        "rule": "derived_cluster_300m",
+        "confidence": 0.8
+      },
+      "fareZar": 10,
+      "distanceKm": 3.219,
+      "surveyReportedLengthKm": 3.05,
+      "pairRule": "mirrored_endpoints_same_period",
+      "pairConfidence": 0.95,
+      "sourceRowIds": [
+        "csir-tshwane-taxi-routes:fid-11",
+        "csir-tshwane-taxi-routes:fid-12"
+      ],
+      "pathPoints": 25,
+      "pathStart": [
+        28.057085,
+        -25.780616
+      ],
+      "pathEnd": [
+        28.0745,
+        -25.763573
+      ],
+      "surveyDate": "2018-12-07",
+      "surveyPeriod": 3,
+      "qualityFlags": []
+    },
+    {
+      "role": "the mirrored counterpart of the edge above",
+      "id": "edge-cr0002:fid-12",
+      "routeId": "CR0002",
+      "routeleg": 2,
+      "direction": "return",
+      "from": {
+        "rankId": "rank-atteridgeville-train-station",
+        "name": "Atteridgeville Train Station",
+        "registry": "derived",
+        "rule": "derived_cluster_300m",
+        "confidence": 0.8
+      },
+      "to": {
+        "rankId": "rank-mphalane-taxi-rank",
+        "name": "Mphalane Taxi Rank",
+        "registry": "derived",
+        "rule": "derived_cluster_300m",
+        "confidence": 0.8
+      },
+      "fareZar": 10,
+      "distanceKm": 3.304,
+      "surveyReportedLengthKm": 3.14,
+      "pairRule": "mirrored_endpoints_same_period",
+      "pairConfidence": 0.95,
+      "sourceRowIds": [
+        "csir-tshwane-taxi-routes:fid-12",
+        "csir-tshwane-taxi-routes:fid-11"
+      ],
+      "pathPoints": 32,
+      "pathStart": [
+        28.075077,
+        -25.763334
+      ],
+      "pathEnd": [
+        28.057019,
+        -25.780586
+      ],
+      "surveyDate": "2018-12-07",
+      "surveyPeriod": 3,
+      "qualityFlags": []
+    },
+    {
+      "role": "long-distance route whose far end is a town node",
+      "id": "edge-cr0006:fid-245",
+      "routeId": "CR0006",
+      "routeleg": 1,
+      "direction": "out",
+      "from": {
+        "rankId": "rank-f40",
+        "name": "187-156 Mogul St Taxi Rank",
+        "registry": "facility",
+        "rule": "facility_nearest_200m",
+        "confidence": 0.72
+      },
+      "to": {
+        "rankId": "rank-vaalbank",
+        "name": "Vaalbank",
+        "registry": "derived",
+        "rule": "town_node_derived",
+        "confidence": 0.45
+      },
+      "fareZar": 55,
+      "distanceKm": 60.417,
+      "surveyReportedLengthKm": 117.43,
+      "pairRule": "unpaired",
+      "pairConfidence": 0.4,
+      "sourceRowIds": [
+        "csir-tshwane-taxi-routes:fid-245"
+      ],
+      "pathPoints": 376,
+      "pathStart": [
+        28.177333,
+        -25.738603
+      ],
+      "pathEnd": [
+        28.620598,
+        -25.46343
+      ],
+      "surveyDate": "2018-12-07",
+      "surveyPeriod": 2,
+      "qualityFlags": [
+        "dest_town_node_derived_from_boundary_point",
+        "direction_from_routeleg_only",
+        "longest_part_of_multipart_trace",
+        "low_confidence_endpoint",
+        "near_far_anchor_rule",
+        "origin_label_names_place_elsewhere",
+        "origin_snapped_without_name_match",
+        "unpaired_run"
+      ]
+    },
+    {
+      "role": "paired, but the counterpart does not run the other way",
+      "id": "edge-cr0002:fid-10",
+      "routeId": "CR0002",
+      "routeleg": 2,
+      "direction": "return",
+      "from": {
+        "rankId": "rank-mphalane-taxi-rank",
+        "name": "Mphalane Taxi Rank",
+        "registry": "derived",
+        "rule": "derived_cluster_300m",
+        "confidence": 0.8
+      },
+      "to": {
+        "rankId": "rank-atteridgeville-train-station",
+        "name": "Atteridgeville Train Station",
+        "registry": "derived",
+        "rule": "derived_cluster_300m",
+        "confidence": 0.8
+      },
+      "fareZar": 10,
+      "distanceKm": 4.803,
+      "surveyReportedLengthKm": 4.58,
+      "pairRule": "reversed_labels",
+      "pairConfidence": 0.6,
+      "sourceRowIds": [
+        "csir-tshwane-taxi-routes:fid-10",
+        "csir-tshwane-taxi-routes:fid-9"
+      ],
+      "pathPoints": 57,
+      "pathStart": [
+        28.057056,
+        -25.780612
+      ],
+      "pathEnd": [
+        28.074697,
+        -25.763536
+      ],
+      "surveyDate": "2018-12-07",
+      "surveyPeriod": 2,
+      "qualityFlags": [
+        "ambiguous_pairing",
+        "dest_cluster_name_differs",
+        "non_mirrored_pair",
+        "origin_cluster_name_differs",
+        "pair_confidence_reduced"
+      ]
+    },
+    {
+      "role": "endpoint resolved below the confidence threshold",
+      "id": "edge-cr0001:fid-1",
+      "routeId": "CR0001",
+      "routeleg": 1,
+      "direction": "out",
+      "from": {
+        "rankId": "rank-f57",
+        "name": "Phomolong",
+        "registry": "facility",
+        "rule": "facility_nearest_200m",
+        "confidence": 0.85
+      },
+      "to": {
+        "rankId": "rank-mphalane-taxi-rank",
+        "name": "Mphalane Taxi Rank",
+        "registry": "derived",
+        "rule": "derived_new",
+        "confidence": 0.5
+      },
+      "fareZar": 10,
+      "distanceKm": 1.526,
+      "surveyReportedLengthKm": 1.49,
+      "pairRule": "mirrored_endpoints_same_period",
+      "pairConfidence": 0.95,
+      "sourceRowIds": [
+        "csir-tshwane-taxi-routes:fid-1",
+        "csir-tshwane-taxi-routes:fid-2"
+      ],
+      "pathPoints": 25,
+      "pathStart": [
+        28.043884,
+        -25.785458
+      ],
+      "pathEnd": [
+        28.057053,
+        -25.78062
+      ],
+      "surveyDate": "2018-12-07",
+      "surveyPeriod": 1,
+      "qualityFlags": [
+        "dest_new_place_from_endpoint",
+        "low_confidence_endpoint",
+        "origin_snapped_without_name_match"
+      ]
+    },
+    {
+      "role": "destination derived from the survey endpoint",
+      "id": "edge-cr0002:fid-7",
+      "routeId": "CR0002",
+      "routeleg": 1,
+      "direction": "out",
+      "from": {
+        "rankId": "rank-mphalane-taxi-rank",
+        "name": "Mphalane Taxi Rank",
+        "registry": "derived",
+        "rule": "derived_name_2km",
+        "confidence": 0.7
+      },
+      "to": {
+        "rankId": "rank-atteridgeville-train-station",
+        "name": "Atteridgeville Train Station",
+        "registry": "derived",
+        "rule": "derived_new",
+        "confidence": 0.5
+      },
+      "fareZar": 10,
+      "distanceKm": 3.983,
+      "surveyReportedLengthKm": 3.8,
+      "pairRule": "mirrored_endpoints_same_period",
+      "pairConfidence": 0.95,
+      "sourceRowIds": [
+        "csir-tshwane-taxi-routes:fid-7",
+        "csir-tshwane-taxi-routes:fid-8"
+      ],
+      "pathPoints": 40,
+      "pathStart": [
+        28.053444,
+        -25.779984
+      ],
+      "pathEnd": [
+        28.07439,
+        -25.76362
+      ],
+      "surveyDate": "2018-12-07",
+      "surveyPeriod": 1,
+      "qualityFlags": [
+        "dest_new_place_from_endpoint",
+        "low_confidence_endpoint",
+        "origin_derived_name_only",
+        "path_start_far_from_rank"
+      ]
+    },
+    {
+      "role": "no mirrored counterpart: direction rests on routeleg alone",
+      "id": "edge-cr0006:fid-246",
+      "routeId": "CR0006",
+      "routeleg": 1,
+      "direction": "out",
+      "from": {
+        "rankId": "rank-f40",
+        "name": "187-156 Mogul St Taxi Rank",
+        "registry": "facility",
+        "rule": "facility_nearest_200m",
+        "confidence": 0.72
+      },
+      "to": {
+        "rankId": "rank-vaalbank",
+        "name": "Vaalbank",
+        "registry": "derived",
+        "rule": "town_node_name",
+        "confidence": 0.6
+      },
+      "fareZar": 55,
+      "distanceKm": 60.613,
+      "surveyReportedLengthKm": 112.36,
+      "pairRule": "unpaired",
+      "pairConfidence": 0.4,
+      "sourceRowIds": [
+        "csir-tshwane-taxi-routes:fid-246"
+      ],
+      "pathPoints": 339,
+      "pathStart": [
+        28.177407,
+        -25.738561
+      ],
+      "pathEnd": [
+        28.620598,
+        -25.46343
+      ],
+      "surveyDate": "2018-12-07",
+      "surveyPeriod": 2,
+      "qualityFlags": [
+        "dest_town_node_resolved_by_name",
+        "direction_from_routeleg_only",
+        "longest_part_of_multipart_trace",
+        "near_far_anchor_rule",
+        "origin_label_names_place_elsewhere",
+        "origin_snapped_without_name_match",
+        "path_reversed_to_match_labels",
+        "unpaired_run"
+      ]
+    }
+  ],
+  "seedComparison": {
+    "seedLegs": 335,
+    "identicalEndpointPairs": 152,
+    "differentEndpointPairs": 146,
+    "missingFromPhase2": 37,
+    "note": "Seed legs are one canonical leg per route+direction; phase 2 has one edge per observation (3 survey periods => 3 edges), so a route is compared on its first edge.",
+    "examples": [
+      {
+        "seedLegId": "rt-cr0007:return",
+        "seed": "rank-siyabuswa-taxi-rank -> rank-marabastad-taxi-rank",
+        "phase2": "rank-f103 -> rank-marabastad-taxi-rank",
+        "candidateEdges": 1
+      },
+      {
+        "seedLegId": "rt-cr0008:return",
+        "seed": "rank-marble-hall -> rank-f36",
+        "phase2": "rank-f36 -> rank-marabastad-taxi-rank",
+        "candidateEdges": 1
+      },
+      {
+        "seedLegId": "rt-cr0010:return",
+        "seed": "rank-modimolle-taci-rank -> rank-f40",
+        "phase2": "rank-f40 -> rank-bazaar-taxi-rank",
+        "candidateEdges": 1
+      },
+      {
+        "seedLegId": "rt-cr0013:return",
+        "seed": "rank-jane-furse-taxi-rank -> rank-f38",
+        "phase2": "rank-f38 -> rank-bazaar-taxi-rank",
+        "candidateEdges": 1
+      },
+      {
+        "seedLegId": "rt-cr0015:out",
+        "seed": "rank-f55 -> rank-mphalane-taxi-rank",
+        "phase2": "rank-mphalane-taxi-rank -> rank-f55",
+        "candidateEdges": 2
+      },
+      {
+        "seedLegId": "rt-cr0015:return",
+        "seed": "rank-mphalane-taxi-rank -> rank-f55",
+        "phase2": "rank-f55 -> rank-mphalane-taxi-rank",
+        "candidateEdges": 3
+      },
+      {
+        "seedLegId": "rt-cr0018:out",
+        "seed": "rank-f40 -> rank-baragwanath-taxi-rank",
+        "phase2": "rank-f40 -> rank-mtn-taxi-rank",
+        "candidateEdges": 2
+      },
+      {
+        "seedLegId": "rt-cr0018:return",
+        "seed": "rank-baragwanath-taxi-rank -> rank-f40",
+        "phase2": "rank-mtn-taxi-rank -> rank-f40",
+        "candidateEdges": 2
+      },
+      {
+        "seedLegId": "rt-cr0019:return",
+        "seed": "rank-baragwanath-taxi-rank -> rank-f40",
+        "phase2": "rank-mtn-taxi-rank -> rank-f40",
+        "candidateEdges": 2
+      },
+      {
+        "seedLegId": "rt-cr0035:return",
+        "seed": "rank-wonderkop-taxi-rank -> rank-f36",
+        "phase2": "rank-wonderkop-taxi-rank -> rank-f40",
+        "candidateEdges": 2
+      }
+    ]
+  }
+}

@@ -29,6 +29,11 @@ data/survey/
     schema.sqlite.sql                offline mirror of the proposed staging schema
     survey-staging.sqlite            generated offline staging database (git-ignored)
     import-report.json               Phase 1 validation report
+    schema.phase2.sqlite.sql         offline mirror of the Phase 2 schema (places + edges)
+    survey-staging-phase2.sqlite     Phase 1 copy with the Phase 2 tables (git-ignored)
+    phase2-report.json               Phase 2 validation report
+    facility-snapshot-wgs84-4326.geojson   cached taxi-facility corpus used for resolution
+    facility-snapshot.meta.json      that corpus: layer URL, retrieval, sha256, caveats
 ```
 
 ## Provenance
@@ -81,7 +86,8 @@ stable and fully captured.
 |---|---|---|
 | 0 | Preserve the original extract, checksums, provenance | **done** |
 | 1 | Observation layer: `survey_source` + `survey_run`, offline staging import | **done** |
-| 2+ | Place resolution, direction, edge generation, production migration | **not started — awaiting approval** |
+| 2 | Place resolution + direction: `survey_facility`, `survey_rank`, `survey_resolution`, `survey_edge` | **done offline — awaiting approval** |
+| 3+ | Production migration into Supabase, promotion into `public.`, planner wiring | **not started — blocked on Phase 2 approval** |
 
 Phase 1 rules that later phases must respect:
 
@@ -101,3 +107,76 @@ npm run staging:survey --workspace @hackathon26/api -- --rebuild
 
 The database is a derived artefact (git-ignored): it holds nothing that is not
 in the archive plus the proposed schema.
+
+## Phase 2 — place resolution and direction
+
+Phase 2 reads the Phase 1 database **read-only** and writes a second database,
+`staging/survey-staging-phase2.sqlite`, which is a byte copy of Phase 1 plus five
+new tables. Phase 1 and the archive are untouched: gate G1 re-hashes the archive
+and gate G2 asserts the Phase 1 sha256 is identical before and after the run.
+
+```bash
+npm run resolve:survey --workspace @hackathon26/api             # reuse the cached corpus
+npm run resolve:survey --workspace @hackathon26/api -- --refresh  # re-fetch the corpus
+npm run resolve:survey --workspace @hackathon26/api -- --force    # rebuild the Phase 2 database
+```
+
+### The place corpus is separate evidence
+
+The archive holds the route layer only, so place resolution needs a second
+source: the CSIR `TaxiFacilities` layer (105 surveyed ranks and loading points).
+It is fetched once, cached as `staging/facility-snapshot-wgs84-4326.geojson`
+with a `facility-snapshot.meta.json` sidecar (layer URL, retrieval time, sha256,
+submission-date window, licence), and every later run re-verifies that sha256
+before trusting the cache. The snapshot is **not** part of the immutable archive
+yet; promoting it there is a Phase 3 decision.
+
+### The resolution chain and its evidence
+
+Each of the 1322 endpoints is resolved through the same five rules the seed
+importer used, and every resolution records a confidence, the distance it was
+evaluated at, the runner-up candidate and a flag list, so a later phase can
+override any single row without re-running this script.
+
+| Rule | Meaning | Confidence |
+|---|---|---|
+| `facility_name_exact` | the label names a surveyed facility | 0.98 ≤200 m, 0.85 ≤1 km, 0.65 ≤5 km, 0.45 beyond |
+| `facility_nearest_200m` | a surveyed facility sits at the endpoint | 0.85, or 0.72 when another rank carries the label elsewhere |
+| `derived_cluster_300m` | the endpoint is a place already derived from another run | 0.80 |
+| `derived_name_2km` | the label matches a derived rank within 2 km | 0.70 |
+| `derived_new` | a new rank is created at the endpoint | 0.55 |
+| `town_node_name` / `town_node_derived` | far end of a long-distance route, identified by name only | 0.60 / 0.45 |
+
+A `facility_nearest_200m` hit is the largest single rule after clustering (313
+endpoints). That is a property of the source, not a defect: facility records are
+named by street address (`152-160 M11 Rd Taxi Rank`) while associations name the
+same place by rank name (`Atteridgevielle Taxi Rank`). Where the label *does*
+name a different place, the row carries `label_names_place_elsewhere` and the
+name-matched rank in `alternate_rank_id`.
+
+### Direction never overwrites the survey grouping
+
+`survey_edge.routeleg` keeps the original 1/2 survey code and is never null;
+`survey_edge.direction` (`out`/`return`) is inferred and recorded separately with
+`pair_rule` and `pair_confidence`. Track 1 and track 2 of the same `route_id` and
+association are paired when they mirror each other, by resolved ids or by labels;
+the survey `period` only breaks ties. Pairing is a matching, not a per-run choice,
+so both rows of a pair always name each other (gate G16). 91 runs have no viable
+counterpart and carry `direction_from_routeleg_only` instead of a silently
+invented pairing.
+
+### Result of the current run
+
+| | |
+|---|---|
+| Observations read | 661 |
+| Ranks | 235 (105 facility, 130 derived) |
+| Endpoint resolutions | 1322 (0 unresolved) |
+| Edges created | 656 (333 `out`, 323 `return`), 5 circular runs excluded |
+| Undirected corridors | 268 |
+| Gates | 15 pass, 1 warn (`G15`, 202 edges end >250 m from their rank), 0 fail |
+
+`phase2-report.json` records the counts above, the rule and confidence
+histograms, the anchor-gap distribution, the pairing histogram, the heuristic
+overrides applied, a labelled sample of edges and the list of rows that need
+human review.
