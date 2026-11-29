@@ -1,0 +1,1117 @@
+{
+  "ranksByOrigin": {
+    "total": 191,
+    "fromFacilitySurvey": 89,
+    "derivedFromTrackEndpoints": 102,
+    "facilityUnserved": 50,
+    "derivedUnserved": 0
+  },
+  "facilityUnservedSamples": [
+    "M11 Rd Taxi Rank",
+    "Three Rivers (River Square)",
+    "KUTA Taxi Rank",
+    "152-160 M11 Rd Taxi Rank",
+    "M21 Lucas Mangope Road On Street Taxi Rank",
+    "M21 Corner Lucas Mangope Road and Makapanstad Road",
+    "Temba City",
+    "Ga-Rankuwa Zone 1",
+    "Ga-Rankuwa Zone 20",
+    "2-8 Jerusalem St Taxi Rank",
+    "Denneboom A (Local Rank)",
+    "Bosekaboeja taxi tank",
+    "Other",
+    "Vista University",
+    "Hammanskraal Ou Warmbad Rd Off Road Taxi Rank, Behind Renbro Shopping Centre",
+    "Temba Cross Roads",
+    "The Groove",
+    "Rosslyn (Main Rank)",
+    "Pretoria West",
+    "Atterbury Rd Taxi Rank",
+    "Gold Star 1 (North)",
+    "Jubilee Mall Taxi Rank",
+    "Ga-Rankuwa Hospital (West Gate)",
+    "Soshanguve Ext 14 On Road Taxi Rank",
+    "Transfer"
+  ],
+  "areas": [
+    {
+      "area": "Pretoria",
+      "ranks": 37,
+      "served": 34,
+      "legEndpoints": 89
+    },
+    {
+      "area": "Soshanguve",
+      "ranks": 12,
+      "served": 7,
+      "legEndpoints": 32
+    },
+    {
+      "area": "Hammanskraal",
+      "ranks": 11,
+      "served": 2,
+      "legEndpoints": 17
+    },
+    {
+      "area": "Pretoria Cbd",
+      "ranks": 10,
+      "served": 9,
+      "legEndpoints": 50
+    },
+    {
+      "area": "Centurion",
+      "ranks": 9,
+      "served": 9,
+      "legEndpoints": 33
+    },
+    {
+      "area": "Mamelodi",
+      "ranks": 7,
+      "served": 4,
+      "legEndpoints": 64
+    },
+    {
+      "area": "Atteridgeville",
+      "ranks": 5,
+      "served": 4,
+      "legEndpoints": 11
+    },
+    {
+      "area": "Marabastad",
+      "ranks": 5,
+      "served": 5,
+      "legEndpoints": 65
+    },
+    {
+      "area": "Brits",
+      "ranks": 4,
+      "served": 4,
+      "legEndpoints": 11
+    },
+    {
+      "area": "Cullinan",
+      "ranks": 4,
+      "served": 4,
+      "legEndpoints": 9
+    },
+    {
+      "area": "Ladium",
+      "ranks": 3,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Hatfield",
+      "ranks": 3,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Menlyn",
+      "ranks": 3,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Pretoria CBD",
+      "ranks": 3,
+      "served": 2,
+      "legEndpoints": 5
+    },
+    {
+      "area": "Silverton",
+      "ranks": 3,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Saulsville",
+      "ranks": 3,
+      "served": 3,
+      "legEndpoints": 23
+    },
+    {
+      "area": "Benoni",
+      "ranks": 2,
+      "served": 2,
+      "legEndpoints": 10
+    },
+    {
+      "area": "Hebron",
+      "ranks": 2,
+      "served": 2,
+      "legEndpoints": 18
+    },
+    {
+      "area": "Ga-Rankuwa Zone 20",
+      "ranks": 2,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Pretoria Rosslyn",
+      "ranks": 2,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Temba",
+      "ranks": 2,
+      "served": 1,
+      "legEndpoints": 1
+    },
+    {
+      "area": "Ga-Rankuwa",
+      "ranks": 2,
+      "served": 2,
+      "legEndpoints": 7
+    },
+    {
+      "area": "Groblersdal",
+      "ranks": 2,
+      "served": 2,
+      "legEndpoints": 7
+    },
+    {
+      "area": "Kameelpoortnek",
+      "ranks": 2,
+      "served": 2,
+      "legEndpoints": 14
+    },
+    {
+      "area": "Makapanstad",
+      "ranks": 2,
+      "served": 2,
+      "legEndpoints": 4
+    },
+    {
+      "area": "Makhuduthamaga NU",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Soweto",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 9
+    },
+    {
+      "area": "Bela-Bela",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 6
+    },
+    {
+      "area": "Tshwane NU",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Bethal",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Bronkhorstspruit",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 26
+    },
+    {
+      "area": "City of Tshwane",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 1
+    },
+    {
+      "area": "Delmas",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Ekangala",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 5
+    },
+    {
+      "area": "Tembisa",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 8
+    },
+    {
+      "area": "Rivers",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Hammaskraal",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 10
+    },
+    {
+      "area": "Mahube",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 4
+    },
+    {
+      "area": "Phomolong",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Princess park",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 25
+    },
+    {
+      "area": "Nelmapius",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 4
+    },
+    {
+      "area": "Equestria",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Pretoria West",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Atterbury",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Preetoria Cbd",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Ga-Rankuwa Hospital",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Ga-Rankuwa Zone 15",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 13
+    },
+    {
+      "area": "Lynnwood",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Brooklyn",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Diepkloof",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Erasmus",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Walkerville",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Pretoria central",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Pretoria west",
+      "ranks": 1,
+      "served": 0,
+      "legEndpoints": 0
+    },
+    {
+      "area": "Mabopane",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 1
+    },
+    {
+      "area": "Polokwane",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Jane Furse",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 4
+    },
+    {
+      "area": "Kameeldrift",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Klipgat",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Lebowakgomo",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Mafikeng",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 1
+    },
+    {
+      "area": "Marble Hall",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 4
+    },
+    {
+      "area": "Modimolle",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Monsterlus",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 4
+    },
+    {
+      "area": "Rayton",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Refilwe",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 15
+    },
+    {
+      "area": "Rustenburg",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 1
+    },
+    {
+      "area": "Sandton",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 1
+    },
+    {
+      "area": "Siyabuswa",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Soutpan",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 4
+    },
+    {
+      "area": "Stinkwater",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 6
+    },
+    {
+      "area": "Suurman",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    },
+    {
+      "area": "Witbank",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 5
+    },
+    {
+      "area": "North West",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 5
+    },
+    {
+      "area": "Akasia",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 4
+    },
+    {
+      "area": "Moletlane",
+      "ranks": 1,
+      "served": 1,
+      "legEndpoints": 2
+    }
+  ],
+  "townships": [
+    {
+      "town": "Mamelodi",
+      "seedRanks": 12,
+      "servedRanks": 8,
+      "sourceTracks": 10
+    },
+    {
+      "town": "Atteridgeville",
+      "seedRanks": 5,
+      "servedRanks": 4,
+      "sourceTracks": 6
+    },
+    {
+      "town": "Saulsville",
+      "seedRanks": 3,
+      "servedRanks": 3,
+      "sourceTracks": 6
+    },
+    {
+      "town": "Soshanguve",
+      "seedRanks": 12,
+      "servedRanks": 7,
+      "sourceTracks": 12
+    },
+    {
+      "town": "Mabopane",
+      "seedRanks": 3,
+      "servedRanks": 3,
+      "sourceTracks": 35
+    },
+    {
+      "town": "Ga-Rankuwa",
+      "seedRanks": 6,
+      "servedRanks": 3,
+      "sourceTracks": 0
+    },
+    {
+      "town": "Garankuwa",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 17
+    },
+    {
+      "town": "Hammanskraal",
+      "seedRanks": 14,
+      "servedRanks": 4,
+      "sourceTracks": 28
+    },
+    {
+      "town": "Temba",
+      "seedRanks": 3,
+      "servedRanks": 1,
+      "sourceTracks": 2
+    },
+    {
+      "town": "Centurion",
+      "seedRanks": 9,
+      "servedRanks": 9,
+      "sourceTracks": 24
+    },
+    {
+      "town": "Laudium",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 22
+    },
+    {
+      "town": "Eersterust",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 6
+    },
+    {
+      "town": "Bronkhorstspruit",
+      "seedRanks": 2,
+      "servedRanks": 1,
+      "sourceTracks": 0
+    },
+    {
+      "town": "Bronkhorspruit",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 36
+    },
+    {
+      "town": "Ekangala",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 8
+    },
+    {
+      "town": "Refilwe",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 24
+    },
+    {
+      "town": "Cullinan",
+      "seedRanks": 4,
+      "servedRanks": 4,
+      "sourceTracks": 11
+    },
+    {
+      "town": "Olievenhoutbosch",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 6
+    },
+    {
+      "town": "Nellmapius",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 0
+    },
+    {
+      "town": "Erasmuskloof",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 4
+    },
+    {
+      "town": "Menlyn",
+      "seedRanks": 3,
+      "servedRanks": 0,
+      "sourceTracks": 0
+    },
+    {
+      "town": "Wonderboom",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 8
+    },
+    {
+      "town": "Pretoria North",
+      "seedRanks": 0,
+      "servedRanks": 0,
+      "sourceTracks": 0
+    },
+    {
+      "town": "Akasia",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 0
+    },
+    {
+      "town": "Winterveldt",
+      "seedRanks": 0,
+      "servedRanks": 0,
+      "sourceTracks": 0
+    },
+    {
+      "town": "Stinkwater",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 17
+    },
+    {
+      "town": "Zithobeni",
+      "seedRanks": 0,
+      "servedRanks": 0,
+      "sourceTracks": 0
+    },
+    {
+      "town": "Rethabiseng",
+      "seedRanks": 0,
+      "servedRanks": 0,
+      "sourceTracks": 0
+    },
+    {
+      "town": "Sunderland Ridge",
+      "seedRanks": 1,
+      "servedRanks": 1,
+      "sourceTracks": 2
+    },
+    {
+      "town": "Pretoria Cbd",
+      "seedRanks": 16,
+      "servedRanks": 12,
+      "sourceTracks": 0
+    },
+    {
+      "town": "Marabastad",
+      "seedRanks": 8,
+      "servedRanks": 8,
+      "sourceTracks": 61
+    }
+  ],
+  "municipalityFlow": [
+    {
+      "flow": "City of Tshwane -> City of Tshwane",
+      "tracks": 473
+    },
+    {
+      "flow": "City of Tshwane -> North West",
+      "tracks": 26
+    },
+    {
+      "flow": "City of Tshwane -> City of Ekurhuleni",
+      "tracks": 20
+    },
+    {
+      "flow": "City of Ekurhuleni -> City of Tshwane",
+      "tracks": 20
+    },
+    {
+      "flow": "North West -> City of Tshwane",
+      "tracks": 19
+    },
+    {
+      "flow": "Limpopo -> City of Tshwane",
+      "tracks": 18
+    },
+    {
+      "flow": "City of Tshwane -> Limpopo",
+      "tracks": 17
+    },
+    {
+      "flow": "City of Tshwane -> Mpumalanga",
+      "tracks": 17
+    },
+    {
+      "flow": "City of Tshwane -> City of Johannesburg",
+      "tracks": 17
+    },
+    {
+      "flow": "City of Johannesburg -> City of Tshwane",
+      "tracks": 17
+    },
+    {
+      "flow": "Mpumalanga -> City of Tshwane",
+      "tracks": 15
+    },
+    {
+      "flow": "City of Tshwane -> Cityr of Tshwane",
+      "tracks": 2
+    }
+  ],
+  "distanceBands": [
+    {
+      "bandKm": "0-5",
+      "tracks": 41
+    },
+    {
+      "bandKm": "5-15",
+      "tracks": 147
+    },
+    {
+      "bandKm": "15-30",
+      "tracks": 193
+    },
+    {
+      "bandKm": "30-50",
+      "tracks": 150
+    },
+    {
+      "bandKm": "50-100",
+      "tracks": 88
+    },
+    {
+      "bandKm": "100-1000",
+      "tracks": 42
+    }
+  ],
+  "cleanedSample": [
+    {
+      "source": {
+        "layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+        "fid": 74,
+        "route_id": "CR0034",
+        "shapeno": "CR0034A",
+        "trackid": 40073,
+        "matchid": 1506,
+        "surveydate": "2019-01-24",
+        "dayofweek": "Thu",
+        "period": 1
+      },
+      "observed": {
+        "origin_label": "Marabastad Taxi Rank",
+        "origin_boarding_point": "Corner Mogul & Tenth Street",
+        "dest_label": "Soshanguve Block X",
+        "dest_boarding_point": "Taolo Street",
+        "via_label": null,
+        "transfer_point_label": null,
+        "fare_zar": 25,
+        "alt_fares_zar": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "route_length_km": 36.89,
+        "category": "Medium Distance 31km - 100km",
+        "seats": 15,
+        "association": "Bazaar Pretoria Local And Long Distance Taxi Association",
+        "assoc_id": 403,
+        "origin_municipality": "City of Tshwane",
+        "dest_municipality": "City of Tshwane",
+        "routeleg": 1
+      },
+      "inferred": {
+        "from_rank_id": null,
+        "to_rank_id": null,
+        "direction": null,
+        "note": "rank resolution, direction and mode are NOT in the source; they must be recorded separately with a rule id and confidence"
+      },
+      "quality_flags": []
+    },
+    {
+      "source": {
+        "layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+        "fid": 75,
+        "route_id": "CR0034",
+        "shapeno": "CR0034B",
+        "trackid": 40074,
+        "matchid": 1506,
+        "surveydate": "2019-01-24",
+        "dayofweek": "Thu",
+        "period": 1
+      },
+      "observed": {
+        "origin_label": "Soshanguve Block X",
+        "origin_boarding_point": "Taolo Street",
+        "dest_label": "Marabastad Taxi Rank",
+        "dest_boarding_point": "Corner Mogul & Tenth Street",
+        "via_label": null,
+        "transfer_point_label": null,
+        "fare_zar": 25,
+        "alt_fares_zar": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "route_length_km": 34.74,
+        "category": "Medium Distance 31km - 100km",
+        "seats": 15,
+        "association": "Bazaar Pretoria Local And Long Distance Taxi Association",
+        "assoc_id": 403,
+        "origin_municipality": "City of Tshwane",
+        "dest_municipality": "City of Tshwane",
+        "routeleg": 2
+      },
+      "inferred": {
+        "from_rank_id": null,
+        "to_rank_id": null,
+        "direction": null,
+        "note": "rank resolution, direction and mode are NOT in the source; they must be recorded separately with a rule id and confidence"
+      },
+      "quality_flags": [
+        "boarding_point_is_street_corner"
+      ]
+    },
+    {
+      "source": {
+        "layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+        "fid": 76,
+        "route_id": "CR0034",
+        "shapeno": "CR0034C",
+        "trackid": 40075,
+        "matchid": 1506,
+        "surveydate": "2019-01-24",
+        "dayofweek": "Thu",
+        "period": 2
+      },
+      "observed": {
+        "origin_label": "Marabastad Taxi Rank",
+        "origin_boarding_point": "Corner Mogul & Tenth Street",
+        "dest_label": "Soutpan",
+        "dest_boarding_point": "Soutpan Rd",
+        "via_label": null,
+        "transfer_point_label": null,
+        "fare_zar": 25,
+        "alt_fares_zar": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "route_length_km": 43.25,
+        "category": "Medium Distance 31km - 100km",
+        "seats": 15,
+        "association": "Bazaar Pretoria Local And Long Distance Taxi Association",
+        "assoc_id": 403,
+        "origin_municipality": "City of Tshwane",
+        "dest_municipality": "City of Tshwane",
+        "routeleg": 1
+      },
+      "inferred": {
+        "from_rank_id": null,
+        "to_rank_id": null,
+        "direction": null,
+        "note": "rank resolution, direction and mode are NOT in the source; they must be recorded separately with a rule id and confidence"
+      },
+      "quality_flags": []
+    },
+    {
+      "source": {
+        "layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+        "fid": 77,
+        "route_id": "CR0034",
+        "shapeno": "CR0034D",
+        "trackid": 40076,
+        "matchid": 1506,
+        "surveydate": "2019-01-24",
+        "dayofweek": "Thu",
+        "period": 2
+      },
+      "observed": {
+        "origin_label": "Soutpan",
+        "origin_boarding_point": "Soutpan Rd",
+        "dest_label": "Bloed Mall Taci Rank",
+        "dest_boarding_point": "Corner Lillian Ngoyi & Bloed Street",
+        "via_label": null,
+        "transfer_point_label": null,
+        "fare_zar": 25,
+        "alt_fares_zar": [
+          25,
+          25,
+          25,
+          25
+        ],
+        "route_length_km": 38.08,
+        "category": "Medium Distance 31km - 100km",
+        "seats": 15,
+        "association": "Bazaar Pretoria Local And Long Distance Taxi Association",
+        "assoc_id": 403,
+        "origin_municipality": "City of Tshwane",
+        "dest_municipality": "City of Tshwane",
+        "routeleg": 2
+      },
+      "inferred": {
+        "from_rank_id": null,
+        "to_rank_id": null,
+        "direction": null,
+        "note": "rank resolution, direction and mode are NOT in the source; they must be recorded separately with a rule id and confidence"
+      },
+      "quality_flags": [
+        "boarding_point_is_street_corner"
+      ]
+    },
+    {
+      "source": {
+        "layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+        "fid": 631,
+        "route_id": "CR0050",
+        "shapeno": "CR0050B",
+        "trackid": 40639,
+        "matchid": 1798,
+        "surveydate": "2019-01-24",
+        "dayofweek": "Thu",
+        "period": 1
+      },
+      "observed": {
+        "origin_label": "Natalspruit Taxi Rank",
+        "origin_boarding_point": "Corner Kgotso & Hospital Rd",
+        "dest_label": "Bloed Mall Taxi Rank",
+        "dest_boarding_point": "Corner Lillian Ngoyi & Bloed Street",
+        "via_label": null,
+        "transfer_point_label": null,
+        "fare_zar": 40,
+        "alt_fares_zar": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "route_length_km": 67.56,
+        "category": "Medium Distance 31km - 100km",
+        "seats": 15,
+        "association": "Simunye Taxi Association",
+        "assoc_id": 432,
+        "origin_municipality": "City of Johannesburg",
+        "dest_municipality": "City of Tshwane",
+        "routeleg": 2
+      },
+      "inferred": {
+        "from_rank_id": null,
+        "to_rank_id": null,
+        "direction": null,
+        "note": "rank resolution, direction and mode are NOT in the source; they must be recorded separately with a rule id and confidence"
+      },
+      "quality_flags": [
+        "cross_municipality",
+        "boarding_point_is_street_corner"
+      ]
+    },
+    {
+      "source": {
+        "layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+        "fid": 148,
+        "route_id": "CR0055",
+        "shapeno": "CR0055B",
+        "trackid": 40153,
+        "matchid": 1546,
+        "surveydate": "2019-01-31",
+        "dayofweek": "Thu",
+        "period": 1
+      },
+      "observed": {
+        "origin_label": "Waterkloof Heights Taxi Rank",
+        "origin_boarding_point": "Corner Eridanus & Rigel Avenue",
+        "dest_label": "Dr Savage Taxi Rank",
+        "dest_boarding_point": "Corner Dr Savage & Soutpansberg",
+        "via_label": null,
+        "transfer_point_label": null,
+        "fare_zar": 15,
+        "alt_fares_zar": [
+          15,
+          15,
+          15,
+          15
+        ],
+        "route_length_km": 10.22,
+        "category": "Short Distance 0 to 30 km",
+        "seats": 15,
+        "association": "Elardus Park Taxi Association",
+        "assoc_id": 408,
+        "origin_municipality": "City of Tshwane",
+        "dest_municipality": "City of Tshwane",
+        "routeleg": 2
+      },
+      "inferred": {
+        "from_rank_id": null,
+        "to_rank_id": null,
+        "direction": null,
+        "note": "rank resolution, direction and mode are NOT in the source; they must be recorded separately with a rule id and confidence"
+      },
+      "quality_flags": [
+        "boarding_point_is_street_corner"
+      ]
+    },
+    {
+      "source": {
+        "layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+        "fid": 517,
+        "route_id": "CR0066",
+        "shapeno": "CR0066B",
+        "trackid": 40524,
+        "matchid": 1760,
+        "surveydate": "2019-01-31",
+        "dayofweek": "Thu",
+        "period": 1
+      },
+      "observed": {
+        "origin_label": "Marabastad Taxi Rank",
+        "origin_boarding_point": "Corner Mogul & Fourth",
+        "dest_label": "Tembisa Taxi Rank",
+        "dest_boarding_point": "Corner Scheiding & Railway Street",
+        "via_label": null,
+        "transfer_point_label": null,
+        "fare_zar": 12,
+        "alt_fares_zar": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "route_length_km": 3.68,
+        "category": "Short Distance 0 to 30 km",
+        "seats": 15,
+        "association": "Pretoria Station Taxi Association",
+        "assoc_id": 427,
+        "origin_municipality": "City of Tshwane",
+        "dest_municipality": "City of Tshwane",
+        "routeleg": 2
+      },
+      "inferred": {
+        "from_rank_id": null,
+        "to_rank_id": null,
+        "direction": null,
+        "note": "rank resolution, direction and mode are NOT in the source; they must be recorded separately with a rule id and confidence"
+      },
+      "quality_flags": [
+        "boarding_point_is_street_corner"
+      ]
+    },
+    {
+      "source": {
+        "layer": "CSIR Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+        "fid": 496,
+        "route_id": "CR0019",
+        "shapeno": "CR0019A",
+        "trackid": 40503,
+        "matchid": 1751,
+        "surveydate": "2018-12-05",
+        "dayofweek": "Wed",
+        "period": 1
+      },
+      "observed": {
+        "origin_label": "Marabastad Taxi Rank",
+        "origin_boarding_point": "Corner Mogul & Tenth Street",
+        "dest_label": "Randburg Mall Taxi Rank",
+        "dest_boarding_point": "Jan Smuts Ave",
+        "via_label": null,
+        "transfer_point_label": null,
+        "fare_zar": 32,
+        "alt_fares_zar": [
+          32,
+          32,
+          32,
+          32
+        ],
+        "route_length_km": 51.52,
+        "category": "Medium Distance 31km - 100km",
+        "seats": 15,
+        "association": "Pretoria Randburg Soshanguve Taxi Association",
+        "assoc_id": 426,
+        "origin_municipality": "City of Tshwane",
+        "dest_municipality": "City of Johannesburg",
+        "routeleg": 1
+      },
+      "inferred": {
+        "from_rank_id": null,
+        "to_rank_id": null,
+        "direction": null,
+        "note": "rank resolution, direction and mode are NOT in the source; they must be recorded separately with a rule id and confidence"
+      },
+      "quality_flags": [
+        "cross_municipality"
+      ]
+    }
+  ]
+}

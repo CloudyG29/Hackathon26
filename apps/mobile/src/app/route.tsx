@@ -1,14 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
-import MapView, { Marker, Polyline } from 'react-native-maps';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import MapView, { Marker, Polyline } from '../components/MapView';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Link, router } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import type { PlanLeg } from '@hackathon26/shared';
+import type { GeoPoint, PlanLeg } from '@hackathon26/shared';
 import { formatZar } from '../lib/format';
-import { polylineMidpoint, regionForPath } from '../lib/geo';
+import { distanceMetres, polylineMidpoint, regionForPath } from '../lib/geo';
 import { loadPlan } from '../lib/planStore';
-import { reportDemand } from '../lib/api';
-import { hasMapsApiKey, MapFallback } from '../components/JourneyMap';
+import { fetchDemand, reportDemand, type DemandSummaryResponse } from '../lib/api';
+import { useCurrentLocation } from '../hooks/useCurrentLocation';
+import { canRenderMap, MapFallback } from '../components/mapSupport';
 import { LEG_COLORS, PIN_COLORS, cardShadow, chipShadow, colors, radii } from '../lib/theme';
 import { ScreenHeader } from '../components/ScreenHeader';
 
@@ -24,20 +25,52 @@ function cashNeeded(totalFareZar: number): number {
   return Math.ceil(totalFareZar / 20) * 20;
 }
 
+/** "14 min" for short hops, "2 h 55" once an hour is passed. */
+function formatDuration(minutes: number): string {
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return rest === 0 ? `${hours} h` : `${hours} h ${rest}`;
+}
+
+/**
+ * "#RRGGBB" → "rgba(…)". Polyline has no opacity prop, so an unfocused leg
+ * is dimmed by its stroke colour and keeps the colour it has in the leg list.
+ */
+function withOpacity(hex: string, opacity: number): string {
+  const value = hex.startsWith('#') ? hex.slice(1) : hex;
+  if (!/^[0-9a-f]{6}$/i.test(value)) return hex;
+  const r = Number.parseInt(value.slice(0, 2), 16);
+  const g = Number.parseInt(value.slice(2, 4), 16);
+  const b = Number.parseInt(value.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+}
+
+/** "350 m to your stop" while travelling, "1.4 km" further out, arrival in reach. */
+function formatStopDistance(metres: number): string {
+  if (metres < 30) return 'You are at your stop';
+  if (metres < 1000) return `${Math.max(10, Math.round(metres / 10) * 10)} m to your stop`;
+  return `${(metres / 1000).toFixed(1)} km to your stop`;
+}
+
 function LegRow({
   leg,
   index,
   isLast,
   active,
+  highDemand,
   onPress,
 }: {
   leg: PlanLeg;
   index: number;
   isLast: boolean;
   active: boolean;
+  /** GET /demand flagged this corridor as busy. */
+  highDemand: boolean;
   onPress: () => void;
 }) {
   const color = LEG_COLORS[index % LEG_COLORS.length]!;
+  const isWalk = leg.mode === 'walk';
   return (
     <Pressable
       style={({ pressed }) => [
@@ -58,6 +91,16 @@ function LegRow({
           <View style={[styles.stepBadge, { backgroundColor: color + '22' }]}>
             <Text style={[styles.stepBadgeText, { color }]}>Leg {index + 1}</Text>
           </View>
+          {isWalk && (
+            <View style={styles.walkBadge}>
+              <Text style={styles.walkBadgeText}>On foot</Text>
+            </View>
+          )}
+          {highDemand && (
+            <View style={styles.demandBadge}>
+              <Text style={styles.demandBadgeText}>High demand</Text>
+            </View>
+          )}
           {active && (
             <View style={styles.activeBadge}>
               <Text style={styles.activeBadgeText}>● On map</Text>
@@ -75,14 +118,20 @@ function LegRow({
           {leg.fromName} → {leg.toName}
         </Text>
 
+        {typeof leg.minutes === 'number' && (
+          <Text style={styles.legMeta}>{formatDuration(leg.minutes)}</Text>
+        )}
+
         {/* Transfer note */}
         {!isLast && (
-          <Text style={styles.transferNote}>Change taxis at {leg.toName}</Text>
+          <Text style={styles.transferNote}>
+            {isWalk ? 'Continue to' : 'Change taxis at'} {leg.toName}
+          </Text>
         )}
       </View>
 
       {/* Fare */}
-      <Text style={styles.legFare}>{leg.fareZar > 0 ? formatZar(leg.fareZar) : 'Free'}</Text>
+      <Text style={styles.legFare}>{isWalk || leg.fareZar === 0 ? 'Free' : formatZar(leg.fareZar)}</Text>
     </Pressable>
   );
 }
@@ -90,13 +139,73 @@ function LegRow({
 /**
  * Route breakdown screen — redesigned to match the reference UI.
  * Tapping a leg highlights it and frames its segment on the map.
+ *
+ * Live navigation: the foreground location hook feeds the map's own blue dot
+ * (even between ranks), and a long-press drops a "get off here" pin whose
+ * distance to the live position is shown over the map.
  */
 export default function RouteScreen() {
   const saved = loadPlan();
   const [demandState, setDemandState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [demand, setDemand] = useState<DemandSummaryResponse | null>(null);
   const [activeLeg, setActiveLeg] = useState<number | null>(null);
+  /** Commuter-chosen drop-off point, set by long-pressing the map. */
+  const [dropoff, setDropoff] = useState<GeoPoint | null>(null);
   const mapRef = useRef<MapView>(null);
   const insets = useSafeAreaInsets();
+  // No plan means nothing to track: skip the permission prompt on the
+  // "plan expired" screen so visiting it never re-triggers it.
+  const hasPlan = saved !== null && saved.plan.legs.length > 0;
+  const {
+    coords: userLocation,
+    status: locationStatus,
+    permissionGranted,
+  } = useCurrentLocation({
+    watch: true,
+    enabled: hasPlan,
+  });
+
+  // Frame the whole route once the map has mounted. Declared here, above the
+  // "plan expired" early return, because a component must run the same hooks
+  // on every render — the map-fitted screen and the empty screen would
+  // otherwise disagree about hook order.
+  const routePoints = (saved?.plan.legs ?? []).flatMap((leg) =>
+    leg.path.map((p) => ({ latitude: p.lat, longitude: p.lng })),
+  );
+  useEffect(() => {
+    if (routePoints.length < 2) return;
+    // MapView needs a beat after layout before fitToCoordinates sticks.
+    const timer = setTimeout(() => {
+      mapRef.current?.fitToCoordinates(routePoints, {
+        edgePadding: { top: 60, bottom: 60, left: 40, right: 40 },
+      });
+    }, 100);
+    return () => clearTimeout(timer);
+    // Mount only: the saved plan does not change while this screen is open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Demand badges. Loaded here, above the "plan expired" early return, both so
+  // the hook order is stable and so the badges are ready by first paint.
+  useEffect(() => {
+    let cancelled = false;
+    void fetchDemand().then((summary) => {
+      if (!cancelled) setDemand(summary);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const hotCorridors = useMemo(
+    () =>
+      new Set(
+        (demand?.corridors ?? [])
+          .filter((corridor) => corridor.highDemand)
+          .map((corridor) => `${corridor.fromRankId}->${corridor.toRankId}`),
+      ),
+    [demand],
+  );
 
   const goBack = () => {
     if (router.canGoBack()) router.back();
@@ -125,6 +234,16 @@ export default function RouteScreen() {
 
   const { plan, fromLabel, toLabel, source } = saved;
   const cash = cashNeeded(plan.totalFareZar);
+  // Walk legs are not taxis, and a walk-only trip needs no cash or marshal.
+  const taxiCount = plan.legs.filter((leg) => leg.mode !== 'walk').length;
+  const isWalkOnly = taxiCount === 0;
+  const totalMinutes = plan.legs.every((leg) => typeof leg.minutes === 'number')
+    ? plan.legs.reduce((sum, leg) => sum + (leg.minutes ?? 0), 0)
+    : null;
+  // Straight line from the live blue dot to the chosen stop: enough to know
+  // when to stand up, and null until both a fix and a pin exist.
+  const stopDistanceMetres =
+    dropoff && userLocation ? distanceMetres(userLocation, dropoff) : null;
 
   const onReportDemand = async () => {
     setDemandState('sending');
@@ -134,27 +253,23 @@ export default function RouteScreen() {
     setDemandState(ok ? 'sent' : 'failed');
   };
 
-  const points = plan.legs.flatMap((leg) =>
-    leg.path.map((p) => ({ latitude: p.lat, longitude: p.lng })),
-  );
-
   const focusLeg = (index: number) => {
     const leg = plan.legs[index];
     if (!leg) return;
     setActiveLeg(index);
+    const coordinates = leg.path.map((p) => ({ latitude: p.lat, longitude: p.lng }));
+    if (coordinates.length >= 2) {
+      // Frame the whole drawn leg, bends included — the rank pins alone would
+      // zoom past a curved road path.
+      mapRef.current?.fitToCoordinates(coordinates, {
+        edgePadding: { top: 60, bottom: 60, left: 40, right: 40 },
+        animated: true,
+      });
+      return;
+    }
     const region = regionForPath(leg.path);
     if (region) mapRef.current?.animateToRegion(region, 350);
   };
-
-  useEffect(() => {
-    if (points.length >= 2) {
-      setTimeout(
-        () => mapRef.current?.fitToCoordinates(points, { edgePadding: { top: 60, bottom: 60, left: 40, right: 40 } }),
-        100,
-      );
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
@@ -171,7 +286,7 @@ export default function RouteScreen() {
         {/* Data source badge */}
         {source !== 'api' && (
           <View style={styles.sampleBadge}>
-            <Text style={styles.sampleBadgeText}>⚠️ Sample data — routing API offline</Text>
+            <Text style={styles.sampleBadgeText}>⚠️ Sample data — not a live route</Text>
           </View>
         )}
 
@@ -183,8 +298,15 @@ export default function RouteScreen() {
           </View>
           <View style={styles.statDivider} />
           <View style={styles.statItem}>
-            <Text style={styles.statValue}>{plan.legCount}</Text>
-            <Text style={styles.statLabel}>Taxi{plan.legCount === 1 ? '' : 's'}</Text>
+            <Text style={styles.statValue}>
+              {totalMinutes === null ? `${plan.legs.length}` : formatDuration(totalMinutes)}
+            </Text>
+            <Text style={styles.statLabel}>{totalMinutes === null ? 'Legs' : 'Duration'}</Text>
+          </View>
+          <View style={styles.statDivider} />
+          <View style={styles.statItem}>
+            <Text style={styles.statValue}>{taxiCount}</Text>
+            <Text style={styles.statLabel}>Taxi{taxiCount === 1 ? '' : 's'}</Text>
           </View>
           <View style={styles.statDivider} />
           <View style={styles.statItem}>
@@ -195,19 +317,36 @@ export default function RouteScreen() {
 
         {/* Map */}
         <View style={styles.mapWrap}>
-          {hasMapsApiKey ? (
-            <MapView ref={mapRef} style={styles.map} initialRegion={INITIAL_REGION}>
+          {canRenderMap ? (
+            <MapView
+              ref={mapRef}
+              style={styles.map}
+              initialRegion={INITIAL_REGION}
+              // The native blue dot and its recentre button only need the
+              // permission, not our own first fix: they keep working while a
+              // fix is slow, and stay off when permission is denied.
+              showsUserLocation={permissionGranted}
+              showsMyLocationButton={permissionGranted}
+              onLongPress={(event) => setDropoff(event.nativeEvent.coordinate)}
+            >
+              {/* MapView only draws Marker/Polyline children; keys sit on
+                  Fragments because a <View> wrapper hides the whole group. */}
               {plan.legs.map((leg, index) => {
                 const coordinates = leg.path.map((p) => ({ latitude: p.lat, longitude: p.lng }));
                 const color = LEG_COLORS[index % LEG_COLORS.length]!;
                 const midpoint = polylineMidpoint(leg.path);
+                const focused = activeLeg === index;
+                // A focused leg is drawn thick and solid on top; the rest stay
+                // visible but recede so the current taxi is unmistakable.
+                const dimmed = activeLeg !== null && !focused;
                 return (
-                  <View key={`leg-${index}`}>
+                  <Fragment key={`leg-${index}`}>
                     <Polyline
                       coordinates={coordinates}
-                      strokeColor={color}
-                      strokeWidth={activeLeg === index ? 7 : 4}
+                      strokeColor={dimmed ? withOpacity(color, 0.35) : color}
+                      strokeWidth={focused ? 7 : 4}
                       lineCap="round"
+                      zIndex={focused ? 2 : 1}
                     />
                     {midpoint ? (
                       <Marker
@@ -219,7 +358,7 @@ export default function RouteScreen() {
                         </View>
                       </Marker>
                     ) : null}
-                  </View>
+                  </Fragment>
                 );
               })}
               {plan.legs.map((leg, index) => {
@@ -227,7 +366,7 @@ export default function RouteScreen() {
                 const end = leg.path[leg.path.length - 1];
                 const lastLeg = index === plan.legs.length - 1;
                 return (
-                  <View key={`stops-${index}`}>
+                  <Fragment key={`stops-${index}`}>
                     {start ? (
                       <Marker
                         coordinate={{ latitude: start.lat, longitude: start.lng }}
@@ -242,13 +381,55 @@ export default function RouteScreen() {
                         pinColor={PIN_COLORS.end}
                       />
                     ) : null}
-                  </View>
+                  </Fragment>
                 );
               })}
+              {dropoff ? (
+                <Marker
+                  coordinate={dropoff}
+                  title="Get off here"
+                  description="Your chosen drop-off point"
+                  pinColor={PIN_COLORS.dropoff}
+                />
+              ) : null}
             </MapView>
           ) : (
             <MapFallback />
           )}
+
+          {/* Live-position overlay: distance to the chosen stop, or how to set one */}
+          {canRenderMap ? (
+            <View style={styles.mapOverlay} pointerEvents="box-none">
+              {dropoff ? (
+                <View style={styles.stopChip}>
+                  <Text style={styles.stopChipText}>
+                    {stopDistanceMetres === null
+                      ? 'Stop set'
+                      : formatStopDistance(stopDistanceMetres)}
+                  </Text>
+                  <Pressable
+                    onPress={() => setDropoff(null)}
+                    hitSlop={8}
+                    style={styles.stopChipClear}
+                    accessibilityRole="button"
+                    accessibilityLabel="Clear the drop-off pin"
+                  >
+                    <Text style={styles.stopChipClearText}>✕</Text>
+                  </Pressable>
+                </View>
+              ) : (
+                <View style={styles.mapNotice}>
+                  <Text style={styles.mapNoticeText}>
+                    {locationStatus === 'unavailable'
+                      ? '📍 Location off — live position hidden'
+                      : userLocation
+                        ? 'Long-press the map to set your stop'
+                        : 'Finding your position…'}
+                  </Text>
+                </View>
+              )}
+            </View>
+          ) : null}
 
           {/* Map legend */}
           <View style={styles.mapLegend}>
@@ -264,6 +445,12 @@ export default function RouteScreen() {
               <View style={[styles.mapLegendDot, { backgroundColor: PIN_COLORS.end }]} />
               <Text style={styles.mapLegendText}>End</Text>
             </View>
+            {dropoff ? (
+              <View style={styles.mapLegendItem}>
+                <View style={[styles.mapLegendDot, { backgroundColor: PIN_COLORS.dropoff }]} />
+                <Text style={styles.mapLegendText}>Your stop</Text>
+              </View>
+            ) : null}
           </View>
         </View>
 
@@ -280,44 +467,49 @@ export default function RouteScreen() {
               index={index}
               isLast={index === plan.legs.length - 1}
               active={activeLeg === index}
+              highDemand={hotCorridors.has(`${leg.fromRankId}->${leg.toRankId}`)}
               onPress={() => focusLeg(index)}
             />
           ))}
         </View>
 
         {/* Cash tip card */}
-        <View style={styles.cashCard}>
-          <View style={styles.cashIconWrap}>
-            <Text style={styles.cashIcon}>💵</Text>
+        {!isWalkOnly && (
+          <View style={styles.cashCard}>
+            <View style={styles.cashIconWrap}>
+              <Text style={styles.cashIcon}>💵</Text>
+            </View>
+            <View style={styles.cashText}>
+              <Text style={styles.cashAmount}>Carry {formatZar(cash)} in cash</Text>
+              <Text style={styles.cashNote}>
+                Operators rarely give change — carry small notes and coins.
+              </Text>
+            </View>
           </View>
-          <View style={styles.cashText}>
-            <Text style={styles.cashAmount}>Carry {formatZar(cash)} in cash</Text>
-            <Text style={styles.cashNote}>
-              Operators rarely give change — carry small notes and coins.
-            </Text>
-          </View>
-        </View>
+        )}
 
         {/* Demand button */}
-        <Pressable
-          style={({ pressed }) => [
-            styles.demandButton,
-            demandState === 'sent' && styles.demandButtonSent,
-            pressed && demandState !== 'sent' && styles.demandButtonPressed,
-          ]}
-          onPress={onReportDemand}
-          disabled={demandState === 'sending' || demandState === 'sent'}
-        >
-          <Text style={[styles.demandText, demandState === 'sent' && styles.demandTextSent]}>
-            {demandState === 'sending'
-              ? 'Reporting demand…'
-              : demandState === 'sent'
-                ? '✅ Demand reported — marshals notified'
-                : demandState === 'failed'
-                  ? 'Could not report — tap to retry'
-                  : '📢 Report high demand on this route'}
-          </Text>
-        </Pressable>
+        {!isWalkOnly && (
+          <Pressable
+            style={({ pressed }) => [
+              styles.demandButton,
+              demandState === 'sent' && styles.demandButtonSent,
+              pressed && demandState !== 'sent' && styles.demandButtonPressed,
+            ]}
+            onPress={onReportDemand}
+            disabled={demandState === 'sending' || demandState === 'sent'}
+          >
+            <Text style={[styles.demandText, demandState === 'sent' && styles.demandTextSent]}>
+              {demandState === 'sending'
+                ? 'Reporting demand…'
+                : demandState === 'sent'
+                  ? '✅ Demand reported — marshals notified'
+                  : demandState === 'failed'
+                    ? 'Could not report — tap to retry'
+                    : '📢 Report high demand on this route'}
+            </Text>
+          </Pressable>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
@@ -348,7 +540,9 @@ const styles = StyleSheet.create({
     ...cardShadow,
   },
   statItem: { flex: 1, alignItems: 'center', gap: 3 },
-  statValue: { fontSize: 20, fontWeight: '800', color: colors.accent },
+  // Four stats share the strip now (fare, duration, taxis, cash); 17 px keeps
+  // "R52" and "2 h 55" on one line on a 360 px phone.
+  statValue: { fontSize: 17, fontWeight: '800', color: colors.accent },
   statLabel: { fontSize: 11, color: colors.textSecondary, fontWeight: '500' },
   statDivider: { width: 1, backgroundColor: colors.border, marginVertical: 4 },
 
@@ -369,8 +563,10 @@ const styles = StyleSheet.create({
   fareBubbleText: { color: '#fff', fontSize: 12, fontWeight: '700' },
   mapLegend: {
     position: 'absolute',
+    // Bottom-left: Android's my-location button owns the bottom-right corner
+    // and the legend would sit on top of it.
     bottom: 10,
-    right: 10,
+    left: 10,
     backgroundColor: 'rgba(255,255,255,0.92)',
     borderRadius: radii.lg,
     padding: 8,
@@ -380,6 +576,42 @@ const styles = StyleSheet.create({
   mapLegendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   mapLegendDot: { width: 8, height: 8, borderRadius: 4 },
   mapLegendText: { fontSize: 11, fontWeight: '500', color: colors.text },
+  mapOverlay: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    right: 10,
+    alignItems: 'flex-start',
+  },
+  mapNotice: {
+    backgroundColor: 'rgba(255,255,255,0.92)',
+    borderRadius: radii.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    ...chipShadow,
+  },
+  mapNoticeText: { fontSize: 11, fontWeight: '500', color: colors.textSecondary },
+  stopChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(255,255,255,0.96)',
+    borderRadius: radii.pill,
+    paddingLeft: 12,
+    paddingRight: 6,
+    paddingVertical: 5,
+    ...chipShadow,
+  },
+  stopChipText: { fontSize: 12, fontWeight: '700', color: colors.text },
+  stopChipClear: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    backgroundColor: colors.fill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stopChipClearText: { fontSize: 12, fontWeight: '700', color: colors.textSecondary },
 
   /* Section --------------------------------------------------------------- */
   section: { gap: 8 },
@@ -425,7 +657,22 @@ const styles = StyleSheet.create({
     backgroundColor: '#FEF3C7',
   },
   transferBadgeText: { fontSize: 11, fontWeight: '600', color: '#92400E' },
+  walkBadge: {
+    borderRadius: radii.pill,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    backgroundColor: colors.greenSoft,
+  },
+  walkBadgeText: { fontSize: 11, fontWeight: '600', color: colors.greenDark },
+  demandBadge: {
+    borderRadius: radii.pill,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    backgroundColor: colors.demandBg,
+  },
+  demandBadgeText: { fontSize: 11, fontWeight: '600', color: colors.demandText },
   legEnds: { fontSize: 14, fontWeight: '600', color: colors.text },
+  legMeta: { fontSize: 12, color: colors.textSecondary },
   transferNote: { fontSize: 12, color: colors.amberText, fontStyle: 'italic' },
   legFare: {
     fontSize: 16,

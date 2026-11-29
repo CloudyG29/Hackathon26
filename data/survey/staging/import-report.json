@@ -1,0 +1,822 @@
+{
+  "generatedAt": "2026-11-11T22:24:10.089Z",
+  "phase": "Phase 1 - observation layer",
+  "importRunId": "staging-20261111T222410Z",
+  "source": {
+    "sourceId": "csir-tshwane-taxi-routes",
+    "archiveDir": "data/survey/raw/csir-tshwane-taxi-routes",
+    "archiveSha256": "85f0eb5989ba3d45fe86d890c70a7b59da491c329fcf8ecfd000cdb718d44666",
+    "manifest": "data/survey/csir-survey-manifest.json",
+    "retrievedAt": "2026-11-11T22:19:50.396Z",
+    "layerUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+    "surveyWindow": {
+      "from": "2018-12-05",
+      "to": "2019-03-05"
+    },
+    "surveyDays": 10,
+    "caveats": [
+      "The service is query-only (capabilities: Query) and publishes no description, summary, licence or access notes; absence of a licence is recorded as null, not assumed. The ArcGIS portal item behind it is not anonymously readable, so the service itemInfo resource is archived as the authoritative metadata record.",
+      "SURVEYDATE is the only date field and arrives as epoch milliseconds at midnight UTC. It is the survey date, not a validity or revision date.",
+      "NOOFVEHS is 0 in every row, so fleet size is not observed by this survey even though the column exists.",
+      "VIANAME (604 of 661) and TRNSFERPNT (587 of 661) hold a single space instead of null. Blanks are archived and stored verbatim and flagged as blank; they are never coerced to null, because \"not recorded\" and \"recorded as empty\" are different claims.",
+      "CATEGORY carries the source typo \"Long Distactance >=101km\" and DESTMUNI carries \"Cityr of Tshwane\". Both are archived unedited.",
+      "Both observation payloads carry all 50 attributes, so they are redundant on attributes and differ only in geometry: the native 102100 extract and the WGS84 export are the same trace in two coordinate systems.",
+      "The GeoJSON document carries no crs member (RFC 7946 default). EPSG:4326 is asserted from the explicit outSR=4326 request parameter, not from the payload itself.",
+      "geometryPrecision=6 was requested for the WGS84 export but the server returned full precision (up to 14 decimal places), so the re-projection is not rounded. Phase 1 confirms this by inverse-projecting the native paths: worst endpoint deviation is below a millimetre.",
+      "ROUTELEG is a survey grouping code (1 or 2). It is not a direction flag: 19 records marked routeleg 2 do not leave the leg-1 destination, and one route_id can hold two unrelated pairs.",
+      "No field states whether a surveyed service still runs. Operational status is unknown for every row and must never be inferred from presence in this extract.",
+      "Re-fetching later may return different bytes. Never edit an archived file: a new extract gets its own archive and its own survey_source row."
+    ]
+  },
+  "staging": {
+    "engine": "node:sqlite (v25.2.1)",
+    "database": "data/survey/staging/survey-staging.sqlite",
+    "schema": "data/survey/staging/schema.sqlite.sql",
+    "tables": {
+      "survey_source": 1,
+      "survey_run": 661
+    },
+    "columns": {
+      "survey_source": 26,
+      "survey_run": 65
+    },
+    "postgresMigration": "supabase/staging/0001_survey_source_and_run.sql",
+    "postgresMigrationApplied": false,
+    "rebuilt": true,
+    "note": "Offline staging only. The Postgres migration is a proposal and has not been applied anywhere."
+  },
+  "counts": {
+    "archiveFeatures": 661,
+    "attributeFields": 50,
+    "stagedRuns": 661,
+    "routeIds": 169,
+    "associations": 30,
+    "routeLegBuckets": 315,
+    "tracksPerBucket": {
+      "1": 103,
+      "2": 82,
+      "3": 126,
+      "4": 4
+    },
+    "bySurveyDate": [
+      {
+        "date": "2018-12-05",
+        "n": 31
+      },
+      {
+        "date": "2018-12-07",
+        "n": 49
+      },
+      {
+        "date": "2019-01-24",
+        "n": 71
+      },
+      {
+        "date": "2019-01-31",
+        "n": 100
+      },
+      {
+        "date": "2019-02-06",
+        "n": 96
+      },
+      {
+        "date": "2019-02-07",
+        "n": 65
+      },
+      {
+        "date": "2019-02-12",
+        "n": 32
+      },
+      {
+        "date": "2019-02-14",
+        "n": 59
+      },
+      {
+        "date": "2019-02-26",
+        "n": 102
+      },
+      {
+        "date": "2019-03-05",
+        "n": 56
+      }
+    ],
+    "byRouteleg": [
+      {
+        "routeleg": 1,
+        "n": 334
+      },
+      {
+        "routeleg": 2,
+        "n": 327
+      }
+    ],
+    "byPeriod": [
+      {
+        "period": 1,
+        "n": 231
+      },
+      {
+        "period": 2,
+        "n": 230
+      },
+      {
+        "period": 3,
+        "n": 200
+      }
+    ],
+    "byCategory": [
+      {
+        "category": "Short Distance 0 to 30 km",
+        "n": 390
+      },
+      {
+        "category": "Medium Distance 31km - 100km",
+        "n": 229
+      },
+      {
+        "category": "Long Distactance >=101km",
+        "n": 42
+      }
+    ],
+    "byOriginMunicipality": [
+      {
+        "muni": "City of Tshwane",
+        "n": 572
+      },
+      {
+        "muni": "City of Ekurhuleni",
+        "n": 20
+      },
+      {
+        "muni": "North West",
+        "n": 19
+      },
+      {
+        "muni": "Limpopo",
+        "n": 18
+      },
+      {
+        "muni": "City of Johannesburg",
+        "n": 17
+      },
+      {
+        "muni": "Mpumalanga",
+        "n": 15
+      }
+    ],
+    "rowsWithTransferPoint": 74,
+    "rowsWithVia": 57
+  },
+  "qualityFlags": {
+    "vehicle_count_unobserved": 661,
+    "blank_via": 604,
+    "blank_transfer_point": 587,
+    "geometry_undercounts_distance": 113,
+    "geometry_multipart": 57,
+    "category_typo": 42,
+    "alternate_fare_disagrees": 41,
+    "blank_spatial_overlay": 7,
+    "municipality_typo": 2,
+    "zero_fare": 1
+  },
+  "fieldCoverage": [
+    {
+      "field": "fid",
+      "column": "source_fid",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 661
+    },
+    {
+      "field": "regionname",
+      "column": "regionname",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 1
+    },
+    {
+      "field": "region_id",
+      "column": "region_id",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 1
+    },
+    {
+      "field": "assoc_id",
+      "column": "assoc_id",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 30
+    },
+    {
+      "field": "assocname",
+      "column": "assocname",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 30
+    },
+    {
+      "field": "route_id",
+      "column": "route_id",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 169
+    },
+    {
+      "field": "shapeno",
+      "column": "shapeno",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 661
+    },
+    {
+      "field": "surveydate",
+      "column": "surveydate",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 10
+    },
+    {
+      "field": "dayofweek",
+      "column": "dayofweek",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 4
+    },
+    {
+      "field": "originname",
+      "column": "originname",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 153
+    },
+    {
+      "field": "originpnt",
+      "column": "originpnt",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 176
+    },
+    {
+      "field": "origintype",
+      "column": "origintype",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 11
+    },
+    {
+      "field": "destname",
+      "column": "destname",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 161
+    },
+    {
+      "field": "destpnt",
+      "column": "destpnt",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 182
+    },
+    {
+      "field": "desttype",
+      "column": "desttype",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 11
+    },
+    {
+      "field": "vianame",
+      "column": "vianame",
+      "sourceNonNull": 661,
+      "sourceBlank": 604,
+      "stagedNonNull": 661,
+      "distinct": 25
+    },
+    {
+      "field": "trnsferpnt",
+      "column": "trnsferpnt",
+      "sourceNonNull": 661,
+      "sourceBlank": 587,
+      "stagedNonNull": 661,
+      "distinct": 41
+    },
+    {
+      "field": "originmuni",
+      "column": "originmuni",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 6
+    },
+    {
+      "field": "destmuni",
+      "column": "destmuni",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 7
+    },
+    {
+      "field": "assocroute",
+      "column": "assocroute",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 42
+    },
+    {
+      "field": "noassoc",
+      "column": "noassoc",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 4
+    },
+    {
+      "field": "noofvehs",
+      "column": "noofvehs",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 1
+    },
+    {
+      "field": "noofseats",
+      "column": "noofseats",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 5
+    },
+    {
+      "field": "period",
+      "column": "period",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 3
+    },
+    {
+      "field": "routeleg",
+      "column": "routeleg",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 2
+    },
+    {
+      "field": "fare",
+      "column": "fare",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 43
+    },
+    {
+      "field": "alt_fare1",
+      "column": "alt_fare1",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 45
+    },
+    {
+      "field": "alt_fare2",
+      "column": "alt_fare2",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 45
+    },
+    {
+      "field": "alt_fare3",
+      "column": "alt_fare3",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 44
+    },
+    {
+      "field": "alt_fare4",
+      "column": "alt_fare4",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 44
+    },
+    {
+      "field": "routelengt",
+      "column": "routelengt",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 601
+    },
+    {
+      "field": "category",
+      "column": "category",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 3
+    },
+    {
+      "field": "shapefile",
+      "column": "shapefile",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 661
+    },
+    {
+      "field": "shpname",
+      "column": "shpname",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 661
+    },
+    {
+      "field": "matchid",
+      "column": "matchid",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 165
+    },
+    {
+      "field": "trackid",
+      "column": "trackid",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 661
+    },
+    {
+      "field": "spo_featur",
+      "column": "spo_featur",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 150
+    },
+    {
+      "field": "spo_sp_nm",
+      "column": "spo_sp_nm",
+      "sourceNonNull": 661,
+      "sourceBlank": 7,
+      "stagedNonNull": 661,
+      "distinct": 149
+    },
+    {
+      "field": "spo_mp_nm",
+      "column": "spo_mp_nm",
+      "sourceNonNull": 661,
+      "sourceBlank": 7,
+      "stagedNonNull": 661,
+      "distinct": 71
+    },
+    {
+      "field": "spo_mn_nm",
+      "column": "spo_mn_nm",
+      "sourceNonNull": 661,
+      "sourceBlank": 7,
+      "stagedNonNull": 661,
+      "distinct": 21
+    },
+    {
+      "field": "spo_dc_nm",
+      "column": "spo_dc_nm",
+      "sourceNonNull": 661,
+      "sourceBlank": 7,
+      "stagedNonNull": 661,
+      "distinct": 13
+    },
+    {
+      "field": "spo_label",
+      "column": "spo_label",
+      "sourceNonNull": 661,
+      "sourceBlank": 7,
+      "stagedNonNull": 661,
+      "distinct": 149
+    },
+    {
+      "field": "spd_featur",
+      "column": "spd_featur",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 145
+    },
+    {
+      "field": "spd_sp_nm",
+      "column": "spd_sp_nm",
+      "sourceNonNull": 661,
+      "sourceBlank": 8,
+      "stagedNonNull": 661,
+      "distinct": 145
+    },
+    {
+      "field": "spd_mp_nm",
+      "column": "spd_mp_nm",
+      "sourceNonNull": 661,
+      "sourceBlank": 8,
+      "stagedNonNull": 661,
+      "distinct": 72
+    },
+    {
+      "field": "spd_mn_nm",
+      "column": "spd_mn_nm",
+      "sourceNonNull": 661,
+      "sourceBlank": 8,
+      "stagedNonNull": 661,
+      "distinct": 23
+    },
+    {
+      "field": "spd_dc_nm",
+      "column": "spd_dc_nm",
+      "sourceNonNull": 661,
+      "sourceBlank": 8,
+      "stagedNonNull": 661,
+      "distinct": 14
+    },
+    {
+      "field": "spd_label",
+      "column": "spd_label",
+      "sourceNonNull": 661,
+      "sourceBlank": 8,
+      "stagedNonNull": 661,
+      "distinct": 145
+    },
+    {
+      "field": "shape_leng",
+      "column": "shape_leng",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 618
+    },
+    {
+      "field": "SHAPE__Length",
+      "column": "shape__length",
+      "sourceNonNull": 661,
+      "sourceBlank": 0,
+      "stagedNonNull": 661,
+      "distinct": 619
+    }
+  ],
+  "dataQuality": {
+    "duplicateServiceBuckets": {
+      "groups": 203,
+      "rows": 525,
+      "interpretation": "Same route_id + routeleg + endpoints + fare + date, different trackid. Repeated runs of one service, not yet merged."
+    },
+    "duplicateAttributeSignatures": {
+      "groups": 0,
+      "rows": 0,
+      "interpretation": "Every attribute identical apart from fid/trackid/shapeno/shapefile/shpname. Kept as separate observations; deduplication is a later decision."
+    },
+    "sameServiceIgnoringSurveyDate": {
+      "groups": 22,
+      "rows": 45,
+      "interpretation": "Same route_id + routeleg + endpoints + fare + surveyed length + association, whatever the survey day. This is the duplicate measure quoted in the Phase 0 findings."
+    },
+    "routeIdsCoveringSeveralCorridors": {
+      "count": 14,
+      "rows": [
+        {
+          "route_id": "CR0034",
+          "pairs": 4
+        },
+        {
+          "route_id": "CR0043",
+          "pairs": 3
+        },
+        {
+          "route_id": "CR0055",
+          "pairs": 3
+        },
+        {
+          "route_id": "CR0067",
+          "pairs": 3
+        },
+        {
+          "route_id": "CR0071",
+          "pairs": 3
+        },
+        {
+          "route_id": "CR0040",
+          "pairs": 2
+        },
+        {
+          "route_id": "CR0044",
+          "pairs": 2
+        },
+        {
+          "route_id": "CR0054",
+          "pairs": 2
+        },
+        {
+          "route_id": "CR0057",
+          "pairs": 2
+        },
+        {
+          "route_id": "CR0066",
+          "pairs": 2
+        },
+        {
+          "route_id": "CR0088",
+          "pairs": 2
+        },
+        {
+          "route_id": "CR0096",
+          "pairs": 2
+        },
+        {
+          "route_id": "CR0148",
+          "pairs": 2
+        },
+        {
+          "route_id": "CR0156",
+          "pairs": 2
+        }
+      ],
+      "interpretation": "One route_id covering more than one unordered corridor. Normal out/return routes count as one corridor, so these are the ids that lump distinct services together."
+    },
+    "routeIdLengths": [
+      {
+        "length": 5,
+        "ids": 3
+      },
+      {
+        "length": 6,
+        "ids": 166
+      }
+    ],
+    "shapenoPrefixMismatches": 0,
+    "interpretationOfShapenoMismatches": "All six are CR207/CR208/CR209, which carry 5-character route ids while every other route id has 6. The survey codes are internally inconsistent; nothing is renamed here.",
+    "fares": {
+      "distinct": 43,
+      "min": 0,
+      "max": 270,
+      "zeroFareRows": 1,
+      "nullFareRows": 0,
+      "rowsWhereAnAlternateFareDiffers": 41
+    },
+    "geometry": {
+      "recordsWithGeometry": 661,
+      "multipartRecords": 57,
+      "totalPoints": 129563,
+      "traceVsSurveyedDistanceRatio": {
+        "min": 0.0791390927152318,
+        "max": 1.0959010312075983,
+        "underHalf": 113
+      },
+      "wgs84VsNativeMaxDeviationM": 0
+    },
+    "blanks": {
+      "vianame": 604,
+      "trnsferpnt": 587,
+      "note": "Blank strings are preserved verbatim, not converted to null."
+    }
+  },
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Archive checksums match CHECKSUMS.sha256",
+      "status": "pass",
+      "detail": "6 archived files verified; archive digest 85f0eb5989ba3d45fe86d890c70a7b59da491c329fcf8ecfd000cdb718d44666"
+    },
+    {
+      "id": "G2",
+      "name": "Count query, native payload, GeoJSON payload and manifest agree",
+      "status": "pass",
+      "detail": "count=661 native=661 geojson=661 manifest=661"
+    },
+    {
+      "id": "G3",
+      "name": "Every observation has a WGS84 geometry companion",
+      "status": "pass",
+      "detail": "661 fids matched between the native extract and the GeoJSON export"
+    },
+    {
+      "id": "G4",
+      "name": "Attributes identical in both payloads (50 fields x 661 records)",
+      "status": "pass",
+      "detail": "33050 attribute values compared, 0 differences",
+      "samples": []
+    },
+    {
+      "id": "G5",
+      "name": "Every source attribute has a staging column",
+      "status": "pass",
+      "detail": "50/50 source fields mapped; survey_run has 65 columns, survey_source has 26"
+    },
+    {
+      "id": "G6",
+      "name": "SQLite mirror and Postgres migration declare the same survey_run columns",
+      "status": "pass",
+      "detail": "65 columns identical in both dialects (geom <-> geom_geojson aside)"
+    },
+    {
+      "id": "G7",
+      "name": "Row counts match the archive",
+      "status": "pass",
+      "detail": "survey_source=1 survey_run=661 archive=661"
+    },
+    {
+      "id": "G8",
+      "name": "Foreign key: every run belongs to an archived source",
+      "status": "pass",
+      "detail": "0 orphan(s)"
+    },
+    {
+      "id": "G9",
+      "name": "Observation identity is unique (fid, trackid, shapeno)",
+      "status": "pass",
+      "detail": "0 duplicate trackid(s), 0 duplicate shapeno(s)",
+      "samples": []
+    },
+    {
+      "id": "G10",
+      "name": "Round-trip: staged values equal the archived source values",
+      "status": "pass",
+      "detail": "661 rows x 52 values compared, 0 differences",
+      "samples": []
+    },
+    {
+      "id": "G11",
+      "name": "Every run carries geometry",
+      "status": "pass",
+      "detail": "0 row(s) without geometry"
+    },
+    {
+      "id": "G12",
+      "name": "assoc_id maps to exactly one assocname",
+      "status": "pass",
+      "detail": "0 conflicting association id(s)",
+      "samples": []
+    },
+    {
+      "id": "G13",
+      "name": "Each surveyed route_id belongs to one association",
+      "status": "pass",
+      "detail": "0 route_id(s) spread across associations",
+      "samples": []
+    },
+    {
+      "id": "G14",
+      "name": "SHAPENO begins with ROUTE_ID",
+      "status": "pass",
+      "detail": "0 of 661 record(s) disagree; route_id lengths 5 chars x 3 ids, 6 chars x 166 ids"
+    },
+    {
+      "id": "G15",
+      "name": "Trace length vs surveyed distance is consistent enough to use",
+      "status": "warn",
+      "detail": "113 of 661 traces cover less than half the surveyed distance; ratio 0.08..1.10"
+    },
+    {
+      "id": "G16",
+      "name": "GeoJSON geometry is the re-projection of the native paths",
+      "status": "pass",
+      "detail": "661 records checked; worst endpoint deviation 0.000 m (full-precision re-projection, so ~0 is expected)"
+    },
+    {
+      "id": "G17",
+      "name": "Per-field non-null counts survive the import",
+      "status": "pass",
+      "detail": "50/50 fields identical",
+      "samples": []
+    }
+  ],
+  "summary": {
+    "gates": 17,
+    "passed": 16,
+    "warned": 1,
+    "failed": 0,
+    "verdict": "pass"
+  },
+  "issues": [
+    "GATE G15 warning: Trace length vs surveyed distance is consistent enough to use - 113 of 661 traces cover less than half the surveyed distance; ratio 0.08..1.10",
+    "routeleg is a survey grouping code, not a direction flag; direction is deliberately not modelled here.",
+    "No place resolution, rank assignment, edge generation or operational status is present in the staging layer.",
+    "The staging database is offline and regenerable; it is not a production table and nothing was applied to Supabase."
+  ]
+}

@@ -1,5 +1,10 @@
 # Seed data provenance
 
+The **deployed** dataset is not in this directory: the live demo runs on the
+five-rank Johannesburg corridor in [`data/demo/joburg-corridor.json`](../demo/joburg-corridor.json),
+seeded with `npm run seed:db`. The CSIR corpus below is kept for the next data
+pass and is not clean enough to serve yet (see "Known limitations").
+
 Everything in this directory is **generated** by
 [services/api/src/scripts/import-csir.ts](../../services/api/src/scripts/import-csir.ts).
 Do not edit these files by hand — rerun the importer instead:

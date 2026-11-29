@@ -1,3 +1,7 @@
+-- SUPERSEDED by 0004_flat_schema_upserts.sql, except for `routes.path`, which
+-- is still the live column and is assumed by 0004. Kept so the migration
+-- history stays continuous.
+--
 -- Surveyed road geometry for route edges, so the journey map can draw real
 -- streets instead of straight lines between rank pins.
 --

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import MapView, { Marker, Polyline, PROVIDER_GOOGLE, type Region } from 'react-native-maps';
+import { Platform, StyleSheet } from 'react-native';
+import MapView, { Marker, Polyline, PROVIDER_GOOGLE, type Region } from './MapView';
 import type { Leg, Rank } from '@hackathon26/shared';
 import { MODE_COLORS } from '../lib/format';
 import { PIN_COLORS, colors } from '../lib/theme';
+import { canRenderMap, MapFallback } from './mapSupport';
 
 /** Corridor-level overview: Johannesburg CBD through Mbombela to White River. */
 const CORRIDOR_REGION: Region = {
@@ -13,32 +14,8 @@ const CORRIDOR_REGION: Region = {
   longitudeDelta: 3.6,
 };
 
-/**
- * Google Maps on Android needs an API key injected into the manifest by the
- * react-native-maps config plugin at build time. Without it the native
- * MapView throws on mount and kills the whole app (not just a blank map), so
- * we render a placeholder instead. Note that adding the key to .env later
- * requires a native rebuild — restarting Metro updates this JS check, but not
- * the manifest meta-data the native SDK reads.
- */
-export const hasMapsApiKey = Boolean(process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY);
-
-/**
- * Placeholder swapped in for every native MapView when no API key was baked
- * into the build. Exported so the journey and route screens can guard their
- * own MapViews with the same explanation.
- */
-export function MapFallback() {
-  return (
-    <View style={styles.fallback}>
-      <Text style={styles.fallbackTitle}>Map preview unavailable</Text>
-      <Text style={styles.fallbackBody}>
-        Set EXPO_PUBLIC_GOOGLE_MAPS_API_KEY in apps/mobile/.env and rebuild the dev client to
-        enable the map. Routes, fares and landmarks all work without it.
-      </Text>
-    </View>
-  );
-}
+/** Re-exported for existing callers; the logic lives in mapSupport so the web bundle can skip this file. */
+export { canRenderMap, MapFallback };
 
 const HIGHLIGHT_PIN = colors.accent;
 const DEFAULT_PIN = PIN_COLORS.transfer;
@@ -88,15 +65,16 @@ export function JourneyMap({
     fitToRoute();
   }, [fitToRoute]);
 
-  if (!hasMapsApiKey) {
+  if (!canRenderMap) {
     return <MapFallback />;
   }
 
+  // Apple Maps on iOS needs no key; Google is the only provider on Android.
   return (
     <MapView
       ref={mapRef}
       style={styles.map}
-      provider={PROVIDER_GOOGLE}
+      provider={Platform.OS === 'android' ? PROVIDER_GOOGLE : undefined}
       initialRegion={CORRIDOR_REGION}
       showsUserLocation={showsUserLocation}
       onMapReady={fitToRoute}
@@ -127,22 +105,5 @@ export function JourneyMap({
 const styles = StyleSheet.create({
   map: {
     flex: 1,
-  },
-  fallback: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    padding: 24,
-    backgroundColor: colors.bg,
-  },
-  fallbackTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-  },
-  fallbackBody: {
-    fontSize: 13,
-    color: colors.textSecondary,
-    textAlign: 'center',
   },
 });

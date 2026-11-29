@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Hackathon26",
+    "slug": "Hackathon26",
+    "scheme": "hackathon26",
+    "android": {
+      "package": "com.mogomotsim.hackathon26"
+    }
+  }
+}

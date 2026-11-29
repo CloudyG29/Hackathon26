@@ -1,0 +1,1313 @@
+{
+  "recordCount": 661,
+  "fieldCompleteness": {
+    "fid": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 661
+    },
+    "noofvehs": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 1
+    },
+    "fare": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 43
+    },
+    "route_id": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 169
+    },
+    "shpname": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 661
+    },
+    "spd_mn_nm": {
+      "nonNull": 653,
+      "pct": "98.8%",
+      "distinct": 23
+    },
+    "destpnt": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 182
+    },
+    "trnsferpnt": {
+      "nonNull": 74,
+      "pct": "11.2%",
+      "distinct": 41
+    },
+    "alt_fare3": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 44
+    },
+    "alt_fare2": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 45
+    },
+    "alt_fare1": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 45
+    },
+    "originname": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 153
+    },
+    "routelengt": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 601
+    },
+    "noassoc": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 4
+    },
+    "alt_fare4": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 44
+    },
+    "regionname": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 1
+    },
+    "destmuni": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 7
+    },
+    "spd_dc_nm": {
+      "nonNull": 653,
+      "pct": "98.8%",
+      "distinct": 14
+    },
+    "spd_sp_nm": {
+      "nonNull": 653,
+      "pct": "98.8%",
+      "distinct": 145
+    },
+    "origintype": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 11
+    },
+    "period": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 3
+    },
+    "assocroute": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 42
+    },
+    "region_id": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 1
+    },
+    "spo_sp_nm": {
+      "nonNull": 654,
+      "pct": "98.9%",
+      "distinct": 149
+    },
+    "spo_featur": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 150
+    },
+    "spd_label": {
+      "nonNull": 653,
+      "pct": "98.8%",
+      "distinct": 145
+    },
+    "assocname": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 30
+    },
+    "destname": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 161
+    },
+    "originmuni": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 6
+    },
+    "spo_mn_nm": {
+      "nonNull": 654,
+      "pct": "98.9%",
+      "distinct": 21
+    },
+    "matchid": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 165
+    },
+    "spd_mp_nm": {
+      "nonNull": 653,
+      "pct": "98.8%",
+      "distinct": 72
+    },
+    "assoc_id": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 30
+    },
+    "noofseats": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 5
+    },
+    "trackid": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 661
+    },
+    "shapeno": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 661
+    },
+    "shape_leng": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 618
+    },
+    "originpnt": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 176
+    },
+    "vianame": {
+      "nonNull": 57,
+      "pct": "8.6%",
+      "distinct": 25
+    },
+    "shapefile": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 661
+    },
+    "surveydate": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 10
+    },
+    "spo_dc_nm": {
+      "nonNull": 654,
+      "pct": "98.9%",
+      "distinct": 13
+    },
+    "spo_mp_nm": {
+      "nonNull": 654,
+      "pct": "98.9%",
+      "distinct": 71
+    },
+    "spo_label": {
+      "nonNull": 654,
+      "pct": "98.9%",
+      "distinct": 149
+    },
+    "routeleg": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 2
+    },
+    "spd_featur": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 145
+    },
+    "dayofweek": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 4
+    },
+    "category": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 3
+    },
+    "desttype": {
+      "nonNull": 661,
+      "pct": "100.0%",
+      "distinct": 11
+    }
+  },
+  "distinctRouteIds": 169,
+  "routeIdNullCount": 0,
+  "tracksPerRoute": {
+    "1": 16,
+    "2": 45,
+    "3": 6,
+    "4": 34,
+    "5": 7,
+    "6": 61
+  },
+  "routeIdSample": [
+    "CR0001",
+    "CR0002",
+    "CR0003",
+    "CR0004",
+    "CR0005",
+    "CR0006",
+    "CR0007",
+    "CR0008",
+    "CR0009",
+    "CR0010",
+    "CR0011",
+    "CR0012",
+    "CR0013",
+    "CR0014",
+    "CR0015"
+  ],
+  "routeIdLengths": [
+    5,
+    6
+  ],
+  "routelegValues": [
+    1,
+    2
+  ],
+  "routelegCounts": {
+    "1": 334,
+    "2": 327
+  },
+  "surveyDates": {
+    "2018-12-07": 49,
+    "2018-12-05": 31,
+    "2019-01-31": 100,
+    "2019-01-24": 71,
+    "2019-02-06": 96,
+    "2019-02-07": 65,
+    "2019-02-12": 32,
+    "2019-02-26": 102,
+    "2019-03-05": 56,
+    "2019-02-14": 59
+  },
+  "dayOfWeek": {
+    "Fri": 61,
+    "Thu": 283,
+    "Tue": 190,
+    "Wed": 127
+  },
+  "regionNames": {
+    "Tshwane": 661
+  },
+  "categories": {
+    "Long Distactance >=101km": 42,
+    "Medium Distance 31km - 100km": 229,
+    "Short Distance 0 to 30 km": 390
+  },
+  "periodValues": [
+    1,
+    2,
+    3
+  ],
+  "originTypes": {
+    "Complex": 1,
+    "Formal": 381,
+    "Garage": 42,
+    "Informal": 138,
+    "Intersection": 6,
+    "Magistrate Court": 2,
+    "Railway Station": 7,
+    "Shopping Centre": 65,
+    "Stop": 1,
+    "Street": 13,
+    "Train Station": 5
+  },
+  "destTypes": {
+    "Complex": 1,
+    "Formal": 365,
+    "Garage": 46,
+    "Informal": 143,
+    "Intersection": 6,
+    "Magistrate Court": 3,
+    "Railway Station": 7,
+    "Shopping Centre": 70,
+    "Stop": 2,
+    "Street": 13,
+    "Train Station": 5
+  },
+  "associations": [
+    {
+      "key": "402|Atteridgeville Saulsville Taxi Owners Association",
+      "tracks": 65
+    },
+    {
+      "key": "403|Bazaar Pretoria Local And Long Distance Taxi Association",
+      "tracks": 18
+    },
+    {
+      "key": "405|Boseka Boeja Taxi Association",
+      "tracks": 6
+    },
+    {
+      "key": "406|Centurion Taxi Association",
+      "tracks": 22
+    },
+    {
+      "key": "407|Eersterust Taxi Association",
+      "tracks": 6
+    },
+    {
+      "key": "408|Elardus Park Taxi Association",
+      "tracks": 12
+    },
+    {
+      "key": "409|Erasmus Akasia Taxi Association",
+      "tracks": 29
+    },
+    {
+      "key": "410|Ga-Rankuwa United Taxi Association",
+      "tracks": 34
+    },
+    {
+      "key": "411|Gamokone Stinkwater Hammanskraal Taxi Association.",
+      "tracks": 16
+    },
+    {
+      "key": "412|Greater Bronkhorstspruit Taxi Association",
+      "tracks": 4
+    },
+    {
+      "key": "414|Jerusalem United Long Distance Taxi Association",
+      "tracks": 7
+    },
+    {
+      "key": "415|Laudium Local Taxi Association",
+      "tracks": 16
+    },
+    {
+      "key": "418|Mamelodi Amalgamated Taxi Association",
+      "tracks": 115
+    },
+    {
+      "key": "419|Mamelodi Local Long Distance Taxi Association",
+      "tracks": 12
+    },
+    {
+      "key": "420|Mabopane Winterveldt Klipgat Taxi Association",
+      "tracks": 24
+    },
+    {
+      "key": "421|Menlyn Taxi Association",
+      "tracks": 17
+    },
+    {
+      "key": "422|Padnato Local Taxi Association",
+      "tracks": 12
+    },
+    {
+      "key": "424|Pretoria Mabopane Pietersburg Taxi Association",
+      "tracks": 26
+    },
+    {
+      "key": "425|Pretoria Plaza Taxi Association",
+      "tracks": 18
+    },
+    {
+      "key": "426|Pretoria Randburg Soshanguve Taxi Association",
+      "tracks": 18
+    },
+    {
+      "key": "427|Pretoria Station Taxi Association",
+      "tracks": 18
+    },
+    {
+      "key": "429|Refilwe Cullinan Taxi Association",
+      "tracks": 24
+    },
+    {
+      "key": "432|Simunye Taxi Association",
+      "tracks": 10
+    },
+    {
+      "key": "433|Soshanguve Local & Long Distance Taxi Association",
+      "tracks": 8
+    },
+    {
+      "key": "434|Soshanguve Taxi Owners Association",
+      "tracks": 13
+    },
+    {
+      "key": "435|Temba Taxi Association",
+      "tracks": 16
+    },
+    {
+      "key": "436|Tshwane Taxi Owners Association",
+      "tracks": 6
+    },
+    {
+      "key": "438|Hammanskraal Taxi Organisation",
+      "tracks": 40
+    },
+    {
+      "key": "439|Stinkwater Eeersterust Taxi Association",
+      "tracks": 43
+    },
+    {
+      "key": "533|Johannesburg Mabopane Pietersburg",
+      "tracks": 6
+    }
+  ],
+  "assocNames": 30,
+  "assocIds": 30,
+  "fare": {
+    "nulls": 0,
+    "zeros": 1,
+    "negatives": 0,
+    "min": 0,
+    "max": 270,
+    "distinct": [
+      0,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      22,
+      23,
+      25,
+      26,
+      27,
+      28,
+      30,
+      31,
+      32,
+      35,
+      40,
+      43,
+      44,
+      45,
+      50,
+      55,
+      60,
+      70,
+      80,
+      85,
+      100,
+      110,
+      115,
+      130,
+      140,
+      150,
+      160,
+      170,
+      180,
+      200,
+      240,
+      270
+    ]
+  },
+  "altFares": {
+    "alt_fare1": {
+      "nonNull": 661,
+      "distinct": [
+        0,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        35,
+        40,
+        43,
+        44,
+        45,
+        50,
+        55,
+        60,
+        70,
+        80,
+        85,
+        100,
+        110,
+        115,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        200,
+        230,
+        240,
+        270
+      ]
+    },
+    "alt_fare2": {
+      "nonNull": 661,
+      "distinct": [
+        0,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        33,
+        35,
+        40,
+        43,
+        44,
+        45,
+        50,
+        55,
+        60,
+        70,
+        80,
+        85,
+        100,
+        110,
+        115,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        200,
+        230,
+        240,
+        270
+      ]
+    },
+    "alt_fare3": {
+      "nonNull": 661,
+      "distinct": [
+        0,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        35,
+        40,
+        43,
+        44,
+        45,
+        50,
+        55,
+        60,
+        70,
+        80,
+        85,
+        100,
+        110,
+        115,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        200,
+        230,
+        240,
+        270
+      ]
+    },
+    "alt_fare4": {
+      "nonNull": 661,
+      "distinct": [
+        0,
+        10,
+        11,
+        12,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32,
+        35,
+        40,
+        43,
+        44,
+        45,
+        50,
+        55,
+        60,
+        70,
+        80,
+        85,
+        100,
+        110,
+        115,
+        120,
+        130,
+        140,
+        150,
+        160,
+        170,
+        180,
+        200,
+        230,
+        240,
+        270
+      ]
+    }
+  },
+  "fareSpreadSameRouteLeg": {
+    "groups": 337,
+    "groupsWithMultipleFareValues": 1,
+    "samples": [
+      [
+        15,
+        18,
+        18
+      ]
+    ]
+  },
+  "routelengt": {
+    "nulls": 0,
+    "min": 0.85,
+    "max": 338.52,
+    "over50km": 130,
+    "zero": 0
+  },
+  "vianame": {
+    "nonNull": 57,
+    "distinct": 24,
+    "samples": [
+      "Pretoria North",
+      "Wonderboom",
+      "Garankuwa zone 4",
+      "zone 4",
+      "M17",
+      "wonderboom",
+      "R101",
+      "Molefe Makinta",
+      "Garsfontein",
+      "Oakmoor"
+    ]
+  },
+  "trnsferpnt": {
+    "nonNull": 74,
+    "distinct": 40,
+    "samples": [
+      "Phomolong",
+      "Andries & Struben Taxi Rank",
+      "Unisa",
+      "Fonteine",
+      "Andries & Struben Street Taxi Rank",
+      "Wonderboom",
+      "Makapane",
+      "Wonderboom Station",
+      "Soutter Street",
+      "Pretoria North & Wonderboom"
+    ]
+  },
+  "originpnt": {
+    "nonNull": 661,
+    "distinct": 176,
+    "samples": [
+      "Corner Manude Street & Shuwerberg Rd",
+      "Corner Maunde & Mphalane treet",
+      "Corner Makhaza & Maunde Street",
+      "Corner 6th & 4th street",
+      "Corner Lillian Ngoyi & Bloed Street",
+      "Corner Maunde & Quagga RD",
+      "Corner Lillian Ngoyi & Vermeulen Street",
+      "Corner Kalfong RD & Mokwape Mathe Street",
+      "Corner Morwe & Sekhu Street",
+      "Corner Francis Baard & Princess Park Ave",
+      "Maunde T-Junction, Phumolong Section",
+      "Corner Marivate & Mamogale Street"
+    ]
+  },
+  "destpnt": {
+    "nonNull": 661,
+    "distinct": 182,
+    "samples": [
+      "Corner Maunde & Mphalane treet",
+      "Corner Manude Street & Shuwerberg Rd",
+      "Corner Makhaza & Maunde Street",
+      "Corner 6th & 4th street",
+      "Corner Lillian Ngoyi & Bloed Street",
+      "Corner Maunde & Quagga RD",
+      "Corner Lillian Ngoyi & Vermeulen Street",
+      "Corner Kalfong RD & Mokwape Mathe Street",
+      "Corner Morwe & Sekhu Street",
+      "Corner Francis Baard & Princess Park Ave",
+      "Corner Marivate & Mamogale Street",
+      "Maunde T-Junction, Phumolong Section"
+    ]
+  },
+  "originmuni": [
+    "City of Ekurhuleni",
+    "City of Johannesburg",
+    "City of Tshwane",
+    "Limpopo",
+    "Mpumalanga",
+    "North West"
+  ],
+  "destmuni": [
+    "City of Ekurhuleni",
+    "City of Johannesburg",
+    "City of Tshwane",
+    "Cityr of Tshwane",
+    "Limpopo",
+    "Mpumalanga",
+    "North West"
+  ],
+  "originmuniCounts": {
+    "City of Ekurhuleni": 20,
+    "City of Johannesburg": 17,
+    "City of Tshwane": 572,
+    "Limpopo": 18,
+    "Mpumalanga": 15,
+    "North West": 19
+  },
+  "destmuniCounts": {
+    "City of Ekurhuleni": 20,
+    "City of Johannesburg": 17,
+    "City of Tshwane": 562,
+    "Cityr of Tshwane": 2,
+    "Limpopo": 17,
+    "Mpumalanga": 17,
+    "North West": 26
+  },
+  "duplicateAttributeSignatures": 22,
+  "pairLegBuckets": {
+    "total": 335,
+    "duplicated": 205
+  },
+  "routeLegMultiDest": {
+    "groups": 315,
+    "multi": 18,
+    "samples": [
+      {
+        "key": "CR0034|1",
+        "pairs": [
+          "marabastad>soshanguveblockx",
+          "marabastad>soutpan",
+          "marabastad>soshanguveblockv"
+        ]
+      },
+      {
+        "key": "CR0034|2",
+        "pairs": [
+          "soshanguveblockx>marabastad",
+          "soutpan>bloedmalltaci",
+          "soshanguveblockv>marabastad"
+        ]
+      },
+      {
+        "key": "CR0054|2",
+        "pairs": [
+          "elardus>drsavage",
+          "elardus>prinsloo"
+        ]
+      },
+      {
+        "key": "CR0055|1",
+        "pairs": [
+          "prinsloo>waterkloofheights",
+          "prinsloo>erasmuskloof"
+        ]
+      },
+      {
+        "key": "CR0055|2",
+        "pairs": [
+          "waterkloofheights>drsavage",
+          "erasmuskloof>prinsloo"
+        ]
+      },
+      {
+        "key": "CR0148|1",
+        "pairs": [
+          "georgemokharihospital>brits",
+          "georgemokharihospital>britsmain"
+        ]
+      },
+      {
+        "key": "CR0151|1",
+        "pairs": [
+          "georgemokharihospital>soshanguve",
+          "soshanguve>georgemokharihospital"
+        ]
+      },
+      {
+        "key": "CR0156|1",
+        "pairs": [
+          "garankuwahospital>bloedmall",
+          "garankuwahospital>britsmain"
+        ]
+      }
+    ]
+  },
+  "geometryDuplicateEndpoints": {
+    "groups": 611,
+    "duplicatedGroups": 47
+  },
+  "surveyPairDirections": {
+    "routeIdPairs": 189,
+    "bothDirections": 147,
+    "singleDirection": 42
+  },
+  "globalOrigDestPairs": {
+    "directedPairs": 323,
+    "withReverse": 292
+  },
+  "geometry": {
+    "withGeom": 661,
+    "empty": 0,
+    "multipart": 57,
+    "totalPoints": 129563,
+    "bbox": {
+      "minLat": -25.99135328212822,
+      "maxLat": -25.144957422147282,
+      "minLon": 27.964473125134642,
+      "maxLon": 28.94495738687404
+    },
+    "endpointsOutsideTshwane": 0,
+    "outsideSamples": []
+  },
+  "lengthAgreement": {
+    "samples": 661,
+    "min": 0.07080649606765851,
+    "p10": 0.3940047728454435,
+    "median": 1.0328124129294984,
+    "p90": 1.076875626020459,
+    "max": 1.0958995231289088,
+    "geomLessThanHalfAttrLength": 121
+  },
+  "seed": {
+    "ranks": 191,
+    "routes": 188,
+    "legs": 335,
+    "legsOut": 188,
+    "legsReturn": 147,
+    "associations": 30,
+    "seedRoutesWithReturnLeg": 147,
+    "derivedRanks": 102,
+    "approximateRanks": 14
+  },
+  "pairOverlap": {
+    "seedUnorderedPairs": 176,
+    "surveyUnorderedPairs": 177,
+    "shared": 175,
+    "surveyOnly": 2,
+    "seedOnly": 1,
+    "seedOnlySamples": [
+      "atteridgeville<>mphalane"
+    ]
+  },
+  "endpointNameStats": {
+    "distinctRawNames": 163,
+    "distinctNormalized": 146,
+    "collisionGroups": 14,
+    "collisionSamples": [
+      {
+        "k": "marabastad",
+        "names": [
+          "Marabastad Taxi Rank",
+          "Marabastad"
+        ]
+      },
+      {
+        "k": "marblehall",
+        "names": [
+          "Marble Hall",
+          "Marblehall"
+        ]
+      },
+      {
+        "k": "centurion",
+        "names": [
+          "Centurion Taxi Rank",
+          "Centurion"
+        ]
+      },
+      {
+        "k": "wonderboom",
+        "names": [
+          "Wonderboom Taxi Rank",
+          "Wonderboom Station"
+        ]
+      },
+      {
+        "k": "bloedmall",
+        "names": [
+          "Bloed mall",
+          "Bloed Mall Taxi Rank",
+          "BloedMall taxi rank"
+        ]
+      },
+      {
+        "k": "mabopane",
+        "names": [
+          "Mabopane Station",
+          "Mabopane Taxi Rank",
+          "Mabopane Station Taxi Rank"
+        ]
+      },
+      {
+        "k": "bronkhorspruit",
+        "names": [
+          "Bronkhorspruit Taxi Rank",
+          "Bronkhorspruit"
+        ]
+      },
+      {
+        "k": "kwamhlanga",
+        "names": [
+          "Kwa Mhlanga Taxi Rank",
+          "KwaMhlanga Taxi Rank",
+          "Kwamhlanga Taxi Rank"
+        ]
+      }
+    ]
+  },
+  "unnamedEndpoints": 0,
+  "mogulSchubart": [
+    {
+      "id": "rank-f40",
+      "name": "187-156 Mogul St Taxi Rank",
+      "loc": {
+        "latitude": -25.7384,
+        "longitude": 28.1760346
+      },
+      "note": "Informal loading point in Marabastad. 4 queue marshals on duty. 4 loading bays. 4 holding "
+    },
+    {
+      "id": "rank-f45",
+      "name": "Schubart Park",
+      "loc": {
+        "latitude": -25.7389325,
+        "longitude": 28.1873792
+      },
+      "note": "Informal loading point in Pretoria Cbd. 2 queue marshals on duty. 1 loading bays. 1 holdin"
+    }
+  ],
+  "mogulLegs": [
+    {
+      "id": "leg-cr0006-out",
+      "from": "rank-f40",
+      "to": "rank-vaalbank",
+      "fare": 55,
+      "km": 112.4,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0007-out",
+      "from": "rank-f40",
+      "to": "rank-siyabuswa-taxi-rank",
+      "fare": 60,
+      "km": 120.2,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0008-out",
+      "from": "rank-f40",
+      "to": "rank-marble-hall",
+      "fare": 115,
+      "km": 148,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0009-out",
+      "from": "rank-f40",
+      "to": "rank-wonderkop-taxi-rank",
+      "fare": 60,
+      "km": 78.2,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0009-return",
+      "from": "rank-wonderkop-taxi-rank",
+      "to": "rank-f40",
+      "fare": 60,
+      "km": 79.4,
+      "dir": "return"
+    },
+    {
+      "id": "leg-cr0010-out",
+      "from": "rank-f40",
+      "to": "rank-modimolle-taci-rank",
+      "fare": 80,
+      "km": 116.9,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0010-return",
+      "from": "rank-modimolle-taci-rank",
+      "to": "rank-f40",
+      "fare": 80,
+      "km": 124,
+      "dir": "return"
+    },
+    {
+      "id": "leg-cr0012-out",
+      "from": "rank-f40",
+      "to": "rank-kwamhlanga-taxi-rank",
+      "fare": 40,
+      "km": 70.6,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0012-return",
+      "from": "rank-kwamhlanga-taxi-rank",
+      "to": "rank-f40",
+      "fare": 40,
+      "km": 70.7,
+      "dir": "return"
+    },
+    {
+      "id": "leg-cr0013-out",
+      "from": "rank-f40",
+      "to": "rank-jane-furse-taxi-rank",
+      "fare": 160,
+      "km": 228.3,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0018-out",
+      "from": "rank-f40",
+      "to": "rank-baragwanath-taxi-rank",
+      "fare": 40,
+      "km": 74.2,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0018-return",
+      "from": "rank-baragwanath-taxi-rank",
+      "to": "rank-f40",
+      "fare": 40,
+      "km": 73.6,
+      "dir": "return"
+    },
+    {
+      "id": "leg-cr0019-out",
+      "from": "rank-f40",
+      "to": "rank-randburg-mall-taxi-rank",
+      "fare": 32,
+      "km": 51.5,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0019-return",
+      "from": "rank-baragwanath-taxi-rank",
+      "to": "rank-f40",
+      "fare": 32,
+      "km": 50.7,
+      "dir": "return"
+    },
+    {
+      "id": "leg-cr0020-out",
+      "from": "rank-f40",
+      "to": "rank-f9",
+      "fare": 26,
+      "km": 39.5,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0020-return",
+      "from": "rank-f9",
+      "to": "rank-f45",
+      "fare": 26,
+      "km": 40.2,
+      "dir": "return"
+    },
+    {
+      "id": "leg-cr0034-2-out",
+      "from": "rank-f40",
+      "to": "rank-soshanguve-block-x",
+      "fare": 25,
+      "km": 36.9,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0034-3-out",
+      "from": "rank-f40",
+      "to": "rank-soutpan",
+      "fare": 25,
+      "km": 43.3,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0034-4-out",
+      "from": "rank-soutpan",
+      "to": "rank-f45",
+      "fare": 25,
+      "km": 38.1,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0034-out",
+      "from": "rank-f40",
+      "to": "rank-soshanguve-block-v",
+      "fare": 25,
+      "km": 38,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0035-out",
+      "from": "rank-f40",
+      "to": "rank-wonderkop-taxi-rank",
+      "fare": 40,
+      "km": 44.3,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0046-out",
+      "from": "rank-f40",
+      "to": "rank-olievenhoutbosch",
+      "fare": 18,
+      "km": 30.5,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0048-out",
+      "from": "rank-f40",
+      "to": "rank-esangweni",
+      "fare": 20,
+      "km": 39.3,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0048-return",
+      "from": "rank-esangweni",
+      "to": "rank-f40",
+      "fare": 20,
+      "km": 38.3,
+      "dir": "return"
+    },
+    {
+      "id": "leg-cr0050-out",
+      "from": "rank-f45",
+      "to": "rank-benoni-taxi-rank",
+      "fare": 40,
+      "km": 76,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0050-return",
+      "from": "rank-baragwanath-taxi-rank",
+      "to": "rank-f40",
+      "fare": 40,
+      "km": 69.3,
+      "dir": "return"
+    },
+    {
+      "id": "leg-cr0057-2-out",
+      "from": "rank-f3",
+      "to": "rank-f40",
+      "fare": 45,
+      "km": 25.8,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0058-out",
+      "from": "rank-f40",
+      "to": "rank-de-beines",
+      "fare": 14,
+      "km": 29.7,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0066-2-out",
+      "from": "rank-f40",
+      "to": "rank-f84",
+      "fare": 12,
+      "km": 3.8,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0070-return",
+      "from": "rank-kwamhlanga-taxi-rank",
+      "to": "rank-f40",
+      "fare": 40,
+      "km": 70.8,
+      "dir": "return"
+    },
+    {
+      "id": "leg-cr0120-out",
+      "from": "rank-f40",
+      "to": "rank-laudium-taxi-rank",
+      "fare": 18,
+      "km": 15.4,
+      "dir": "out"
+    },
+    {
+      "id": "leg-cr0173-out",
+      "from": "rank-f45",
+      "to": "rank-f61",
+      "fare": 25,
+      "km": 31,
+      "dir": "out"
+    }
+  ]
+}

@@ -9,7 +9,7 @@
  * "tap a leg to focus it" camera move on the breakdown screen.
  */
 
-import type { LatLng } from '@hackathon26/shared';
+import type { GeoPoint, LatLng } from '@hackathon26/shared';
 
 /** Camera bounds for MapView.animateToRegion(). */
 export interface MapRegion {
@@ -68,6 +68,22 @@ export function polylineMidpoint(path: LatLng[]): LatLng | undefined {
   }
   // Unreachable in practice (float drift); fall back to the last point.
   return path[path.length - 1]!;
+}
+
+/**
+ * Great-circle distance in metres between two WGS-84 points (haversine).
+ * Drives the "how far is my stop" readout next to the live position; a
+ * straight-line figure is enough to tell a commuter when to stand up.
+ */
+export function distanceMetres(a: GeoPoint, b: GeoPoint): number {
+  const earthRadiusM = 6_371_000;
+  const toRad = (degrees: number) => (degrees * Math.PI) / 180;
+  const dLat = toRad(b.latitude - a.latitude);
+  const dLng = toRad(b.longitude - a.longitude);
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(a.latitude)) * Math.cos(toRad(b.latitude)) * Math.sin(dLng / 2) ** 2;
+  return 2 * earthRadiusM * Math.asin(Math.sqrt(h));
 }
 
 /**

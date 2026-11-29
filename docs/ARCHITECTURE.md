@@ -19,7 +19,7 @@ packages/shared    Domain types shared by the app and the API (types-only)
 services/api       Express REST API — the app's only backend
 services/routing   Python graph engine — ranks/legs in, ranked journeys out
 data/seed          Real Tshwane taxi data imported from the CSIR ArcGIS server
-supabase/          Postgres + PostGIS migrations
+supabase/          Migrations: 0004 is the deployed flat schema; 0001-0003 are superseded
 docs/              This file
 ```
 
@@ -95,17 +95,19 @@ it up before you present.
 `_layout.tsx` defines navigators. Files are the route table, so no separate
 navigation config can drift out of sync.
 
-**React and react-dom are pinned via `overrides`.** Expo Router pulls
-`react-dom` through its web dependencies (`@expo/ui`, `@radix-ui/*`). Those
-packages declare `peer react: "*"`, so npm hoists the newest React to the repo
-root while the app keeps the 19.2.3 that SDK 57 pins — two live copies, which is
-exactly the duplicate-React failure mode Expo warns about. The root `overrides`
-block forces one version everywhere. When you upgrade Expo, re-check this pin
-against what `expo install` expects rather than assuming it still applies.
+**React comes from the app, not the root.** Expo Router pulls `react-dom`
+through its web dependencies (`@expo/ui`, `@radix-ui/*`). Those packages declare
+`peer react: "*"`, so a root-level React pin (or a root `overrides` block) ends
+up fighting the copy the app declares and npm installs two live copies — the
+duplicate-React failure mode Expo warns about. The root manifest therefore
+declares **no** dependencies and no `overrides`: `apps/mobile` is the single
+source of truth, SDK 58 pins react and react-dom 19.3.0, and npm hoists exactly
+one copy of each to the repo root. `npx expo-doctor` is the guard — its
+duplicate-native-module check must keep passing after any dependency change.
 
 **`react-native-maps`, not `expo-maps`.** `expo-maps` is still flagged **alpha**
 and "will frequently experience breaking changes". `react-native-maps` is the
-stable choice and is documented for SDK 57. Cost: Google Maps on Android needs a
+stable choice and is documented for SDK 58. Cost: Google Maps on Android needs a
 key, and the key must be injected at build time via the config plugin in
 `apps/mobile/app.config.ts`. iOS needs no key — it uses Apple Maps.
 
@@ -122,9 +124,15 @@ identical plans for identical data. Cost: every planner change must land twice
 Implemented: workspace wiring, domain types, `GET /health`, `GET /ranks`
 (name and town/city search), `POST /routes/plan` (deterministic planner with a
 Python twin), strike rerouting via `PATCH /marshal/:id/block`, demand signals
-via `GET/POST /demand`, the journey search + map screen, PostGIS schema, and
-real CSIR seed data in `data/seed`.
+and corridor aggregation via `GET/POST /demand`, the journey search + map
+screen with demand badges, the marshal console at `/admin`, and real CSIR seed
+data in `data/seed`.
+
+The database is three flat tables — `ranks(id,name,area,city,lat,lng)`,
+`routes(id,from_rank_id,to_rank_id,fare,time_mins,is_blocked,path,source,
+updated_at)` and `demand_signals(id,user_id,from_rank_id,to_rank_id,created_at)`
+— provisioned by `supabase/migrations/0004_flat_schema_upserts.sql`.
 
 Not implemented: fare calculation beyond the per-leg sum (no `cashNeededZar`
-rounding yet), the `safest` priority, auth, and marshal-facing app screens
-(the `/marshal` API is curl-usable today).
+rounding yet), the `safest` priority, user accounts, and per-request Supabase
+clients (the API still uses one service-role client for everyone).

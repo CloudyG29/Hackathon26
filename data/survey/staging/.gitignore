@@ -1,0 +1,7 @@
+# Generated offline staging database - rebuild with:
+#   npm run staging:survey --workspace @hackathon26/api -- --rebuild
+# The archive it is built from (../raw/) is committed; this file is not.
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

@@ -54,6 +54,18 @@ const config: ExpoConfig = {
      * grid until the key is configured.
      */
     ['react-native-maps', mapsPluginOptions],
+    /**
+     * Foreground-only location for the live blue dot on the journey screen.
+     * iOS refuses the permission request without a usage description string;
+     * Android permissions come from the library's own manifest.
+     */
+    [
+      'expo-location',
+      {
+        locationWhenInUsePermission:
+          'TransitGuide uses your location to show where you are along the taxi route so you know when to get off.',
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,

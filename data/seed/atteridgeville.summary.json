@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-11-26T21:47:51.189Z",
+  "source": "data/seed (CSIR taxi route survey)",
+  "bbox": {
+    "minLat": -25.8,
+    "maxLat": -25.76,
+    "minLng": 28.03,
+    "maxLng": 28.09
+  },
+  "includePassThrough": false,
+  "counts": {
+    "seedRanks": 191,
+    "seedLegs": 335,
+    "ranksInBox": 8,
+    "legsBothEndpoints": 8,
+    "legsPassingThrough": 32,
+    "outsideBoxRanks": 0,
+    "keptRanks": 5,
+    "keptRoutes": 8,
+    "mirrored": 0,
+    "selfLoopsDropped": 0,
+    "duplicatesDropped": 0,
+    "duplicated": [],
+    "isolatedDropped": 3,
+    "unknownRankLegsDropped": 0,
+    "components": 1
+  },
+  "ranks": [
+    {
+      "id": "rank-atteridgeville-train-station",
+      "name": "Atteridgeville Train Station",
+      "area": "Atteridgeville",
+      "city": "City of Tshwane",
+      "lat": -25.7636197,
+      "lng": 28.0743903
+    },
+    {
+      "id": "rank-f55",
+      "name": "Kalafong Hospital Rank",
+      "area": "Atteridgeville",
+      "city": "Pretoria",
+      "lat": -25.761661,
+      "lng": 28.0891982
+    },
+    {
+      "id": "rank-morwe-street",
+      "name": "Morwe Street",
+      "area": "Atteridgeville",
+      "city": "City of Tshwane",
+      "lat": -25.7670671,
+      "lng": 28.0651736
+    },
+    {
+      "id": "rank-mphalane-taxi-rank",
+      "name": "Mphalane Taxi Rank",
+      "area": "Saulsville",
+      "city": "City of Tshwane",
+      "lat": -25.7806195,
+      "lng": 28.0570528
+    },
+    {
+      "id": "rank-f57",
+      "name": "Phomolong",
+      "area": "Atteridgeville",
+      "city": "Pretoria",
+      "lat": -25.7855945,
+      "lng": 28.0437619
+    }
+  ],
+  "routes": [
+    {
+      "id": "leg-cr0002-return",
+      "fromRankId": "rank-atteridgeville-train-station",
+      "toRankId": "rank-mphalane-taxi-rank",
+      "fareZar": 10,
+      "estimatedMinutes": 10,
+      "pathPoints": 48,
+      "source": "csir"
+    },
+    {
+      "id": "leg-cr0015-out",
+      "fromRankId": "rank-f55",
+      "toRankId": "rank-mphalane-taxi-rank",
+      "fareZar": 10,
+      "estimatedMinutes": 10,
+      "pathPoints": 37,
+      "source": "csir"
+    },
+    {
+      "id": "leg-cr0001-out",
+      "fromRankId": "rank-f57",
+      "toRankId": "rank-mphalane-taxi-rank",
+      "fareZar": 10,
+      "estimatedMinutes": 3,
+      "pathPoints": 17,
+      "source": "csir"
+    },
+    {
+      "id": "leg-cr0016-return",
+      "fromRankId": "rank-morwe-street",
+      "toRankId": "rank-mphalane-taxi-rank",
+      "fareZar": 10,
+      "estimatedMinutes": 5,
+      "pathPoints": 17,
+      "source": "csir"
+    },
+    {
+      "id": "leg-cr0002-out",
+      "fromRankId": "rank-mphalane-taxi-rank",
+      "toRankId": "rank-atteridgeville-train-station",
+      "fareZar": 10,
+      "estimatedMinutes": 8,
+      "pathPoints": 34,
+      "source": "csir"
+    },
+    {
+      "id": "leg-cr0015-return",
+      "fromRankId": "rank-mphalane-taxi-rank",
+      "toRankId": "rank-f55",
+      "fareZar": 10,
+      "estimatedMinutes": 12,
+      "pathPoints": 64,
+      "source": "csir"
+    },
+    {
+      "id": "leg-cr0001-return",
+      "fromRankId": "rank-mphalane-taxi-rank",
+      "toRankId": "rank-f57",
+      "fareZar": 10,
+      "estimatedMinutes": 3,
+      "pathPoints": 17,
+      "source": "csir"
+    },
+    {
+      "id": "leg-cr0016-out",
+      "fromRankId": "rank-mphalane-taxi-rank",
+      "toRankId": "rank-morwe-street",
+      "fareZar": 10,
+      "estimatedMinutes": 7,
+      "pathPoints": 45,
+      "source": "csir"
+    }
+  ],
+  "components": [
+    {
+      "size": 5,
+      "ranks": [
+        "Atteridgeville Train Station",
+        "Kalafong Hospital Rank",
+        "Phomolong",
+        "Morwe Street",
+        "Mphalane Taxi Rank"
+      ]
+    }
+  ]
+}

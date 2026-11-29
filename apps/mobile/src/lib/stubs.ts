@@ -1,10 +1,11 @@
 /**
- * Offline rank search matching the agreed backend contract exactly.
+ * Sample-mode rank search matching the agreed backend contract exactly.
  *
- * The ranks are derived from the seeded corridor in ./fixtures — never
- * invented here — so every id returned by search is one the fixture planner
- * understands: pick "Hammanskraal Station" while the API is down and the
- * offline fallback still plans the full journey for that rank pair.
+ * Only reachable when EXPO_PUBLIC_USE_SAMPLE_DATA=true; a failed live request
+ * raises instead of landing here. The ranks are derived from the seeded
+ * corridor in ./fixtures — never invented here — so every id returned by
+ * search is one the fixture planner understands: pick "Sandton Taxi Rank"
+ * in sample mode and the journey plans end to end for that rank pair.
  */
 
 import type { RankSuggestion } from '@hackathon26/shared';

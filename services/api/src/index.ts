@@ -3,9 +3,12 @@ import cors from 'cors';
 import express, { type Response } from 'express';
 import { z } from 'zod';
 import type { HealthResponse, PlanPriority, PlanResult } from '@hackathon26/shared';
-import { config, hasSupabaseCredentials } from './config';
+import { config, hasSupabaseCredentials, marshalAuthEnabled } from './config';
+import { probeDatabase } from './db';
+import { describeDataLayerError, errorMessage } from './errors';
 import { PlanError, planRoute } from './planner';
 import { fetchRanks } from './ranks';
+import { requireMarshalToken } from './auth';
 import demandRoutes from './routes/demand';
 import marshalRoutes from './routes/marshal';
 
@@ -25,20 +28,32 @@ const planRequestSchema = z.object({
 const app = express();
 const startedAt = Date.now();
 
-app.use(cors());
+/**
+ * CORS: restricted to CORS_ORIGIN when it is set. Reflecting every origin is a
+ * localhost convenience only — it lets any web page call the marshal endpoints,
+ * which is why the token guard below exists as well.
+ */
+app.use(cors(config.corsOrigins.length > 0 ? { origin: config.corsOrigins } : undefined));
 app.use(express.json());
 
-// Marshal (strike toggles) and commuter-demand endpoints.
+// Commuter demand (open) and marshal operations (operator token).
 app.use('/demand', demandRoutes);
-app.use('/marshal', marshalRoutes);
+app.use('/marshal', requireMarshalToken, marshalRoutes);
 
-app.get('/health', (_req, res) => {
+/**
+ * Liveness plus a real data-layer probe: credentials being configured is not
+ * the same as the database answering, so 'ok' is only reported after a
+ * round-trip succeeds. 'degraded' carries the reason and the source class.
+ */
+app.get('/health', async (_req, res) => {
+  const probe = await probeDatabase();
   const body: HealthResponse = {
-    status: 'ok',
+    status: probe.dataSource === 'supabase' ? 'ok' : 'degraded',
     uptimeSeconds: Math.round((Date.now() - startedAt) / 1000),
-    dataSource: hasSupabaseCredentials ? 'supabase' : 'fixtures',
+    dataSource: probe.dataSource,
+    ...(probe.message === undefined ? {} : { message: probe.message }),
   };
-  res.json(body);
+  res.status(body.status === 'ok' ? 200 : 503).json(body);
 });
 
 /**
@@ -85,10 +100,13 @@ app.post('/routes/plan', async (req, res) => {
     res.json(result);
   } catch (error) {
     if (error instanceof PlanError) {
-      res.status(error.status).json({
-        error: error.status === 404 ? 'No route found' : 'Planning unavailable',
-        message: error.message,
-      });
+      const label =
+        error.status === 404
+          ? 'No route found'
+          : error.status === 400
+            ? 'Invalid request'
+            : 'Database not configured';
+      res.status(error.status).json({ error: label, message: error.message });
       return;
     }
     sendDataLayerError(res, error);
@@ -96,17 +114,13 @@ app.post('/routes/plan', async (req, res) => {
 });
 
 /**
- * Data-layer and engine failures, answered as a service problem with the
- * underlying message. PGRST205 / "does not exist" mean the Supabase schema is
- * not provisioned yet (migrations 0001+0002 + import:csir --push).
+ * Data-layer and engine failures, answered with the status the underlying
+ * failure deserves: an unapplied migration, an unreachable project and a
+ * genuine bug are three different problems and must not share one label.
  */
 function sendDataLayerError(res: Response, error: unknown): void {
-  const message = error instanceof Error ? error.message : String(error);
-  const notProvisioned = /PGRST205|does not exist|Could not find the table/i.test(message);
-  res.status(503).json({
-    error: notProvisioned ? 'Data not provisioned' : 'Planning unavailable',
-    message,
-  });
+  const failure = describeDataLayerError(error);
+  res.status(failure.status).json({ error: failure.error, message: errorMessage(error) });
 }
 
 app.use((_req, res) => {
@@ -118,6 +132,14 @@ app.listen(config.port, () => {
   console.log(
     hasSupabaseCredentials
       ? 'Data source: Supabase'
-      : 'Data source: none (set SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY to use Supabase)',
+      : 'Data source: none (set SUPABASE_URL + SUPABASE_SECRET_KEY to use Supabase)',
   );
+  if (!marshalAuthEnabled) {
+    console.warn(
+      'Marshal endpoints are open: set MARSHAL_TOKEN in services/api/.env to require the x-marshal-token header.',
+    );
+  }
+  if (config.corsOrigins.length === 0) {
+    console.warn('CORS accepts any origin: set CORS_ORIGIN to a comma-separated list to restrict it.');
+  }
 });

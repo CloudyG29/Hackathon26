@@ -31,6 +31,9 @@ export const colors = {
   /** Amber family: transfer notes, cash tip. */
   amberText: '#92400E',
   amberBg: '#FEF3C7',
+  /** Orange family: "high demand" badges, deliberately warmer than amber. */
+  demandText: '#9A3412',
+  demandBg: '#FFEDD5',
   /** Green family: origin pins, demand button. */
   green: '#059669',
   greenPressed: '#047857',
@@ -70,5 +73,10 @@ export const chipShadow = {
 /** Distinct colors per leg so taxi changes are visually obvious. */
 export const LEG_COLORS = ['#4B6BFB', '#F59E0B', '#059669', '#D946EF'];
 
-/** Map pin colours. */
-export const PIN_COLORS = { start: '#059669', end: '#EF4444', transfer: '#F59E0B' };
+/** Map pin colours. `dropoff` marks the commuter's own "get off here" pin. */
+export const PIN_COLORS = {
+  start: '#059669',
+  end: '#EF4444',
+  transfer: '#F59E0B',
+  dropoff: '#7C3AED',
+};

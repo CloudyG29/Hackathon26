@@ -99,8 +99,84 @@ Use two terminals from the repository root.
 # Terminal 1 — API on http://localhost:4000
 npm run api
 
-# Terminal 2 — Expo dev server
+# Terminal 2 — Expo dev server (equivalent to: npm start)
 npm run mobile
+```
+
+`npm run mobile` starts Expo inside `apps/mobile`. Run Expo from there (or via
+these root scripts) — **not** from the repository root: the root is an npm
+workspace root, not an Expo project, so `npx expo start` there starts a
+phantom app named `hackathon26` with no entry point. The giveaway is
+`Unable to resolve "../../App" from "node_modules/expo/AppEntry.js"` — that
+is not a broken app, it is Metro serving the repository root. The root
+`metro.config.js` now refuses to boot in that case; if you ever delete it, the
+phantom server comes back.
+
+```powershell
+Set-Location apps/mobile
+npx expo start          # development build / emulator
+npx expo start --go     # Expo Go on a physical phone
+npx expo start --web    # browser, no device or emulator needed
+```
+
+#### Running in the browser
+
+The app also runs on the web (`npm run mobile:web`, or press `w` in the Expo
+text UI). This needs no Android SDK, emulator, or phone — useful for demos and
+for CI. Two caveats:
+
+- **The map is native-only.** `react-native-maps` has no browser build, so
+  `src/components/MapView.web.tsx` stands in for it and the screens render the
+  "Map preview unavailable" placeholder. Routes, fares, legs and demand
+  reporting all work normally.
+- **The browser talks to the API directly**, so the API must allow CORS (it
+  does: `app.use(cors())`) and stay on `http://localhost:4000`. If you add web
+  dependencies again, note that `react-native-web`, `react-dom` and
+  `@expo/metro-runtime` are required — Metro fails with
+  `Unable to resolve "react-native-web/dist/index"` without them.
+
+#### Running on a physical Android phone
+
+Fastest path — Expo Go, no Android SDK needed. `react-native-maps` ships inside
+Expo Go for SDK 58, so the map works there without a Google Maps key.
+
+```powershell
+# 1. Tell the phone where the API is (LAN IP, not localhost and not 10.0.2.2)
+#    apps/mobile/.env:
+#    EXPO_PUBLIC_API_URL=http://192.168.1.10:4000
+
+# 2. Terminal 1
+npm run api
+
+# 3. Terminal 2 - --go matters, expo-dev-client is installed so the
+#    default is a development build
+Set-Location apps/mobile
+npx expo start --go
+```
+
+Install **Expo Go** from the Play Store, put the phone on the **same Wi-Fi** as
+the PC (phone data off), then scan the QR code from inside Expo Go. The Expo Go
+build on the phone must match **SDK 58**: if the CLI warns about a version
+mismatch, update the app from the Play Store before scanning.
+
+Allow Node.js through Windows Firewall on private networks when prompted — the
+phone needs both Metro on 8081 and the API on 4000.
+
+USB instead of Wi-Fi: Expo still talks over the network, but with Android
+platform tools installed you can tunnel both ports, which removes the firewall,
+Wi-Fi and changing-IP problems entirely:
+
+```powershell
+adb reverse tcp:8081 tcp:8081
+adb reverse tcp:4000 tcp:4000
+# then EXPO_PUBLIC_API_URL=http://localhost:4000 works on the phone
+npx expo start --go --localhost
+```
+
+A development build (own package name, own maps key) needs the Android SDK:
+
+```powershell
+npx expo run:android --device      # needs Android Studio + adb
 ```
 
 ### Sending your first request
@@ -154,9 +230,15 @@ Failures come back as `{ "error": "message" }` with status 400 (invalid
 body), 404 (unknown rank, or no viable route between the two) or 503
 (database not configured).
 
-The mobile app calls this same endpoint. Inside the Android emulator,
-`localhost` is the phone itself — point `EXPO_PUBLIC_API_URL` in
-`apps/mobile/.env` at `http://10.0.2.2:4000` instead.
+The mobile app calls this same endpoint and picks the host itself: the Android
+emulator cannot reach the dev machine via `localhost`, so inside the emulator it
+targets `http://10.0.2.2:4000` automatically. That address is emulator-only — a
+**physical phone must be told the host**: set `EXPO_PUBLIC_API_URL` in
+`apps/mobile/.env` to your machine's LAN IP, then restart the Expo server so the
+new value is inlined into the bundle. A failed request stays a visible error on
+screen (with the URL it tried); the app never substitutes seeded plans for live
+data. To work without a backend on purpose, set
+`EXPO_PUBLIC_USE_SAMPLE_DATA=true` — every screen then shows a sample-data badge.
 
 ### Live rerouting (strike toggle)
 
@@ -212,10 +294,12 @@ The response carries one option per requested priority (all three by
 default), each with the same leg shape as `/routes/plan`, and `GET /health`
 is available for a quick check.
 
-### Building the app for the device (required for maps)
+### Building the app for the device (needed for a custom maps key)
 
-`react-native-maps` contains native code, so Expo Go will not run it. You need a
-development build, once:
+`react-native-maps` ships inside Expo Go for SDK 58, so the app runs there with
+a working map and no build step — that is the fastest way to demo it. A
+development build is only needed to test the app under its own package name
+(`com.hackathon26.transitguide`) or to inject your own Google Maps key:
 
 ```sh
 Set-Location apps/mobile
@@ -232,7 +316,8 @@ After the dev client is installed, `npm run mobile` from the root reconnects to
 it and you get fast refresh as usual.
 
 **Google Maps on Android needs an API key.** iOS uses Apple Maps and needs
-nothing. To enable Android maps:
+nothing, so the map appears there in Expo Go and in development builds alike.
+To enable Android maps:
 
 1. Enable **Maps SDK for Android** in Google Cloud Console and create an API key.
 2. Restrict it to package `com.hackathon26.transitguide` plus your debug SHA-1.
@@ -240,7 +325,12 @@ nothing. To enable Android maps:
 4. Rebuild the dev client — the key is injected at build time by the
    `react-native-maps` config plugin in `apps/mobile/app.config.ts`.
 
-Until then, Android renders a blank grid where the map should be.
+Until then an Android development build shows the "Map preview unavailable"
+placeholder plus a "Map off" chip, and logs one `[map]` warning — not a blank
+map. Restarting Metro after editing `.env` is not enough: the key lives in the
+AndroidManifest meta-data, so re-run `npx expo run:android` (add `--clean` if a
+stale `android/` folder already exists, since prebuild is skipped when one is
+present).
 
 ## Repository layout
 
@@ -260,7 +350,9 @@ Run from the repository root:
 
 | Command                | Does                                          |
 | ---------------------- | --------------------------------------------- |
+| `npm start`            | Alias for `npm run mobile`                    |
 | `npm run mobile`       | Start the Expo dev server                     |
+| `npm run mobile:web`   | Start Expo and open the app in a browser      |
 | `npm run mobile:android` | Start Expo and open on Android              |
 | `npm run api`          | Start the API with reload on change           |
 | `npm run import:csir`  | Regenerate `data/seed/` from the CSIR server  |

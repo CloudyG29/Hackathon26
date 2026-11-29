@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "phase": "Phase 0 - preserve the original data",
+  "sourceId": "csir-tshwane-taxi-routes",
+  "retrievedAt": "2026-11-11T22:19:50.396Z",
+  "retrievedBy": "services/api/src/scripts/archive-csir-survey.ts",
+  "source": {
+    "serviceUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Tshwane_Taxi_Routes_shp/FeatureServer",
+    "layerUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0",
+    "layerId": 0,
+    "layerName": "Tshwane Taxi Routes",
+    "publisher": "Council for Scientific and Industrial Research (CSIR), South Africa",
+    "itemId": "e5266beb920e47d9a78241b4b7878eb7",
+    "itemTitle": "Tshwane_Taxi_Routes_shp",
+    "itemModified": null,
+    "itemCreated": null,
+    "serviceVersion": 11.1,
+    "capabilities": "Query",
+    "geometryType": "esriGeometryPolyline",
+    "nativeSrid": 3857,
+    "declaredMaxRecordCount": 2000,
+    "supportedExportFormats": "sqlite,filegdb,shapefile,csv,geojson",
+    "licence": null,
+    "accessInformation": null,
+    "description": null
+  },
+  "observations": {
+    "featureCount": 661,
+    "exceededTransferLimit": false,
+    "geojsonFeatureCount": 661,
+    "attributeFieldCount": 50,
+    "geometryPointCount": 129563,
+    "multiPathFeatures": 57,
+    "routeIdCount": 169,
+    "associationCount": 30,
+    "trackIdMin": 40001,
+    "trackIdMax": 40672,
+    "surveyDateMin": "2018-12-05",
+    "surveyDateMax": "2019-03-05",
+    "surveyDates": [
+      {
+        "date": "2018-12-05",
+        "observations": 31
+      },
+      {
+        "date": "2018-12-07",
+        "observations": 49
+      },
+      {
+        "date": "2019-01-24",
+        "observations": 71
+      },
+      {
+        "date": "2019-01-31",
+        "observations": 100
+      },
+      {
+        "date": "2019-02-06",
+        "observations": 96
+      },
+      {
+        "date": "2019-02-07",
+        "observations": 65
+      },
+      {
+        "date": "2019-02-12",
+        "observations": 32
+      },
+      {
+        "date": "2019-02-14",
+        "observations": 59
+      },
+      {
+        "date": "2019-02-26",
+        "observations": 102
+      },
+      {
+        "date": "2019-03-05",
+        "observations": 56
+      }
+    ]
+  },
+  "surveyWindow": {
+    "from": "2018-12-05",
+    "to": "2019-03-05"
+  },
+  "fieldManifest": [
+    {
+      "name": "fid",
+      "type": "esriFieldTypeOID",
+      "alias": "fid",
+      "length": 4,
+      "nullable": false
+    },
+    {
+      "name": "regionname",
+      "type": "esriFieldTypeString",
+      "alias": "REGIONNAME",
+      "length": 50,
+      "nullable": true
+    },
+    {
+      "name": "region_id",
+      "type": "esriFieldTypeInteger",
+      "alias": "REGION_ID",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "assoc_id",
+      "type": "esriFieldTypeInteger",
+      "alias": "ASSOC_ID",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "assocname",
+      "type": "esriFieldTypeString",
+      "alias": "ASSOCNAME",
+      "length": 200,
+      "nullable": true
+    },
+    {
+      "name": "route_id",
+      "type": "esriFieldTypeString",
+      "alias": "ROUTE_ID",
+      "length": 10,
+      "nullable": true
+    },
+    {
+      "name": "shapeno",
+      "type": "esriFieldTypeString",
+      "alias": "SHAPENO",
+      "length": 10,
+      "nullable": true
+    },
+    {
+      "name": "surveydate",
+      "type": "esriFieldTypeDate",
+      "alias": "SURVEYDATE",
+      "length": 29,
+      "nullable": true
+    },
+    {
+      "name": "dayofweek",
+      "type": "esriFieldTypeString",
+      "alias": "DAYOFWEEK",
+      "length": 10,
+      "nullable": true
+    },
+    {
+      "name": "originname",
+      "type": "esriFieldTypeString",
+      "alias": "ORIGINNAME",
+      "length": 200,
+      "nullable": true
+    },
+    {
+      "name": "originpnt",
+      "type": "esriFieldTypeString",
+      "alias": "ORIGINPNT",
+      "length": 200,
+      "nullable": true
+    },
+    {
+      "name": "origintype",
+      "type": "esriFieldTypeString",
+      "alias": "ORIGINTYPE",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "destname",
+      "type": "esriFieldTypeString",
+      "alias": "DESTNAME",
+      "length": 200,
+      "nullable": true
+    },
+    {
+      "name": "destpnt",
+      "type": "esriFieldTypeString",
+      "alias": "DESTPNT",
+      "length": 200,
+      "nullable": true
+    },
+    {
+      "name": "desttype",
+      "type": "esriFieldTypeString",
+      "alias": "DESTTYPE",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "vianame",
+      "type": "esriFieldTypeString",
+      "alias": "VIANAME",
+      "length": 200,
+      "nullable": true
+    },
+    {
+      "name": "trnsferpnt",
+      "type": "esriFieldTypeString",
+      "alias": "TRNSFERPNT",
+      "length": 200,
+      "nullable": true
+    },
+    {
+      "name": "originmuni",
+      "type": "esriFieldTypeString",
+      "alias": "ORIGINMUNI",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "destmuni",
+      "type": "esriFieldTypeString",
+      "alias": "DESTMUNI",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "assocroute",
+      "type": "esriFieldTypeString",
+      "alias": "ASSOCROUTE",
+      "length": 200,
+      "nullable": true
+    },
+    {
+      "name": "noassoc",
+      "type": "esriFieldTypeInteger",
+      "alias": "NOASSOC",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "noofvehs",
+      "type": "esriFieldTypeInteger",
+      "alias": "NOOFVEHS",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "noofseats",
+      "type": "esriFieldTypeInteger",
+      "alias": "NOOFSEATS",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "period",
+      "type": "esriFieldTypeInteger",
+      "alias": "PERIOD",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "routeleg",
+      "type": "esriFieldTypeInteger",
+      "alias": "ROUTELEG",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "fare",
+      "type": "esriFieldTypeDouble",
+      "alias": "FARE",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "alt_fare1",
+      "type": "esriFieldTypeDouble",
+      "alias": "ALT_FARE1",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "alt_fare2",
+      "type": "esriFieldTypeDouble",
+      "alias": "ALT_FARE2",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "alt_fare3",
+      "type": "esriFieldTypeDouble",
+      "alias": "ALT_FARE3",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "alt_fare4",
+      "type": "esriFieldTypeDouble",
+      "alias": "ALT_FARE4",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "routelengt",
+      "type": "esriFieldTypeDouble",
+      "alias": "ROUTELENGT",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "category",
+      "type": "esriFieldTypeString",
+      "alias": "CATEGORY",
+      "length": 50,
+      "nullable": true
+    },
+    {
+      "name": "shapefile",
+      "type": "esriFieldTypeString",
+      "alias": "SHAPEFILE",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "shpname",
+      "type": "esriFieldTypeString",
+      "alias": "SHPNAME",
+      "length": 50,
+      "nullable": true
+    },
+    {
+      "name": "matchid",
+      "type": "esriFieldTypeInteger",
+      "alias": "MATCHID",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "trackid",
+      "type": "esriFieldTypeInteger",
+      "alias": "TRACKID",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "spo_featur",
+      "type": "esriFieldTypeInteger",
+      "alias": "SPO_FEATUR",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "spo_sp_nm",
+      "type": "esriFieldTypeString",
+      "alias": "SPO_SP_NM",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "spo_mp_nm",
+      "type": "esriFieldTypeString",
+      "alias": "SPO_MP_NM",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "spo_mn_nm",
+      "type": "esriFieldTypeString",
+      "alias": "SPO_MN_NM",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "spo_dc_nm",
+      "type": "esriFieldTypeString",
+      "alias": "SPO_DC_NM",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "spo_label",
+      "type": "esriFieldTypeString",
+      "alias": "SPO_LABEL",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "spd_featur",
+      "type": "esriFieldTypeInteger",
+      "alias": "SPD_FEATUR",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "spd_sp_nm",
+      "type": "esriFieldTypeString",
+      "alias": "SPD_SP_NM",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "spd_mp_nm",
+      "type": "esriFieldTypeString",
+      "alias": "SPD_MP_NM",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "spd_mn_nm",
+      "type": "esriFieldTypeString",
+      "alias": "SPD_MN_NM",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "spd_dc_nm",
+      "type": "esriFieldTypeString",
+      "alias": "SPD_DC_NM",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "spd_label",
+      "type": "esriFieldTypeString",
+      "alias": "SPD_LABEL",
+      "length": 100,
+      "nullable": true
+    },
+    {
+      "name": "shape_leng",
+      "type": "esriFieldTypeDouble",
+      "alias": "Shape_Leng",
+      "length": null,
+      "nullable": true
+    },
+    {
+      "name": "SHAPE__Length",
+      "type": "esriFieldTypeDouble",
+      "alias": "SHAPE__Length",
+      "length": null,
+      "nullable": true
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "count.json",
+      "label": "feature count",
+      "requestUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+      "bytes": 14,
+      "sha256": "250d74cf9496b88217dde897fd73528170504b3f3532e3aa4fd94b1a884dbc57"
+    },
+    {
+      "file": "item-info.json",
+      "label": "service itemInfo: licence, access notes, title",
+      "requestUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/info/itemInfo?f=json",
+      "bytes": 605,
+      "sha256": "e525955efb16e3a1f905dfcfffeed59d11aaab202a1edae3485e22acacea4d56"
+    },
+    {
+      "file": "layer-0.json",
+      "label": "layer metadata (50 field definitions, extent, capabilities)",
+      "requestUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0?f=json",
+      "bytes": 13830,
+      "sha256": "a814b4c03a12662413daded1ad7f77018d9c3a93944bbb893d38333e72821296"
+    },
+    {
+      "file": "observations-native-3857.json",
+      "label": "all observations, native Web Mercator (102100), full precision geometry",
+      "requestUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=102100&f=json&resultRecordCount=2000",
+      "bytes": 6009248,
+      "sha256": "5d627c315a791849fc913f0fc587fe5fba535c669b926030c1d3ff90150b82e4"
+    },
+    {
+      "file": "observations-wgs84-4326.geojson",
+      "label": "all observations, WGS84 GeoJSON - same 661 records, second coordinate system",
+      "requestUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Tshwane_Taxi_Routes_shp/FeatureServer/0/query?where=1%3D1&outFields=*&returnGeometry=true&outSR=4326&f=geojson&geometryPrecision=6",
+      "bytes": 6068616,
+      "sha256": "a26bb19053bfd9f300d1f80edb43dc03b0416f4466702b77f62609f34c10478b"
+    },
+    {
+      "file": "service.json",
+      "label": "FeatureServer root metadata",
+      "requestUrl": "https://pta-gis-2-web1.csir.co.za/server2/rest/services/Hosted/Tshwane_Taxi_Routes_shp/FeatureServer?f=json",
+      "bytes": 1769,
+      "sha256": "22b6e959c077ccae1fd941ff142bae89f4a725e40eaf3914a6b90f689202daae"
+    }
+  ],
+  "checksumFile": "csir-tshwane-taxi-routes/CHECKSUMS.sha256",
+  "archiveBytes": 12094082,
+  "archiveSha256": "85f0eb5989ba3d45fe86d890c70a7b59da491c329fcf8ecfd000cdb718d44666",
+  "archiveSha256Meaning": "sha256 of CHECKSUMS.sha256, i.e. a single digest over every artifact hash in the archive.",
+  "caveats": [
+    "The service is query-only (capabilities: Query) and publishes no description, summary, licence or access notes; absence of a licence is recorded as null, not assumed. The ArcGIS portal item behind it is not anonymously readable, so the service itemInfo resource is archived as the authoritative metadata record.",
+    "SURVEYDATE is the only date field and arrives as epoch milliseconds at midnight UTC. It is the survey date, not a validity or revision date.",
+    "NOOFVEHS is 0 in every row, so fleet size is not observed by this survey even though the column exists.",
+    "VIANAME (604 of 661) and TRNSFERPNT (587 of 661) hold a single space instead of null. Blanks are archived and stored verbatim and flagged as blank; they are never coerced to null, because \"not recorded\" and \"recorded as empty\" are different claims.",
+    "CATEGORY carries the source typo \"Long Distactance >=101km\" and DESTMUNI carries \"Cityr of Tshwane\". Both are archived unedited.",
+    "Both observation payloads carry all 50 attributes, so they are redundant on attributes and differ only in geometry: the native 102100 extract and the WGS84 export are the same trace in two coordinate systems.",
+    "The GeoJSON document carries no crs member (RFC 7946 default). EPSG:4326 is asserted from the explicit outSR=4326 request parameter, not from the payload itself.",
+    "geometryPrecision=6 was requested for the WGS84 export but the server returned full precision (up to 14 decimal places), so the re-projection is not rounded. Phase 1 confirms this by inverse-projecting the native paths: worst endpoint deviation is below a millimetre.",
+    "ROUTELEG is a survey grouping code (1 or 2). It is not a direction flag: 19 records marked routeleg 2 do not leave the leg-1 destination, and one route_id can hold two unrelated pairs.",
+    "No field states whether a surveyed service still runs. Operational status is unknown for every row and must never be inferred from presence in this extract.",
+    "Re-fetching later may return different bytes. Never edit an archived file: a new extract gets its own archive and its own survey_source row."
+  ]
+}

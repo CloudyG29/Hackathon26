@@ -1,0 +1,208 @@
+{
+  "note": "Canonical demo dataset. These are the rows that were live in Supabase on 2026-11-26, exported here so the deployed corridor is reproducible from the repo. `npm run seed:db --workspace @hackathon26/api` rebuilds ranks, routes and demand_signals from this file; the mobile sample fixtures mirror it. Geometry is a coarse rank-to-rank trace (3-7 vertices), not surveyed road centrelines. The CSIR Tshwane corpus in data/seed is NOT seeded from here and is not clean enough to deploy.",
+  "capturedAt": "2026-11-26",
+  "ranks": [
+    {
+      "id": "rank-bree",
+      "name": "Bree Street Taxi Rank",
+      "area": "Johannesburg CBD",
+      "city": "Johannesburg",
+      "location": { "latitude": -26.2015, "longitude": 28.0375 }
+    },
+    {
+      "id": "rank-noord",
+      "name": "MTN Noord Taxi Rank",
+      "area": "Johannesburg CBD",
+      "city": "Johannesburg",
+      "location": { "latitude": -26.2008, "longitude": 28.0468 }
+    },
+    {
+      "id": "rank-rosebank",
+      "name": "Rosebank Taxi Rank",
+      "area": "Rosebank",
+      "city": "Johannesburg",
+      "location": { "latitude": -26.1467, "longitude": 28.0416 }
+    },
+    {
+      "id": "rank-sandton",
+      "name": "Sandton Taxi Rank",
+      "area": "Sandton",
+      "city": "Johannesburg",
+      "location": { "latitude": -26.1076, "longitude": 28.0567 }
+    },
+    {
+      "id": "rank-bara",
+      "name": "Baragwanath Taxi Rank",
+      "area": "Soweto",
+      "city": "Johannesburg",
+      "location": { "latitude": -26.261, "longitude": 27.943 }
+    }
+  ],
+  "routes": [
+    {
+      "id": "rt-bara-bree",
+      "fromRankId": "rank-bara",
+      "toRankId": "rank-bree",
+      "fareZar": 22,
+      "estimatedMinutes": 30,
+      "isBlocked": false,
+      "path": [
+        { "latitude": -26.261, "longitude": 27.943 },
+        { "latitude": -26.2545, "longitude": 27.961 },
+        { "latitude": -26.245, "longitude": 27.9825 },
+        { "latitude": -26.231, "longitude": 28.005 },
+        { "latitude": -26.216, "longitude": 28.0215 },
+        { "latitude": -26.206, "longitude": 28.031 },
+        { "latitude": -26.2015, "longitude": 28.0375 }
+      ]
+    },
+    {
+      "id": "rt-bree-bara",
+      "fromRankId": "rank-bree",
+      "toRankId": "rank-bara",
+      "fareZar": 22,
+      "estimatedMinutes": 30,
+      "isBlocked": false,
+      "path": [
+        { "latitude": -26.2015, "longitude": 28.0375 },
+        { "latitude": -26.206, "longitude": 28.031 },
+        { "latitude": -26.216, "longitude": 28.0215 },
+        { "latitude": -26.231, "longitude": 28.005 },
+        { "latitude": -26.245, "longitude": 27.9825 },
+        { "latitude": -26.2545, "longitude": 27.961 },
+        { "latitude": -26.261, "longitude": 27.943 }
+      ]
+    },
+    {
+      "id": "rt-bree-noord",
+      "fromRankId": "rank-bree",
+      "toRankId": "rank-noord",
+      "fareZar": 10,
+      "estimatedMinutes": 8,
+      "isBlocked": false,
+      "path": [
+        { "latitude": -26.2015, "longitude": 28.0375 },
+        { "latitude": -26.2012, "longitude": 28.042 },
+        { "latitude": -26.2008, "longitude": 28.0468 }
+      ]
+    },
+    {
+      "id": "rt-bree-rosebank",
+      "fromRankId": "rank-bree",
+      "toRankId": "rank-rosebank",
+      "fareZar": 18,
+      "estimatedMinutes": 20,
+      "isBlocked": false,
+      "path": [
+        { "latitude": -26.2015, "longitude": 28.0375 },
+        { "latitude": -26.1915, "longitude": 28.0355 },
+        { "latitude": -26.179, "longitude": 28.0368 },
+        { "latitude": -26.1655, "longitude": 28.0385 },
+        { "latitude": -26.1545, "longitude": 28.0402 },
+        { "latitude": -26.1467, "longitude": 28.0416 }
+      ]
+    },
+    {
+      "id": "rt-noord-bree",
+      "fromRankId": "rank-noord",
+      "toRankId": "rank-bree",
+      "fareZar": 10,
+      "estimatedMinutes": 8,
+      "isBlocked": false,
+      "path": [
+        { "latitude": -26.2008, "longitude": 28.0468 },
+        { "latitude": -26.2012, "longitude": 28.042 },
+        { "latitude": -26.2015, "longitude": 28.0375 }
+      ]
+    },
+    {
+      "id": "rt-noord-sandton",
+      "fromRankId": "rank-noord",
+      "toRankId": "rank-sandton",
+      "fareZar": 35,
+      "estimatedMinutes": 25,
+      "isBlocked": false,
+      "path": [
+        { "latitude": -26.2008, "longitude": 28.0468 },
+        { "latitude": -26.188, "longitude": 28.052 },
+        { "latitude": -26.169, "longitude": 28.0595 },
+        { "latitude": -26.148, "longitude": 28.065 },
+        { "latitude": -26.124, "longitude": 28.0665 },
+        { "latitude": -26.112, "longitude": 28.0615 },
+        { "latitude": -26.1076, "longitude": 28.0567 }
+      ]
+    },
+    {
+      "id": "rt-rose-sandton",
+      "fromRankId": "rank-rosebank",
+      "toRankId": "rank-sandton",
+      "fareZar": 15,
+      "estimatedMinutes": 15,
+      "isBlocked": false,
+      "path": [
+        { "latitude": -26.1467, "longitude": 28.0416 },
+        { "latitude": -26.137, "longitude": 28.0455 },
+        { "latitude": -26.1265, "longitude": 28.0502 },
+        { "latitude": -26.116, "longitude": 28.0538 },
+        { "latitude": -26.1076, "longitude": 28.0567 }
+      ]
+    },
+    {
+      "id": "rt-rosebank-bree",
+      "fromRankId": "rank-rosebank",
+      "toRankId": "rank-bree",
+      "fareZar": 18,
+      "estimatedMinutes": 20,
+      "isBlocked": false,
+      "path": [
+        { "latitude": -26.1467, "longitude": 28.0416 },
+        { "latitude": -26.1545, "longitude": 28.0402 },
+        { "latitude": -26.1655, "longitude": 28.0385 },
+        { "latitude": -26.179, "longitude": 28.0368 },
+        { "latitude": -26.1915, "longitude": 28.0355 },
+        { "latitude": -26.2015, "longitude": 28.0375 }
+      ]
+    },
+    {
+      "id": "rt-sandton-noord",
+      "fromRankId": "rank-sandton",
+      "toRankId": "rank-noord",
+      "fareZar": 35,
+      "estimatedMinutes": 25,
+      "isBlocked": false,
+      "path": [
+        { "latitude": -26.1076, "longitude": 28.0567 },
+        { "latitude": -26.112, "longitude": 28.0615 },
+        { "latitude": -26.124, "longitude": 28.0665 },
+        { "latitude": -26.148, "longitude": 28.065 },
+        { "latitude": -26.169, "longitude": 28.0595 },
+        { "latitude": -26.188, "longitude": 28.052 },
+        { "latitude": -26.2008, "longitude": 28.0468 }
+      ]
+    },
+    {
+      "id": "rt-sandton-rose",
+      "fromRankId": "rank-sandton",
+      "toRankId": "rank-rosebank",
+      "fareZar": 15,
+      "estimatedMinutes": 15,
+      "isBlocked": false,
+      "path": [
+        { "latitude": -26.1076, "longitude": 28.0567 },
+        { "latitude": -26.116, "longitude": 28.0538 },
+        { "latitude": -26.1265, "longitude": 28.0502 },
+        { "latitude": -26.137, "longitude": 28.0455 },
+        { "latitude": -26.1467, "longitude": 28.0416 }
+      ]
+    }
+  ],
+  "demandNote": "Synthetic demo taps (user_id demo_seed), because there are no real commuters yet. `occurrences` taps per route are spread evenly from seeding time back over `windowHours`, so GET /demand?hours=24 always returns a hot corridor instead of stale timestamps.",
+  "demandSignals": [
+    { "id": "dsig-demo-bara-bree", "routeId": "rt-bara-bree", "occurrences": 11, "windowHours": 24 },
+    { "id": "dsig-demo-bree-bara", "routeId": "rt-bree-bara", "occurrences": 6, "windowHours": 24 },
+    { "id": "dsig-demo-bree-rosebank", "routeId": "rt-bree-rosebank", "occurrences": 8, "windowHours": 24 },
+    { "id": "dsig-demo-rose-sandton", "routeId": "rt-rose-sandton", "occurrences": 5, "windowHours": 24 },
+    { "id": "dsig-demo-sandton-rose", "routeId": "rt-sandton-rose", "occurrences": 4, "windowHours": 24 },
+    { "id": "dsig-demo-noord-bree", "routeId": "rt-noord-bree", "occurrences": 3, "windowHours": 24 }
+  ]
+}
