@@ -19,10 +19,12 @@
  * itself — set EXPO_PUBLIC_USE_SAMPLE_DATA=true (see .env.example) and plans
  * come from the seeded fixtures, always labelled as sample data on screen.
  *
- * Default base URL: the Android emulator cannot reach the dev machine via
- * localhost, so it gets the 10.0.2.2 host alias instead (see .env.example).
+ * Default base URL: whatever host served the JS bundle, because that is the
+ * only address a physical phone has proven it can reach the dev machine on.
+ * The platform aliases remain the fallback (see resolveApiBaseUrl).
  */
 
+import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import type {
   DemandSummaryResponse,
@@ -49,9 +51,46 @@ export const SAMPLE_DATA = process.env.EXPO_PUBLIC_USE_SAMPLE_DATA === 'true';
  */
 const REQUEST_TIMEOUT_MS = 10_000;
 
-export const apiBaseUrl =
-  process.env.EXPO_PUBLIC_API_URL ??
-  (Platform.OS === 'android' ? 'http://10.0.2.2:4000' : 'http://localhost:4000');
+/** Port services/api listens on in development (PORT in services/api/.env). */
+const API_PORT = 4000;
+
+/**
+ * Host Metro served this bundle from, i.e. the machine running `expo start`.
+ *
+ * A physical phone is the case that matters: 10.0.2.2 is the Android
+ * emulator's host alias (nowhere on a handset) and localhost is the handset
+ * itself, so neither platform default reaches the API. The host that delivered
+ * the bundle is already proven reachable from the device, so the API sits on
+ * the same host, one port over.
+ *
+ * Only a bare IPv4 literal is trusted. A tunneled dev server reports a remote
+ * *.exp.direct host that cannot serve the local API, so that case falls back
+ * to the platform default instead of inventing a host. Also null outside
+ * development, where the embedded config carries no hostUri.
+ */
+function devServerHost(): string | null {
+  const hostUri = Constants.expoConfig?.hostUri;
+  if (!hostUri) return null;
+  // "<host>:<port>" — drop any scheme and the Metro port.
+  const [host] = hostUri.replace(/^[a-z]+:\/\//i, '').split(':');
+  if (host === undefined || !/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) return null;
+  return host;
+}
+
+/**
+ * EXPO_PUBLIC_API_URL wins when set (a deployed API, or a LAN IP the dev
+ * server host cannot supply); otherwise the dev server host, otherwise the
+ * per-platform localhost alias.
+ */
+export const apiBaseUrl = resolveApiBaseUrl();
+
+function resolveApiBaseUrl(): string {
+  const configured = process.env.EXPO_PUBLIC_API_URL;
+  if (configured) return configured;
+
+  const host = devServerHost() ?? (Platform.OS === 'android' ? '10.0.2.2' : 'localhost');
+  return `http://${host}:${API_PORT}`;
+}
 
 // The mobile app speaks the same wire shapes as the backend, straight from
 // the shared package.
