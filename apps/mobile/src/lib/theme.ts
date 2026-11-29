@@ -31,6 +31,9 @@ export const colors = {
   /** Amber family: transfer notes, cash tip. */
   amberText: '#92400E',
   amberBg: '#FEF3C7',
+  /** Orange family: "high demand" badges, deliberately warmer than amber. */
+  demandText: '#9A3412',
+  demandBg: '#FFEDD5',
   /** Green family: origin pins, demand button. */
   green: '#059669',
   greenPressed: '#047857',

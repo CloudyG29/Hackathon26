@@ -4,7 +4,7 @@ import MapView, { Marker, Polyline, PROVIDER_GOOGLE, type Region } from './MapVi
 import type { Leg, Rank } from '@hackathon26/shared';
 import { MODE_COLORS } from '../lib/format';
 import { PIN_COLORS, colors } from '../lib/theme';
-import { hasMapsApiKey, MapFallback } from './mapSupport';
+import { canRenderMap, MapFallback } from './mapSupport';
 
 /** Corridor-level overview: Johannesburg CBD through Mbombela to White River. */
 const CORRIDOR_REGION: Region = {
@@ -15,7 +15,7 @@ const CORRIDOR_REGION: Region = {
 };
 
 /** Re-exported for existing callers; the logic lives in mapSupport so the web bundle can skip this file. */
-export { hasMapsApiKey, MapFallback };
+export { canRenderMap, MapFallback };
 
 const HIGHLIGHT_PIN = colors.accent;
 const DEFAULT_PIN = PIN_COLORS.transfer;
@@ -65,7 +65,7 @@ export function JourneyMap({
     fitToRoute();
   }, [fitToRoute]);
 
-  if (!hasMapsApiKey) {
+  if (!canRenderMap) {
     return <MapFallback />;
   }
 

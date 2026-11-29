@@ -45,9 +45,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type {
-  DemandSignal,
   GeoPoint,
   Leg,
+  LegacyDemandSignal,
   Rank,
   TaxiAssociation,
   TaxiRoute,
@@ -958,7 +958,7 @@ async function main(): Promise<void> {
   issues.zeroFareLegs = issues.zeroFareLegs.filter((legId) => !imputedIds.has(legId));
 
   // --- Synthetic demo demand ----------------------------------------------
-  const demandSignals: DemandSignal[] = [];
+  const demandSignals: LegacyDemandSignal[] = [];
   if (flags.withDemand) {
     const rand = mulberry32(20260926);
     const peakHours = new Set([5, 6, 7, 8, 9, 15, 16, 17, 18]);
@@ -1132,7 +1132,7 @@ async function pushToSupabase(data: {
   sortedRoutes: TaxiRoute[];
   sortedLegs: Leg[];
   fareSnapshots: FareSnapshot[];
-  demandSignals: DemandSignal[];
+  demandSignals: LegacyDemandSignal[];
 }): Promise<void> {
   const supabaseUrl = config.supabaseUrl;
   const serviceKey = config.supabaseServiceRoleKey;

@@ -138,7 +138,7 @@ for CI. Two caveats:
 #### Running on a physical Android phone
 
 Fastest path — Expo Go, no Android SDK needed. `react-native-maps` ships inside
-Expo Go for SDK 57, so the map works there without a Google Maps key.
+Expo Go for SDK 58, so the map works there without a Google Maps key.
 
 ```powershell
 # 1. Tell the phone where the API is (LAN IP, not localhost and not 10.0.2.2)
@@ -155,9 +155,12 @@ npx expo start --go
 ```
 
 Install **Expo Go** from the Play Store, put the phone on the **same Wi-Fi** as
-the PC (phone data off), then scan the QR code from inside Expo Go. Allow
-Node.js through Windows Firewall on private networks when prompted — the phone
-needs both Metro on 8081 and the API on 4000.
+the PC (phone data off), then scan the QR code from inside Expo Go. The Expo Go
+build on the phone must match **SDK 58**: if the CLI warns about a version
+mismatch, update the app from the Play Store before scanning.
+
+Allow Node.js through Windows Firewall on private networks when prompted — the
+phone needs both Metro on 8081 and the API on 4000.
 
 USB instead of Wi-Fi: Expo still talks over the network, but with Android
 platform tools installed you can tunnel both ports, which removes the firewall,
@@ -293,7 +296,7 @@ is available for a quick check.
 
 ### Building the app for the device (needed for a custom maps key)
 
-`react-native-maps` ships inside Expo Go for SDK 57, so the app runs there with
+`react-native-maps` ships inside Expo Go for SDK 58, so the app runs there with
 a working map and no build step — that is the fastest way to demo it. A
 development build is only needed to test the app under its own package name
 (`com.hackathon26.transitguide`) or to inject your own Google Maps key:
@@ -313,7 +316,8 @@ After the dev client is installed, `npm run mobile` from the root reconnects to
 it and you get fast refresh as usual.
 
 **Google Maps on Android needs an API key.** iOS uses Apple Maps and needs
-nothing. To enable Android maps:
+nothing, so the map appears there in Expo Go and in development builds alike.
+To enable Android maps:
 
 1. Enable **Maps SDK for Android** in Google Cloud Console and create an API key.
 2. Restrict it to package `com.hackathon26.transitguide` plus your debug SHA-1.
@@ -321,7 +325,12 @@ nothing. To enable Android maps:
 4. Rebuild the dev client — the key is injected at build time by the
    `react-native-maps` config plugin in `apps/mobile/app.config.ts`.
 
-Until then, Android renders a blank grid where the map should be.
+Until then an Android development build shows the "Map preview unavailable"
+placeholder plus a "Map off" chip, and logs one `[map]` warning — not a blank
+map. Restarting Metro after editing `.env` is not enough: the key lives in the
+AndroidManifest meta-data, so re-run `npx expo run:android` (add `--clean` if a
+stale `android/` folder already exists, since prebuild is skipped when one is
+present).
 
 ## Repository layout
 

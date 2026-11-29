@@ -4,7 +4,7 @@
  * Only reachable when EXPO_PUBLIC_USE_SAMPLE_DATA=true; a failed live request
  * raises instead of landing here. The ranks are derived from the seeded
  * corridor in ./fixtures — never invented here — so every id returned by
- * search is one the fixture planner understands: pick "Hammanskraal Station"
+ * search is one the fixture planner understands: pick "Sandton Taxi Rank"
  * in sample mode and the journey plans end to end for that rank pair.
  */
 

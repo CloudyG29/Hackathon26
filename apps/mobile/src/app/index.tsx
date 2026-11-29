@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Keyboard,
@@ -10,14 +10,23 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import type { TextInputInstance } from 'react-native';
 import MapView, { Marker, Polyline, type Region } from '../components/MapView';
 import { Link } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import type { PlanLeg, PlanPriority, PlanResult, RankSuggestion } from '@hackathon26/shared';
-import { ApiError, planJourney, searchRanks, SAMPLE_DATA, type PlanSource } from '../lib/api';
+import {
+  ApiError,
+  fetchDemand,
+  planJourney,
+  searchRanks,
+  SAMPLE_DATA,
+  type DemandSummaryResponse,
+  type PlanSource,
+} from '../lib/api';
 import { polylineMidpoint } from '../lib/geo';
 import { savePlan } from '../lib/planStore';
-import { hasMapsApiKey, MapFallback } from '../components/mapSupport';
+import { canRenderMap, MapFallback, MapStatusChip } from '../components/mapSupport';
 import { LEG_COLORS, PIN_COLORS, cardShadow, chipShadow, colors, radii } from '../lib/theme';
 
 /**
@@ -25,7 +34,8 @@ import { LEG_COLORS, PIN_COLORS, cardShadow, chipShadow, colors, radii } from '.
  *
  * From/To autocomplete calls GET /ranks?q= — our ranks, matched by rank name
  * or town/city (no Google Places/geocoding). Search calls POST /routes/plan
- * and renders the returned legs on the map.
+ * and renders the returned legs on the map. GET /demand?hours= feeds the
+ * "high demand" badges, opt-in by data: no summary simply means no badges.
  *
  * Layout: MapView fills the entire screen. All UI panels are absolutely
  * positioned floating layers over the map — search panel at the top,
@@ -75,9 +85,22 @@ export default function HomeScreen() {
   const [error, setError] = useState<string | null>(null);
   const [suggestionError, setSuggestionError] = useState<string | null>(null);
   const [searchAttempted, setSearchAttempted] = useState(false);
+  const [demand, setDemand] = useState<DemandSummaryResponse | null>(null);
   const mapRef = useRef<MapView>(null);
   const insets = useSafeAreaInsets();
   const searchIdRef = useRef(0);
+
+  // Demand is loaded once, in the background: badges are decoration on top of
+  // a search that must keep working when the lookup fails (null = no badges).
+  useEffect(() => {
+    let cancelled = false;
+    void fetchDemand().then((summary) => {
+      if (!cancelled) setDemand(summary);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Debounced autocomplete
   useEffect(() => {
@@ -194,6 +217,25 @@ export default function HomeScreen() {
   const hasPlan = Boolean(plan && plan.legs.length > 0);
   const showSheet = hasPlan || searchAttempted || error;
 
+  // Which corridors and ranks the API already judged busy. Unlike a client-side
+  // threshold, these flags come from the same aggregation the API tests cover.
+  const hotCorridors = useMemo(
+    () =>
+      new Set(
+        (demand?.corridors ?? [])
+          .filter((corridor) => corridor.highDemand)
+          .map((corridor) => `${corridor.fromRankId}->${corridor.toRankId}`),
+      ),
+    [demand],
+  );
+  const hotRanks = useMemo(
+    () =>
+      new Set(
+        (demand?.ranks ?? []).filter((rank) => rank.highDemand).map((rank) => rank.rankId),
+      ),
+    [demand],
+  );
+
   // A walk leg is not a taxi: count what the commuter actually boards, and show
   // the total duration whenever every leg reports one.
   const taxiCount = plan ? plan.legs.filter((leg) => leg.mode !== 'walk').length : 0;
@@ -210,14 +252,17 @@ export default function HomeScreen() {
   return (
     <View style={styles.root}>
       {/* ── Full-screen map (sits behind everything) ─────────────────── */}
-      {hasMapsApiKey ? (
+      {canRenderMap ? (
         <MapView ref={mapRef} style={StyleSheet.absoluteFill} initialRegion={INITIAL_REGION}>
+          {/* MapView only draws Marker/Polyline children. Wrapping each leg in a
+              <View> (as this screen used to) makes react-native-maps drop the
+              whole group, so the keys live on Fragments instead. */}
           {plan?.legs.map((leg, index) => {
             const coordinates = leg.path.map((p) => ({ latitude: p.lat, longitude: p.lng }));
             const color = LEG_COLORS[index % LEG_COLORS.length]!;
             const midpoint = polylineMidpoint(leg.path);
             return (
-              <View key={`leg-${index}`}>
+              <Fragment key={`leg-${index}`}>
                 <Polyline
                   coordinates={coordinates}
                   strokeColor={color}
@@ -234,7 +279,7 @@ export default function HomeScreen() {
                     </View>
                   </Marker>
                 )}
-              </View>
+              </Fragment>
             );
           })}
           {stops.map((stop) => (
@@ -267,6 +312,7 @@ export default function HomeScreen() {
             kind="from"
             state={from}
             suggestions={suggestionsFor('from')}
+            hotRankIds={hotRanks}
             loadError={activeField === 'from' ? suggestionError : null}
             focused={activeField === 'from'}
             onFocus={() => setActiveField('from')}
@@ -280,6 +326,7 @@ export default function HomeScreen() {
             kind="to"
             state={to}
             suggestions={suggestionsFor('to')}
+            hotRankIds={hotRanks}
             loadError={activeField === 'to' ? suggestionError : null}
             focused={activeField === 'to'}
             onFocus={() => setActiveField('to')}
@@ -294,6 +341,10 @@ export default function HomeScreen() {
             <Text style={styles.sampleBannerText}>⚠️ Offline sample data — routes here are not live</Text>
           </View>
         )}
+
+        {/* The map fills the screen, so MapFallback is hidden under these
+            panels: state the missing key here instead of leaving a blank map. */}
+        <MapStatusChip />
 
         {/* Priority chips */}
         <ScrollView
@@ -420,6 +471,11 @@ export default function HomeScreen() {
                               <Text style={styles.walkBadgeText}>On foot</Text>
                             </View>
                           )}
+                          {hotCorridors.has(`${leg.fromRankId}->${leg.toRankId}`) && (
+                            <View style={styles.demandBadge}>
+                              <Text style={styles.demandBadgeText}>High demand</Text>
+                            </View>
+                          )}
                           {index < plan.legs.length - 1 && (
                             <View style={styles.transferBadge}>
                               <Text style={styles.transferBadgeText}>Transfer</Text>
@@ -469,6 +525,8 @@ interface EndpointInputProps {
   kind: 'from' | 'to';
   state: EndpointState;
   suggestions: RankSuggestion[];
+  /** Ranks the demand summary flags as busy, badged in the suggestion list. */
+  hotRankIds: ReadonlySet<string>;
   /** Set when the rank lookup itself failed (as opposed to no matches). */
   loadError: string | null;
   focused: boolean;
@@ -481,13 +539,14 @@ function EndpointInput({
   kind,
   state,
   suggestions,
+  hotRankIds,
   loadError,
   focused,
   onFocus,
   onChangeText,
   onPick,
 }: EndpointInputProps) {
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<TextInputInstance>(null);
 
   const clear = () => {
     onChangeText('');
@@ -560,6 +619,11 @@ function EndpointInput({
                   </Text>
                 ) : null}
               </View>
+              {hotRankIds.has(rank.rankId) && (
+                <View style={styles.demandBadge}>
+                  <Text style={styles.demandBadgeText}>High demand</Text>
+                </View>
+              )}
             </Pressable>
           ))}
         </ScrollView>
@@ -862,6 +926,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.greenSoft,
   },
   walkBadgeText: { fontSize: 11, fontWeight: '600', color: colors.greenDark },
+  demandBadge: {
+    borderRadius: radii.pill,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    backgroundColor: colors.demandBg,
+  },
+  demandBadgeText: { fontSize: 11, fontWeight: '600', color: colors.demandText },
   legNames: { fontSize: 13, fontWeight: '600', color: colors.text, lineHeight: 18 },
   legMeta: { fontSize: 11, color: colors.textSecondary },
   transferNote: { fontSize: 11, color: colors.amberText, marginTop: 1 },

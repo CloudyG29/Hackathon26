@@ -13,7 +13,8 @@
     "staging:survey": "tsx src/scripts/import-survey-staging.ts",
     "resolve:survey": "tsx src/scripts/resolve-survey-places.ts",
     "seed:db": "tsx src/scripts/seed-db.ts",
-    "test": "node --import tsx --test src/planner.test.ts",
+    "slice:seed": "tsx src/scripts/slice-local-seed.ts",
+    "test": "node --import tsx --test src/planner.test.ts src/demand.test.ts src/auth.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

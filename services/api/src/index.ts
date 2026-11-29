@@ -3,11 +3,12 @@ import cors from 'cors';
 import express, { type Response } from 'express';
 import { z } from 'zod';
 import type { HealthResponse, PlanPriority, PlanResult } from '@hackathon26/shared';
-import { config, hasSupabaseCredentials } from './config';
+import { config, hasSupabaseCredentials, marshalAuthEnabled } from './config';
 import { probeDatabase } from './db';
 import { describeDataLayerError, errorMessage } from './errors';
 import { PlanError, planRoute } from './planner';
 import { fetchRanks } from './ranks';
+import { requireMarshalToken } from './auth';
 import demandRoutes from './routes/demand';
 import marshalRoutes from './routes/marshal';
 
@@ -27,12 +28,17 @@ const planRequestSchema = z.object({
 const app = express();
 const startedAt = Date.now();
 
-app.use(cors());
+/**
+ * CORS: restricted to CORS_ORIGIN when it is set. Reflecting every origin is a
+ * localhost convenience only — it lets any web page call the marshal endpoints,
+ * which is why the token guard below exists as well.
+ */
+app.use(cors(config.corsOrigins.length > 0 ? { origin: config.corsOrigins } : undefined));
 app.use(express.json());
 
-// Marshal (strike toggles) and commuter-demand endpoints.
+// Commuter demand (open) and marshal operations (operator token).
 app.use('/demand', demandRoutes);
-app.use('/marshal', marshalRoutes);
+app.use('/marshal', requireMarshalToken, marshalRoutes);
 
 /**
  * Liveness plus a real data-layer probe: credentials being configured is not
@@ -128,4 +134,12 @@ app.listen(config.port, () => {
       ? 'Data source: Supabase'
       : 'Data source: none (set SUPABASE_URL + SUPABASE_SECRET_KEY to use Supabase)',
   );
+  if (!marshalAuthEnabled) {
+    console.warn(
+      'Marshal endpoints are open: set MARSHAL_TOKEN in services/api/.env to require the x-marshal-token header.',
+    );
+  }
+  if (config.corsOrigins.length === 0) {
+    console.warn('CORS accepts any origin: set CORS_ORIGIN to a comma-separated list to restrict it.');
+  }
 });

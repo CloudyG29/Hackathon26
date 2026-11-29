@@ -1,3 +1,13 @@
+-- SUPERSEDED by 0004_flat_schema_upserts.sql.
+--
+-- This is the early geography/legs/associations design. The deployed project
+-- and services/api use the flat ranks/routes/demand_signals schema that 0004
+-- reconciles, so do not build new features on the tables below.
+--
+-- It is kept rather than deleted because `supabase db push` refuses to run on a
+-- project with a gap in the migration history; 0004 relaxes the constraints
+-- here instead of replacing them.
+--
 -- Initial schema: ranks, legs, fare history, and the spatial lookup the app needs.
 --
 -- Apply to a hosted project with `supabase db push`, or paste into the

@@ -7,6 +7,12 @@
  *   Request body: { fromRankId, toRankId, priority? }
  *   POST /demand                  -> { message } (one demand signal per call)
  *   Request body: { from_rank_id, to_rank_id }
+ *   GET  /demand?hours=<n>        -> DemandSummaryResponse
+ *   GET  /marshal/routes          -> MarshalRouteListResponse
+ *   PUT  /marshal                 -> MarshalWriteResult
+ *   PATCH /marshal/:id/block      -> MarshalBlockResult
+ *
+ * The marshal calls carry the shared secret in the x-marshal-token header.
  *
  * Live data is the only default: a failed call raises an ApiError the screen
  * turns into a visible message. Sample data is opt-in and never substitutes
@@ -18,8 +24,18 @@
  */
 
 import { Platform } from 'react-native';
-import type { PlanPriority, PlanResult, RankSuggestion } from '@hackathon26/shared';
-import { buildFixturePlan } from './fixtures';
+import type {
+  DemandSummaryResponse,
+  MarshalBlockResult,
+  MarshalRoute,
+  MarshalRouteInput,
+  MarshalRouteListResponse,
+  MarshalWriteResult,
+  PlanPriority,
+  PlanResult,
+  RankSuggestion,
+} from '@hackathon26/shared';
+import { buildFixtureDemand, buildFixturePlan } from './fixtures';
 import { stubSearchRanks } from './stubs';
 
 /** Opt-in offline demo mode. Never enabled implicitly. */
@@ -39,7 +55,17 @@ export const apiBaseUrl =
 
 // The mobile app speaks the same wire shapes as the backend, straight from
 // the shared package.
-export type { PlanPriority, PlanResult, RankSuggestion };
+export type {
+  DemandSummaryResponse,
+  MarshalBlockResult,
+  MarshalRoute,
+  MarshalRouteInput,
+  MarshalRouteListResponse,
+  MarshalWriteResult,
+  PlanPriority,
+  PlanResult,
+  RankSuggestion,
+};
 
 /** Where the currently displayed plan came from, shown as a badge on screen. */
 export type PlanSource = 'api' | 'fixtures';
@@ -125,6 +151,15 @@ function describeBody(body: unknown): string | null {
 
 function isFiniteNumber(value: unknown): value is number {
   return typeof value === 'number' && Number.isFinite(value);
+}
+
+function asRecord(value: unknown): Record<string, unknown> | null {
+  return typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : null;
+}
+
+/** Server-authored extra warnings are advisory; never let them break parsing. */
+function asStringArray(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
 
 function isRankSuggestion(value: unknown): value is RankSuggestion {
@@ -229,4 +264,159 @@ export async function reportDemand(fromRankId: string, toRankId: string): Promis
   } catch {
     return false;
   }
+}
+
+function isDemandCorridor(value: unknown): boolean {
+  const corridor = asRecord(value);
+  return Boolean(
+    corridor &&
+      typeof corridor.fromRankId === 'string' &&
+      typeof corridor.toRankId === 'string' &&
+      isFiniteNumber(corridor.signals) &&
+      typeof corridor.highDemand === 'boolean',
+  );
+}
+
+function isDemandRank(value: unknown): boolean {
+  const rank = asRecord(value);
+  return Boolean(
+    rank &&
+      typeof rank.rankId === 'string' &&
+      isFiniteNumber(rank.signals) &&
+      typeof rank.highDemand === 'boolean',
+  );
+}
+
+/**
+ * Shape check for GET /demand. The badge only reads the flags, but a payload
+ * with the wrong keys would badge the wrong corridor, so the fields it reads
+ * are required rather than defaulted.
+ */
+function isDemandSummary(value: unknown): value is DemandSummaryResponse {
+  const summary = asRecord(value);
+  if (!summary) return false;
+  return (
+    isFiniteNumber(summary.windowHours) &&
+    isFiniteNumber(summary.totalSignals) &&
+    isFiniteNumber(summary.highDemandThreshold) &&
+    Array.isArray(summary.corridors) &&
+    summary.corridors.every(isDemandCorridor) &&
+    Array.isArray(summary.ranks) &&
+    summary.ranks.every(isDemandRank)
+  );
+}
+
+/**
+ * Current demand across the network. Returns null instead of raising: demand
+ * is decoration on a journey that is already planned, and a failed lookup must
+ * not replace a working plan with an error screen. A null here means "no badge".
+ */
+export async function fetchDemand(hours = 24): Promise<DemandSummaryResponse | null> {
+  if (SAMPLE_DATA) return buildFixtureDemand(hours);
+  try {
+    const response = await request(`/demand?hours=${hours}`);
+    if (response.status !== 200) return null;
+    return isDemandSummary(response.body) ? response.body : null;
+  } catch {
+    return null;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Marshal console. These calls do raise on failure: the operator is staring at
+// the result of the write and needs to know it did not land.
+// ---------------------------------------------------------------------------
+
+/** Header carrying the shared secret (MARSHAL_TOKEN in services/api/.env). */
+const MARSHAL_TOKEN_HEADER = 'x-marshal-token';
+
+function marshalHeaders(token: string): Record<string, string> {
+  return { [MARSHAL_TOKEN_HEADER]: token.trim() };
+}
+
+function isMarshalRoute(value: unknown): boolean {
+  const route = asRecord(value);
+  return Boolean(
+    route &&
+      typeof route.id === 'string' &&
+      typeof route.fromRankId === 'string' &&
+      typeof route.toRankId === 'string' &&
+      isFiniteNumber(route.fareZar) &&
+      isFiniteNumber(route.minutes) &&
+      typeof route.isBlocked === 'boolean' &&
+      typeof route.hasPath === 'boolean',
+  );
+}
+
+/** Every route the marshals manage, with the capabilities the DB actually has. */
+export async function listMarshalRoutes(token: string): Promise<MarshalRouteListResponse> {
+  const response = await request('/marshal/routes', { headers: marshalHeaders(token) });
+  if (response.status !== 200) throw httpFailure('/marshal/routes', response);
+
+  const body = asRecord(response.body);
+  const capabilities = asRecord(body?.capabilities);
+  if (!body || !capabilities || !Array.isArray(body.routes) || !body.routes.every(isMarshalRoute)) {
+    throw new ApiError('invalid-response', 'GET /marshal/routes returned an unreadable route list', 200);
+  }
+  return {
+    routes: body.routes as MarshalRoute[],
+    capabilities: {
+      hasSource: capabilities.hasSource === true,
+      hasUpdatedAt: capabilities.hasUpdatedAt === true,
+    },
+  };
+}
+
+/** Create or update one directed route. The API generates the id when absent. */
+export async function saveMarshalRoute(
+  token: string,
+  input: MarshalRouteInput,
+): Promise<MarshalWriteResult> {
+  const response = await request('/marshal', {
+    method: 'PUT',
+    headers: marshalHeaders(token),
+    body: JSON.stringify(input),
+  });
+  if (response.status !== 200) throw httpFailure('/marshal', response);
+
+  const body = asRecord(response.body);
+  if (!body || typeof body.id !== 'string') {
+    throw new ApiError('invalid-response', 'PUT /marshal did not return the saved route id', 200);
+  }
+  return {
+    message: typeof body.message === 'string' ? body.message : 'Route saved',
+    id: body.id,
+    warnings: asStringArray(body.warnings),
+  };
+}
+
+/**
+ * Toggle a strike block. Defaults to scope 'both' because a blocked service is
+ * not direction-specific; pass 'one' for a genuine one-way closure.
+ */
+export async function setRouteBlocked(
+  token: string,
+  routeId: string,
+  isBlocked: boolean,
+  scope: 'both' | 'one' = 'both',
+): Promise<MarshalBlockResult> {
+  const path = `/marshal/${encodeURIComponent(routeId)}/block`;
+  const query = scope === 'one' ? '?scope=one' : '';
+  const response = await request(`${path}${query}`, {
+    method: 'PATCH',
+    headers: marshalHeaders(token),
+    body: JSON.stringify({ is_blocked: isBlocked }),
+  });
+  if (response.status !== 200) throw httpFailure(path, response);
+
+  const body = asRecord(response.body);
+  if (!body || !Array.isArray(body.updatedIds)) {
+    throw new ApiError('invalid-response', `${path} did not report which rows changed`, 200);
+  }
+  return {
+    message: typeof body.message === 'string' ? body.message : 'Route block status updated',
+    scope: body.scope === 'one' ? 'one' : 'both',
+    updatedIds: asStringArray(body.updatedIds),
+    warnings: asStringArray(body.warnings),
+  };
 }

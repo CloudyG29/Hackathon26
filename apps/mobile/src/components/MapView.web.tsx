@@ -7,8 +7,8 @@ import { StyleSheet, View } from 'react-native';
  * class (so `useRef<MapView>` and the imperative map calls still typecheck),
  * plus <Marker>/<Polyline>, which render nothing.
  *
- * In practice the browser never shows a map: `hasMapsApiKey` is false outside
- * Expo Go and a development build, so screens render <MapFallback> instead.
+ * In practice the browser never shows a map: `canRenderMap` is false on web, so
+ * screens render <MapFallback> instead.
  */
 
 export interface Region {

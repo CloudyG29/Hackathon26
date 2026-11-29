@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import MapView, { Marker, Polyline } from '../components/MapView';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Link, router } from 'expo-router';
@@ -7,9 +7,9 @@ import type { GeoPoint, PlanLeg } from '@hackathon26/shared';
 import { formatZar } from '../lib/format';
 import { distanceMetres, polylineMidpoint, regionForPath } from '../lib/geo';
 import { loadPlan } from '../lib/planStore';
-import { reportDemand } from '../lib/api';
+import { fetchDemand, reportDemand, type DemandSummaryResponse } from '../lib/api';
 import { useCurrentLocation } from '../hooks/useCurrentLocation';
-import { hasMapsApiKey, MapFallback } from '../components/mapSupport';
+import { canRenderMap, MapFallback } from '../components/mapSupport';
 import { LEG_COLORS, PIN_COLORS, cardShadow, chipShadow, colors, radii } from '../lib/theme';
 import { ScreenHeader } from '../components/ScreenHeader';
 
@@ -58,12 +58,15 @@ function LegRow({
   index,
   isLast,
   active,
+  highDemand,
   onPress,
 }: {
   leg: PlanLeg;
   index: number;
   isLast: boolean;
   active: boolean;
+  /** GET /demand flagged this corridor as busy. */
+  highDemand: boolean;
   onPress: () => void;
 }) {
   const color = LEG_COLORS[index % LEG_COLORS.length]!;
@@ -91,6 +94,11 @@ function LegRow({
           {isWalk && (
             <View style={styles.walkBadge}>
               <Text style={styles.walkBadgeText}>On foot</Text>
+            </View>
+          )}
+          {highDemand && (
+            <View style={styles.demandBadge}>
+              <Text style={styles.demandBadgeText}>High demand</Text>
             </View>
           )}
           {active && (
@@ -139,6 +147,7 @@ function LegRow({
 export default function RouteScreen() {
   const saved = loadPlan();
   const [demandState, setDemandState] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
+  const [demand, setDemand] = useState<DemandSummaryResponse | null>(null);
   const [activeLeg, setActiveLeg] = useState<number | null>(null);
   /** Commuter-chosen drop-off point, set by long-pressing the map. */
   const [dropoff, setDropoff] = useState<GeoPoint | null>(null);
@@ -175,6 +184,28 @@ export default function RouteScreen() {
     // Mount only: the saved plan does not change while this screen is open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Demand badges. Loaded here, above the "plan expired" early return, both so
+  // the hook order is stable and so the badges are ready by first paint.
+  useEffect(() => {
+    let cancelled = false;
+    void fetchDemand().then((summary) => {
+      if (!cancelled) setDemand(summary);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const hotCorridors = useMemo(
+    () =>
+      new Set(
+        (demand?.corridors ?? [])
+          .filter((corridor) => corridor.highDemand)
+          .map((corridor) => `${corridor.fromRankId}->${corridor.toRankId}`),
+      ),
+    [demand],
+  );
 
   const goBack = () => {
     if (router.canGoBack()) router.back();
@@ -286,7 +317,7 @@ export default function RouteScreen() {
 
         {/* Map */}
         <View style={styles.mapWrap}>
-          {hasMapsApiKey ? (
+          {canRenderMap ? (
             <MapView
               ref={mapRef}
               style={styles.map}
@@ -298,6 +329,8 @@ export default function RouteScreen() {
               showsMyLocationButton={permissionGranted}
               onLongPress={(event) => setDropoff(event.nativeEvent.coordinate)}
             >
+              {/* MapView only draws Marker/Polyline children; keys sit on
+                  Fragments because a <View> wrapper hides the whole group. */}
               {plan.legs.map((leg, index) => {
                 const coordinates = leg.path.map((p) => ({ latitude: p.lat, longitude: p.lng }));
                 const color = LEG_COLORS[index % LEG_COLORS.length]!;
@@ -307,7 +340,7 @@ export default function RouteScreen() {
                 // visible but recede so the current taxi is unmistakable.
                 const dimmed = activeLeg !== null && !focused;
                 return (
-                  <View key={`leg-${index}`}>
+                  <Fragment key={`leg-${index}`}>
                     <Polyline
                       coordinates={coordinates}
                       strokeColor={dimmed ? withOpacity(color, 0.35) : color}
@@ -325,7 +358,7 @@ export default function RouteScreen() {
                         </View>
                       </Marker>
                     ) : null}
-                  </View>
+                  </Fragment>
                 );
               })}
               {plan.legs.map((leg, index) => {
@@ -333,7 +366,7 @@ export default function RouteScreen() {
                 const end = leg.path[leg.path.length - 1];
                 const lastLeg = index === plan.legs.length - 1;
                 return (
-                  <View key={`stops-${index}`}>
+                  <Fragment key={`stops-${index}`}>
                     {start ? (
                       <Marker
                         coordinate={{ latitude: start.lat, longitude: start.lng }}
@@ -348,7 +381,7 @@ export default function RouteScreen() {
                         pinColor={PIN_COLORS.end}
                       />
                     ) : null}
-                  </View>
+                  </Fragment>
                 );
               })}
               {dropoff ? (
@@ -365,7 +398,7 @@ export default function RouteScreen() {
           )}
 
           {/* Live-position overlay: distance to the chosen stop, or how to set one */}
-          {hasMapsApiKey ? (
+          {canRenderMap ? (
             <View style={styles.mapOverlay} pointerEvents="box-none">
               {dropoff ? (
                 <View style={styles.stopChip}>
@@ -434,6 +467,7 @@ export default function RouteScreen() {
               index={index}
               isLast={index === plan.legs.length - 1}
               active={activeLeg === index}
+              highDemand={hotCorridors.has(`${leg.fromRankId}->${leg.toRankId}`)}
               onPress={() => focusLeg(index)}
             />
           ))}
@@ -630,6 +664,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.greenSoft,
   },
   walkBadgeText: { fontSize: 11, fontWeight: '600', color: colors.greenDark },
+  demandBadge: {
+    borderRadius: radii.pill,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    backgroundColor: colors.demandBg,
+  },
+  demandBadgeText: { fontSize: 11, fontWeight: '600', color: colors.demandText },
   legEnds: { fontSize: 14, fontWeight: '600', color: colors.text },
   legMeta: { fontSize: 12, color: colors.textSecondary },
   transferNote: { fontSize: 12, color: colors.amberText, fontStyle: 'italic' },

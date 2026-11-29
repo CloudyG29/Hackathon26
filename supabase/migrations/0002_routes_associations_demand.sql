@@ -1,3 +1,10 @@
+-- SUPERSEDED by 0004_flat_schema_upserts.sql.
+--
+-- Associations, the named-service routes table and the route_id/rank_id demand
+-- row are not what the deployed project uses; 0004 adds the flat columns and
+-- relaxes the NOT NULL / CHECK constraints these tables impose. Do not build new
+-- features on them.
+--
 -- Marshal-managed taxi routes, associations, and demand signals.
 --
 -- Additive on top of 0001: ranks and legs keep their shape, and legs gain an
